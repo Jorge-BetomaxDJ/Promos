@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:sizer/sizer.dart';
+
+import '../constants.dart';
+
+class Header extends StatelessWidget {
+  final String _title;
+  final String _subtitle;
+  final icon;
+  Header(this._title, this._subtitle, this.icon);
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        padding: EdgeInsets.only(top: 6.0.h),
+        color: kColorWhite,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
+              Container(
+                //width: 50.0.w,
+                //height: 7.0.h,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                ),
+              )
+            ]),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
+              Container(
+                width: 20.0.w,
+                height: 5.0.h,
+                padding: EdgeInsets.only(left: 5.0.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      child: IconButton(
+                          icon: Icon(
+                            Icons.arrow_back,
+                            color: kColorDarkBlue,
+                            size: 4.0.h,
+                          ),
+                          onPressed: () => Navigator.pop(context)),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                width: 60.0.w,
+                height: 5.0.h,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text(
+                      _title,
+                      style: TextStyle(
+                          color: kColorDarkBlue,
+                          fontSize: 14.0.sp,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    if (_subtitle != null)
+                      Text(
+                        _subtitle,
+                        style: TextStyle(
+                          color: kColorDarkGray,
+                          fontSize: 6.0.sp,
+                        ),
+                      )
+                  ],
+                ),
+              ),
+              Container(
+                width: 20.0.w,
+                height: 5.0.h,
+                padding: EdgeInsets.only(right: 6.0.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Icon(
+                      icon,
+                      color: kColorDarkBlue,
+                      size: 6.0.w,
+                    ),
+                  ],
+                ),
+              )
+            ])
+          ],
+        ));
+  }
+}
