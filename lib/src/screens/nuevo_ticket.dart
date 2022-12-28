@@ -1,12 +1,18 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:promos/src/components/services/ticket_service.dart';
+import 'package:promos/src/components/util.dart';
 import 'package:promos/src/constants.dart';
 import 'package:promos/src/screens/models/appBarModel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sizer/sizer.dart';
+import 'package:xml/xml.dart';
+import 'package:xml2json/xml2json.dart';
 
-import '../components/util.dart';
+import '../components/responsesSOAP/ticket_result.dart';
+//import '../components/util.dart';
 import 'footer.dart';
 
 class NuevoTicket extends StatefulWidget {
@@ -19,13 +25,20 @@ class NuevoTicket extends StatefulWidget {
 
 class _NuevoTicket extends State<NuevoTicket> {
   late TextEditingController searchController;
-
+  late  bool _isSuccess = false;
+  late  bool _isError = false;
+  void showToast() {
+    setState(() {
+      _isError = !_isError;
+    });
+  }
   @override
   void initState() {
     searchController = TextEditingController();
     super.initState();
   }
 
+  var _errorMessage;
   String selectedValue = "2000";
 
   @override
@@ -91,7 +104,45 @@ class _NuevoTicket extends State<NuevoTicket> {
                 TextButton(
                     onPressed: () => _crearTicket(),
                     child: Text("Crear ticket",
-                        style: TextStyle(fontSize: 12.0.sp)))
+                        style: TextStyle(fontSize: 12.0.sp))),
+
+                Visibility(
+                  visible: _isError,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      IconButton(
+                        icon: const Icon(Icons.cancel),
+                        color: Colors.red,
+                        onPressed: () {},
+                      ),
+                      Text("ERROR NO SE PUDO CREAR EL TICKET"),
+                    ],
+                  ),
+                ),
+                Visibility(
+                  visible: _isSuccess,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      IconButton(
+                        icon: const Icon(Icons.check),
+                        color: Colors.green,
+                        onPressed: () {},
+                      ),
+                      Text("TICKET CREADO CORRECTAMENTE"),
+                    ],
+                  ),
+                ),
+                ElevatedButton(
+                  // 3
+                  onPressed: _isSuccess
+                      ? () {
+                    print('Submit');
+                  }
+                      : null,
+                  child: Text('Imprimir Ticket')
+                ),
               ],
             ),
           ),
@@ -128,6 +179,36 @@ class _NuevoTicket extends State<NuevoTicket> {
     if (response != null) {
       if (response.statusCode == 200) {
         print(response.body);
+        var xmlResponse = XmlDocument.parse(response.body);
+
+        var xml2Json = Xml2Json();
+        xml2Json.parse(xmlResponse.toString());
+
+        var jsonResponse = xml2Json.toParker();
+        print("jsonResponse: -----------------------------------");
+        print(jsonResponse);
+
+        var data = jsonDecode(jsonResponse);
+        print("data: -------------------------------------------");
+        print(data);
+        CreateNewTicketResult createNewTicketResult = CreateNewTicketResult
+            .fromJson(data["soap:Envelope"]
+        ["soap:Body"]["CreateNewTicketResponse"]["CreateNewTicketResult"]);
+        if (createNewTicketResult.errorCode == 0) {
+          print("Folio ticket:" );
+          print(createNewTicketResult.folioNumber );
+          setState(() {
+            _isSuccess = !_isSuccess;
+          });
+        }
+        else {
+          print("no se pudo crear ticket");
+          print(createNewTicketResult.errorMessage );
+          setState(() {
+            _errorMessage = createNewTicketResult.errorMessage;
+            _isError = !_isError;
+          });
+        }
       }
     }
   }
