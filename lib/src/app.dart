@@ -28,6 +28,7 @@ import 'package:promos/src/screens/cvv_page.dart';
 import 'package:promos/src/screens/edit_beneficiario_correct.dart';
 import 'package:promos/src/screens/envio_error_page.dart';
 import 'package:promos/src/screens/envio_success_page.dart';
+import 'package:promos/src/screens/get_turno.dart';
 import 'package:promos/src/screens/history_page.dart';
 import 'package:promos/src/screens/home_page.dart';
 import 'package:promos/src/screens/intro_screen.dart';
@@ -45,6 +46,7 @@ import 'package:promos/src/screens/reset_password_page.dart';
 import 'package:promos/src/screens/select_cuenta_beneficiario.dart';
 import 'package:promos/src/screens/transfer_details_page.dart';
 import 'package:promos/src/screens/verifyCode_page.dart';
+import 'package:promos/src/screens/admin_turno.dart';
 import 'package:provider/provider.dart';
 import 'package:sizer/sizer.dart';
 
@@ -225,6 +227,10 @@ class _MyAppState extends State<MyApp> {
                     return TransferDetailsPage(factura!);
                   case ("/nuevoTicket"):
                     return NuevoTicket();
+                  case ("/adminTurno"):
+                    return AdminTurno();
+                  case ("/getTurno"):
+                    return GetTurno();
                   default:
                     return LoginPage(_deviceToken);
                 }
