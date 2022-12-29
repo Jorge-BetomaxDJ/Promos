@@ -86,7 +86,7 @@ class _HomePageState extends State<HomePage> {
             iconButton: "assets/images/icon_admin_turno.svg",
             color1: Color(0xFF44b6e8),
             color2: Color(0xFF09358a),
-            onPressedButton: () => _gotoHistoryPage(context),
+            onPressedButton: () => _goto_AdminTurno(context),
           ),
           ButtonGreenIconHomeModel(
               textButton: "NUEVO TICKET",
@@ -128,5 +128,9 @@ class _HomePageState extends State<HomePage> {
 
   _goto_NuevoTicket(BuildContext context) {
     Navigator.of(context).pushNamed("/nuevoTicket");
+  }
+
+  _goto_AdminTurno(BuildContext context) {
+    Navigator.of(context).pushNamed("/adminTurno");
   }
 }
