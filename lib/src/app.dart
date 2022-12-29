@@ -31,6 +31,7 @@ import 'package:promos/src/screens/envio_success_page.dart';
 import 'package:promos/src/screens/get_turno.dart';
 import 'package:promos/src/screens/history_page.dart';
 import 'package:promos/src/screens/home_page.dart';
+import 'package:promos/src/screens/imprimir_ticket.dart';
 import 'package:promos/src/screens/intro_screen.dart';
 import 'package:promos/src/screens/loading_init_app_page.dart';
 import 'package:promos/src/screens/login_page.dart';
@@ -52,6 +53,7 @@ import 'package:sizer/sizer.dart';
 
 import 'components/entities/beneficiario.dart';
 import 'components/responsesSOAP/login_result.dart';
+import 'components/responsesSOAP/ticket_result.dart';
 import 'components/verifyCode_arguments.dart';
 
 class MyApp extends StatefulWidget {
@@ -231,6 +233,9 @@ class _MyAppState extends State<MyApp> {
                     return AdminTurno();
                   case ("/getTurno"):
                     return GetTurno();
+                  case ("/imprimirTicket"):
+                    CreateNewTicketResult createNewTicketResult = settings.arguments as CreateNewTicketResult;
+                    return ImprimirTicket(createNewTicketResult);
                   default:
                     return LoginPage(_deviceToken);
                 }

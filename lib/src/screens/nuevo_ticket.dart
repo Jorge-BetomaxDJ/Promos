@@ -27,6 +27,11 @@ class _NuevoTicket extends State<NuevoTicket> {
   late TextEditingController searchController;
   late  bool _isSuccess = false;
   late  bool _isError = false;
+  late CreateNewTicketResult createNewTicketResult;
+
+  String _errorMessage = "";
+  String selectedValue = "2000";
+
   void showToast() {
     setState(() {
       _isError = !_isError;
@@ -38,8 +43,7 @@ class _NuevoTicket extends State<NuevoTicket> {
     super.initState();
   }
 
-  var _errorMessage;
-  String selectedValue = "2000";
+
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +59,7 @@ class _NuevoTicket extends State<NuevoTicket> {
                   fit: BoxFit.cover)),
         ),
         Scaffold(
-          backgroundColor: Colors.transparent,
+          backgroundColor: kColorBody,
           appBar: AppBarModel(
             title: "NUEVO TICKET",
             description: "Crear ticket",
@@ -80,7 +84,7 @@ class _NuevoTicket extends State<NuevoTicket> {
       child: Column(
         children: <Widget>[
           Container(
-            decoration: kColorBodyScreen,
+            //decoration: kColorBodyScreen,
             width: 80.0.w,
             height: 70.h,
             child: Column(
@@ -117,6 +121,7 @@ class _NuevoTicket extends State<NuevoTicket> {
                         onPressed: () {},
                       ),
                       Text("ERROR NO SE PUDO CREAR EL TICKET"),
+                      //Text(_errorMessage)
                     ],
                   ),
                 ),
@@ -139,6 +144,7 @@ class _NuevoTicket extends State<NuevoTicket> {
                   onPressed: _isSuccess
                       ? () {
                     print('Submit');
+                    _goto_ImprimirTicket(context, createNewTicketResult);
                   }
                       : null,
                   child: Text('Imprimir Ticket')
@@ -191,7 +197,7 @@ class _NuevoTicket extends State<NuevoTicket> {
         var data = jsonDecode(jsonResponse);
         print("data: -------------------------------------------");
         print(data);
-        CreateNewTicketResult createNewTicketResult = CreateNewTicketResult
+        createNewTicketResult = CreateNewTicketResult
             .fromJson(data["soap:Envelope"]
         ["soap:Body"]["CreateNewTicketResponse"]["CreateNewTicketResult"]);
         if (createNewTicketResult.errorCode == 0) {
@@ -205,11 +211,15 @@ class _NuevoTicket extends State<NuevoTicket> {
           print("no se pudo crear ticket");
           print(createNewTicketResult.errorMessage );
           setState(() {
-            _errorMessage = createNewTicketResult.errorMessage;
+            _errorMessage = createNewTicketResult.errorMessage!;
             _isError = !_isError;
           });
         }
       }
     }
+  }
+
+  void _goto_ImprimirTicket(BuildContext context, CreateNewTicketResult createNewTicketResult) {
+    Navigator.of(context).pushNamed('/imprimirTicket', arguments: createNewTicketResult);
   }
 }

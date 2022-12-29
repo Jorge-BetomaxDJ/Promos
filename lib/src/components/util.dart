@@ -14,7 +14,7 @@ import 'entities/cuenta_bancaria.dart';
 
 class Util {
   static const String URL_BASE =
-      "http://promos-ruta.online/com.slots.api.ws/wsCashFlow.asmx";
+      "https://promos-ruta.online/com.slots.api.ws/wsCashFlow.asmx";
   static const String TOKEN = "9EB6D063FE91";
   //static const String URL_BASE = "https://qa.facturalia-service.com/ApiVolaris/api/rest";
   //static const String URL_BASE = "http://app.remexas.digital/APIPecuniam";
@@ -24,9 +24,8 @@ class Util {
   //double COMISION_ENVIO = 0.007;
   //int DURACION_SESSION = 1;
   static final storage = new FlutterSecureStorage();
-  static final String pangeaPublicKey =
-      "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuOUfBpqmsteyGJJFKYs4alvcTzwOy50E8EWrnQj7EkH7wvgNzVrOVthWzlWSvV4zI+lM5Cf8tJo+3L1tQPdU80h93Hq4sY0utzwtybXdfd8P1c6t1ehDyYQHBuiuSdmStOLFzKqubuP+VWO9oOD8QvvCmYvZquTTiCYYUyz17xope0O8BAJZ5QAJ6+bxC0wTy7U+9oCylHLcsG+DzT0jO9sY1XuLUqZhg5UPmDqSnX4QbFFVDSg9YrCR38IbbeWB8vIt7ht2CCf4crMClmp39CEUHRfMyYZ+X/il90UfTz3qE0Y/jY5P69geazbc5GcH6YPPTH9gaLOBq+FSLIJHjwIDAQAB";
-  static final String pangeaPartnerIdentifier = "bitmarcs";
+  //static final String pangeaPublicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuOUfBpqmsteyGJJFKYs4alvcTzwOy50E8EWrnQj7EkH7wvgNzVrOVthWzlWSvV4zI+lM5Cf8tJo+3L1tQPdU80h93Hq4sY0utzwtybXdfd8P1c6t1ehDyYQHBuiuSdmStOLFzKqubuP+VWO9oOD8QvvCmYvZquTTiCYYUyz17xope0O8BAJZ5QAJ6+bxC0wTy7U+9oCylHLcsG+DzT0jO9sY1XuLUqZhg5UPmDqSnX4QbFFVDSg9YrCR38IbbeWB8vIt7ht2CCf4crMClmp39CEUHRfMyYZ+X/il90UfTz3qE0Y/jY5P69geazbc5GcH6YPPTH9gaLOBq+FSLIJHjwIDAQAB";
+  //static final String pangeaPartnerIdentifier = "bitmarcs";
   static Timer? timerr;
 
   static String utf8convert(String text) {

@@ -12,7 +12,8 @@ class Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
         padding: EdgeInsets.only(top: 6.0.h),
-        color: kColorWhite,
+        color: kColorHead,
+
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -37,7 +38,7 @@ class Header extends StatelessWidget {
                       child: IconButton(
                           icon: Icon(
                             Icons.arrow_back,
-                            color: kColorDarkBlue,
+                            color: kColorWhite,
                             size: 4.0.h,
                           ),
                           onPressed: () => Navigator.pop(context)),
@@ -55,7 +56,7 @@ class Header extends StatelessWidget {
                     Text(
                       _title,
                       style: TextStyle(
-                          color: kColorDarkBlue,
+                          color: kColorWhite,
                           fontSize: 14.0.sp,
                           fontWeight: FontWeight.bold),
                     ),
@@ -63,7 +64,7 @@ class Header extends StatelessWidget {
                       Text(
                         _subtitle,
                         style: TextStyle(
-                          color: kColorDarkGray,
+                          color: kColorWhite,
                           fontSize: 6.0.sp,
                         ),
                       )
@@ -79,7 +80,7 @@ class Header extends StatelessWidget {
                   children: [
                     Icon(
                       icon,
-                      color: kColorDarkBlue,
+                      color: kColorWhite,
                       size: 6.0.w,
                     ),
                   ],
