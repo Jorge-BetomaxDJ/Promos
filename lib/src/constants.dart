@@ -23,3 +23,10 @@ const kColorWrongField = Color(0xffff428d);
 const kColorBody = Color(0xff0b3242);
 
 const kColorHead = Color(0xFF1f5c76);
+
+const kColorTextLabel = Color(0xFF6bf6ff);
+
+const kColorBTNAzulB = Color(0xFF6bf6ff);
+const kColorBTNAzulL = Color(0xFF1f5c76);
+
+const kColorBTNRojoB = Color(0xFFe32729);

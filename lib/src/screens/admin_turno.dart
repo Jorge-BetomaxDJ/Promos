@@ -1,12 +1,8 @@
-import 'dart:convert';
-
 import 'package:promos/src/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:sizer/sizer.dart';
-import 'package:xml/xml.dart';
-import 'package:xml2json/xml2json.dart';
 
+import '../components/util.dart';
 import 'footer.dart';
 import 'models/appBarModel.dart';
 
@@ -19,13 +15,39 @@ class AdminTurno extends StatefulWidget {
 
 class _AdminTurnoState extends State<AdminTurno> {
 
-  late  bool _isUpdate = false;
-  late  bool _isError = false; //false
-  late  bool _isSuccess = false; //false
+  late  bool _nuevo = false;
+  late String? _sessionId = "";
 
+  @override
+  void initState() {
+    super.initState();
+    /*
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      _sessionId = await Util.storage.read(key: "sessionId");
+    });
+     */
+    asyncMethod();
+
+    //print("Sesion id: ");
+    //print(_sessionId);
+  }
+
+  Future<void> asyncMethod() async {
+      _sessionId = await Util.storage.read(key: "sessionId");
+      print("Sesion id: ");
+      print(_sessionId);
+      print(_sessionId == "0");
+
+      setState(() {
+        _nuevo = _sessionId == "0";
+        print("nuevo ");
+        print(_nuevo);
+      });
+  }
 
   @override
   Widget build(BuildContext context) {
+    //asyncMethod();
     return Stack(
       alignment: Alignment.center,
       children: <Widget>[
@@ -38,7 +60,7 @@ class _AdminTurnoState extends State<AdminTurno> {
                   fit: BoxFit.cover)),
         ),
         Scaffold(
-          backgroundColor: Colors.transparent,
+          backgroundColor: kColorBody,
           appBar: AppBarModel(
             title: "ADMNISTRAR TURNO",
             description: "ADMNISTRAR",
@@ -62,71 +84,34 @@ class _AdminTurnoState extends State<AdminTurno> {
     return SingleChildScrollView(
       child: Column(
         children: <Widget>[
-
-          Container(
-            decoration: kColorBodyScreen,
+          SizedBox(
+            //decoration: kColorBodyScreen,
             width: 80.0.w,
             height: 70.h,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Visibility(
-                  visible: _isError,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.cancel),
-                        color: Colors.red,
-                        onPressed: () {},
-                      ),
-                      Text("ERROR NO SE CERRAR EL TURNO INTENTELO DE NUEVO"),
-                    ],
-                  ),
-                ),
-                Visibility(
-                  visible: _isSuccess,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.check),
-                        color: Colors.green,
-                        onPressed: () {},
-                      ),
-                      Text("EL TURNO SE CERRO CORRECTAMENTE"),
-                    ],
-                  ),
-                ),
                 Text(
                   "Seleccione una opción",
                     style: TextStyle(
                         fontSize: 18.0.sp,
                         color: kColorWhite,
                         fontWeight: FontWeight.bold)),
-                TextButton(
-                  style: ButtonStyle(
-                    foregroundColor: MaterialStateProperty.all<Color>(Colors.blue),
-                  ),
-                  onPressed: () => _goto_Abrirturno(context),
-                  child: Text('Abrir turno'),
-                ),
-                Visibility(
-                  visible: _isUpdate,
-                  child: Container(
-                    child: Text(
-                      "Ingrese el número de Folio",
-                      style: TextStyle(fontSize: 14.0.sp, color: kColorWhite),
+                ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kColorBTNAzulB,
+                      foregroundColor: kColorBTNAzulL,
                     ),
-                    margin: EdgeInsets.only(bottom: 1.30.h, top: 5.20.h),
-                  ),
+                  onPressed: _nuevo ? () => _goto_Abrirturno(context) : null,
+                  child: const Text('Abrir turno')
                 ),
-                TextButton(
-                  style: ButtonStyle(
-                    foregroundColor: MaterialStateProperty.all<Color>(Colors.blue),
-                  ),
-                  onPressed: () => _goto_GetTurno(context),
-                  child: Text('Modificar turno'),
+                ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kColorBTNAzulB,
+                      foregroundColor: kColorBTNAzulL,
+                    ),
+                    onPressed: !_nuevo ? () => _goto_GetTurno(context) : null,
+                    child: const Text('Modificar turno')
                 )
               ],
             ),
@@ -141,7 +126,7 @@ class _AdminTurnoState extends State<AdminTurno> {
     Navigator.of(context).pushNamed("/getTurno");
   }
   _goto_Abrirturno(BuildContext context) {
-    Navigator.of(context).pushNamed("/getTurno");
+    Navigator.of(context).pushNamed("/abrirTurno");
   }
 
 

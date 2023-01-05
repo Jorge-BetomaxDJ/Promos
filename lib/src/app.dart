@@ -9,6 +9,7 @@ import 'package:promos/src/components/requests/transferencia_request.dart';
 import 'package:promos/src/components/responses/response_generic.dart';
 import 'package:promos/src/components/util.dart';
 import 'package:promos/src/providers/temaProvider.dart';
+import 'package:promos/src/screens/abrir_turno.dart';
 import 'package:promos/src/screens/account_bank_success_screen.dart';
 import 'package:promos/src/screens/account_evaluation.dart';
 import 'package:promos/src/screens/add_cuenta_bancaria.dart';
@@ -46,6 +47,7 @@ import 'package:promos/src/screens/register_success.dart';
 import 'package:promos/src/screens/reset_password_page.dart';
 import 'package:promos/src/screens/select_cuenta_beneficiario.dart';
 import 'package:promos/src/screens/transfer_details_page.dart';
+import 'package:promos/src/screens/turno_result.dart';
 import 'package:promos/src/screens/verifyCode_page.dart';
 import 'package:promos/src/screens/admin_turno.dart';
 import 'package:provider/provider.dart';
@@ -123,9 +125,8 @@ class _MyAppState extends State<MyApp> {
                         ? LoginPage(_deviceToken)
                         : LoadingInitAppPage();
                   case "/home":
-                    LoginResult? loginResponse =
-                        settings.arguments as LoginResult?;
-                    return HomePage(loginResponse!);
+                    LoginResult? loginResponse = settings.arguments as LoginResult?;
+                    return HomePage(loginResponse);
                   case "/history":
                     return HistoryPage();
                   case "/amount":
@@ -233,6 +234,11 @@ class _MyAppState extends State<MyApp> {
                     return AdminTurno();
                   case ("/getTurno"):
                     return GetTurno();
+                  case ("/abrirTurno"):
+                    return AbrirTurno();
+                  case ("/turnoResultado"):
+                    Map? args = settings.arguments as Map?;
+                    return TurnoResult(args!["succes"], args["action"]);
                   case ("/imprimirTicket"):
                     CreateNewTicketResult createNewTicketResult = settings.arguments as CreateNewTicketResult;
                     return ImprimirTicket(createNewTicketResult);

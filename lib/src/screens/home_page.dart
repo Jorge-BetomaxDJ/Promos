@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:promos/src/components/entities/cliente.dart';
-import 'package:promos/src/components/util.dart';
 import 'package:promos/src/providers/temaProvider.dart';
 import 'package:promos/src/screens/footer.dart';
 import 'package:promos/src/screens/models/button_green_icon_home_model.dart';
@@ -13,7 +10,7 @@ import 'package:sizer/sizer.dart';
 import '../components/responsesSOAP/login_result.dart';
 
 class HomePage extends StatefulWidget {
-  final LoginResult loginResponse;
+  final LoginResult? loginResponse;
   const HomePage(this.loginResponse, {Key? key}) : super(key: key);
 
   @override
@@ -22,7 +19,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late double dolarValue;
-  late LoginResult loginResponse;
+  late LoginResult? loginResponse;
   _HomePageState(this.loginResponse);
   late String name;
   late bool colorPreference;
@@ -112,14 +109,16 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _getSessionName() async {
+    /*
     if (loginResponse == null) {
       // dynamic strC = await FlutterSession().get("cliente");
-      String? strC = await Util.storage.read(key: "cliente");
+      String? strC = await Util.storage.read(key: "sessionId");
       Cliente? cliente = Cliente.fromJson(jsonDecode(strC!));
       setState(() => name = cliente!.nombre);
     } else {
-      setState(() => name = loginResponse.sessionId.toString());
+      setState(() => name = loginResponse?.sessionId.toString());
     }
+     */
   }
 
   Future<void> _gotoHistoryPage(BuildContext context) async {

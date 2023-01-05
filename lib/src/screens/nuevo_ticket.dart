@@ -29,7 +29,7 @@ class _NuevoTicket extends State<NuevoTicket> {
   late  bool _isError = false;
   late CreateNewTicketResult createNewTicketResult;
 
-  String _errorMessage = "";
+  //String _errorMessage = "";
   String selectedValue = "2000";
 
   void showToast() {
@@ -170,7 +170,7 @@ class _NuevoTicket extends State<NuevoTicket> {
   }
 
   Future<void> _crearTicket() async {
-    String? sessionn = await Util.storage.read(key: "cliente");
+    String? sessionn = await Util.storage.read(key: "sessionId");
     String? pass = await Util.storage.read(key: "token");
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String telefono = prefs.getString('telefono')!;
@@ -206,12 +206,11 @@ class _NuevoTicket extends State<NuevoTicket> {
           setState(() {
             _isSuccess = !_isSuccess;
           });
-        }
-        else {
+        }else {
           print("no se pudo crear ticket");
           print(createNewTicketResult.errorMessage );
           setState(() {
-            _errorMessage = createNewTicketResult.errorMessage!;
+            //_errorMessage = createNewTicketResult.errorMessage!;
             _isError = !_isError;
           });
         }

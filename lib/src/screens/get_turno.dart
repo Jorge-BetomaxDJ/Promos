@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:http/http.dart';
 import 'package:promos/src/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sizer/sizer.dart';
 import 'package:xml/xml.dart';
@@ -26,23 +25,35 @@ class GetTurno extends StatefulWidget {
 
 class _GetTurnoState extends State<GetTurno> {
   late bool _sessionb;
-  late  bool _isUpdate = false;
-  late String _session;
+  late bool _isUpdate = false;
+  late String? _sessionId = "";
   late bool _isEmptySession=false;
   late FocusNode sessionFocus;
-  final session = TextEditingController();
+  final sessionTEC = TextEditingController();
   late  bool _isSuccess = false;
   late  bool _isError = false;
+  late GetSessionInfoResult getSessionInfoResult;
+
+  //final folioTEC = TextEditingController();
+  final cantTicketTEC = TextEditingController();
+  late String? _cantTicket = "";
+  final fechaTEC = TextEditingController();
+  late String? _fecha = "";
+  final montoTEC = TextEditingController();
+  late String? _monto = "";
+
+
+  var _errorMessage;
 
   @override
   void initState() {
     _sessionb = false;
-    _session = "";
+    _sessionId = "";
     sessionFocus = new FocusNode();
     super.initState();
 
+    _consultarSesion();
   }
-  var _errorMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +69,7 @@ class _GetTurnoState extends State<GetTurno> {
                   fit: BoxFit.cover)),
         ),
         Scaffold(
-          backgroundColor: Colors.transparent,
+          backgroundColor: kColorBody,
           appBar: AppBarModel(
             title: "ADMNISTRAR TURNO",
             description: "ADMNISTRAR",
@@ -82,9 +93,8 @@ class _GetTurnoState extends State<GetTurno> {
     return SingleChildScrollView(
         child: Column(
           children: <Widget>[
-
             Container(
-              decoration: kColorBodyScreen,
+              //decoration: kColorBodyScreen,
               width: 80.0.w,
               height: 70.h,
               child: Column(
@@ -98,10 +108,10 @@ class _GetTurnoState extends State<GetTurno> {
                           fontWeight: FontWeight.bold)),
                   Container(
                     child: TextFormField(
-                      controller: session,
+                      controller: sessionTEC,
                       enabled: !_sessionb,
                       onSaved: (value) {
-                        _session = value!;
+                        _sessionId = value!;
                         _isEmptySession = false;
                       },
                       // ignore: missing_return
@@ -162,29 +172,114 @@ class _GetTurnoState extends State<GetTurno> {
                       right: 8.0.w,
                     ),
                   ),
-
                   Visibility(
                     visible: _isUpdate,
-                    child: Container(
-                      child: Text(
-                        "Ingrese el número de Folio",
-                        style: TextStyle(fontSize: 14.0.sp, color: kColorWhite),
+                    child:
+                      Column(
+                        children:[
+                          Text(
+                            "LA INFORMACION SE OBTUVO CORRECTAMENTE",
+                            style: TextStyle(fontSize: 14.0.sp, color: kColorGreenButton),
+                            textAlign: TextAlign.center,
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text('Cant. Ticket   ', textAlign: TextAlign.right, style: TextStyle(color: kColorTextLabel),)
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  controller: cantTicketTEC,
+                                  onSaved: (value) {
+                                    _cantTicket = value!;
+                                  },
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Cantidad Ticket Requerido";
+                                    }
+                                  },
+                                  decoration: InputDecoration(
+                                    border: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: kColorWhite,
+                                      ),
+                                    ),
+                                    fillColor: kColorWhite,
+                                    filled: true,
+                                  )
+                                ),
+                              )
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text('Fecha   ', textAlign: TextAlign.right, style: TextStyle(color: kColorTextLabel),)
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  enabled: false,
+                                  controller: fechaTEC,
+                                    decoration: InputDecoration(
+                                      border: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: kColorWhite,
+                                        ),
+                                      ),
+                                      fillColor: kColorWhite,
+                                      filled: true,
+                                    )
+                                )
+                              )
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text('Monto   ', textAlign: TextAlign.right, style: TextStyle(color: kColorTextLabel)),
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  controller: montoTEC,
+                                  onSaved: (value) {
+                                    _monto = value!;
+                                  },
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Monto Requerido";
+                                    }
+                                  },
+                                    decoration: InputDecoration(
+                                      border: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: kColorWhite,
+                                        ),
+                                      ),
+                                      fillColor: kColorWhite,
+                                      filled: true,
+                                    )
+                                )
+                              )
+                            ],
+                          ),
+                        ]
                       ),
-                      margin: EdgeInsets.only(bottom: 1.30.h, top: 5.20.h),
-                    ),
                   ),
-                  TextButton(
-                    style: ButtonStyle(
-                      foregroundColor: MaterialStateProperty.all<Color>(Colors.blue),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kColorBTNAzulB,
+                      foregroundColor: kColorBTNAzulL,
                     ),
-                    onPressed: () => _modificar(),
+                    //onPressed: () => _consultarSesion(),
+                    onPressed: null,
                     child: Text('Modificar turno'),
                   ),
                   Visibility(
                     visible: _isSuccess,
-                    child: TextButton(
-                      style: ButtonStyle(
-                        foregroundColor: MaterialStateProperty.all<Color>(Colors.red),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: kColorBTNRojoB,
+                        textStyle: const TextStyle(color: kColorWhite)
                       ),
                       onPressed: () => _cerrar(),
                       child: Text('Cerrar turno'),
@@ -199,21 +294,21 @@ class _GetTurnoState extends State<GetTurno> {
   }
 
 
-  Future<void> _modificar() async {
-    String? sessionn = await Util.storage.read(key: "cliente");
+  Future<void> _consultarSesion() async {
+    _sessionId = await Util.storage.read(key: "sessionId");
     String? pass = await Util.storage.read(key: "token");
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userName = prefs.getString('telefono')!;
 
-    print(sessionn);
+    sessionTEC.text = _sessionId!;
+    print(_sessionId);
     print(pass);
     print(userName);
-    print(_session);
 
     GetCashierSessionInfoService cashierSessionInfoService = new GetCashierSessionInfoService();
     Response? response =
         await cashierSessionInfoService.GetCashierSessionInfo(
-            userName, pass!,sessionn!);
+            userName, pass!,_sessionId!);
     if (response != null) {
       if (response.statusCode == 200) {
         print(response.body);
@@ -229,17 +324,21 @@ class _GetTurnoState extends State<GetTurno> {
         var data = jsonDecode(jsonResponse);
         print("data: -------------------------------------------");
         print(data);
-        GetSessionInfoResult getSessionInfoResult = GetSessionInfoResult
+        getSessionInfoResult = GetSessionInfoResult
             .fromJson(data["soap:Envelope"]
         ["soap:Body"]["GetCashierSessionInfoResponse"]["GetCashierSessionInfoResult"]);
-        await Util.storage.write(
-            key: "cliente", value: jsonEncode(getSessionInfoResult.sessionId));
+        await Util.storage.write(key: "sessionId", value: jsonEncode(getSessionInfoResult.sessionId));
 
     if (getSessionInfoResult.errorCode == 0) {
-          print("Folio ticket:" );
+          print("Folio sesion:" );
           print(getSessionInfoResult.folioSerie);
+          print(getSessionInfoResult.sessionId);
           setState(() {
             _isSuccess = !_isSuccess;
+            _isUpdate = true;
+            cantTicketTEC.text = getSessionInfoResult.cantTicketCreated.toString();
+            fechaTEC.text = getSessionInfoResult.dateTimeOpen.toString();
+            montoTEC.text = getSessionInfoResult.cashTheoreticalAmount.toString();
           });
         }
         else {
@@ -248,13 +347,15 @@ class _GetTurnoState extends State<GetTurno> {
           setState(() {
             _errorMessage = getSessionInfoResult.errorMessage;
             _isError = !_isError;
+            _isUpdate = false;
           });
         }
       }
     }
   }
+
   Future<void> _cerrar() async {
-    String? sessionn = await Util.storage.read(key: "cliente");
+    String? sessionn = await Util.storage.read(key: "sessionId");
     String? pass = await Util.storage.read(key: "token");
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userName = prefs.getString('telefono')!;
@@ -266,8 +367,10 @@ class _GetTurnoState extends State<GetTurno> {
     CloseCashierSessionService cashierSessionService = new CloseCashierSessionService();
     Response? response =
     await cashierSessionService.closeCashierSession(
-        userName, pass!,"ticketNumber",sessionn!,
-        "cashAmountAmount","creditCardAmount","handPayAmount");
+        userName, pass!,sessionn!,
+        getSessionInfoResult.cashTheoreticalAmount.toString(),
+        getSessionInfoResult.creditCardAmount.toString(),
+        getSessionInfoResult.handPayAmount.toString());
     if (response != null) {
       if (response.statusCode == 200) {
         print(response.body);
@@ -285,29 +388,35 @@ class _GetTurnoState extends State<GetTurno> {
         print(data);
         CloseSessionResult closeSessionResult = CloseSessionResult
             .fromJson(data["soap:Envelope"]
-        ["soap:Body"]["CloseCashierSessionResponse "]["CloseCashierSessionResult"]);
-        await Util.storage.write(
-            key: "cliente", value: jsonEncode(closeSessionResult.sessionId));
+        ["soap:Body"]["CloseCashierSessionResponse"]["CloseCashierSessionResult"]);
+
         /*
         mandar el _isSuccess y _isError a la pantalla de admin_turno para que muestre los mensajes
         de que se ce serro o no correctamente el turno
          */
         if (closeSessionResult.errorCode == 0) {
-          print("Folio ticket cerrado:" );
-          print(closeSessionResult.folioSerie);
+          print("Turno cerrado:" );
+          print(closeSessionResult.sessionId);
+          await Util.storage.write(key: "sessionId", value: jsonEncode(closeSessionResult.sessionId));
 
-        }
-        else {
+          Navigator.of(context).pushNamed('/turnoResultado', arguments: {
+            "succes": true,
+            "action": "cerrar"
+          });
+
+        } else {
           print("no se pudo cerrar el turno");//
           print(closeSessionResult.errorMessage );
-          setState(() {
-            _errorMessage = closeSessionResult.errorMessage;
-            _isError = !_isError;
+
+          Navigator.of(context).pushNamed('/turnoResultado', arguments: {
+            "succes": false,
+            "action": "cerrar"
           });
         }
       }
     }
   }
+
   void requestFocus(BuildContext context, FocusNode focusNode) {
     FocusScope.of(context).requestFocus(focusNode);
   }

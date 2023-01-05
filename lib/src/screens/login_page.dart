@@ -461,18 +461,15 @@ class _LoginPageState extends State<LoginPage> {
           if (loginResult.success!) {
             if (_password != null) {
               await Util.storage.write(key: "token", value: _password);
-              await Util.storage.write(
-                  key: "cliente", value: jsonEncode(loginResult.sessionId));
+              await Util.storage.write(key: "sessionId", value: jsonEncode(loginResult.sessionId));
               //await Util.getDuracionSession("token");
               await Util.storage.write(key: "DURACION_SESSION", value: "10");
               //await Util.getComisionBitmarcs(loginResponse.token);
               //await  Util.getComiaionBitmarcsEnvio(loginResponse.token);
 
-              String? pangeaInitSession =
-                  await Util.storage.read(key: "pangeaInitSession");
-              print(
-                  "Pangea session: ----------------------------------------------");
-              print(pangeaInitSession);
+              //String? pangeaInitSession = await Util.storage.read(key: "pangeaInitSession");
+              //print("Pangea session: ----------------------------------------------");
+              //print(pangeaInitSession);
 
               await Util.storage.write(key: "miInitSession", value: "true");
               Util.initializeTimer(context);

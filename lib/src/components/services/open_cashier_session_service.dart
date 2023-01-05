@@ -32,7 +32,7 @@ class OpenCashierSessionService{
     </soapenv:Envelope>
     ''';
 
-    //print(_body);
+    print(_body);
     try {
       final response = await post(url,
           headers: {
@@ -41,8 +41,8 @@ class OpenCashierSessionService{
             "SOAPAction": "http://Promos.CashFlow.com/OpenCashierSession"
           },
           body: utf8.encode(_body));
-
-
+      print(response.statusCode);
+      print(response.body.toString());
       return response;
     } catch (e) {
       print(e);
