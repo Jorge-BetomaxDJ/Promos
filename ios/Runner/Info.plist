@@ -70,5 +70,7 @@
     <string>Esta aplicación necesita acceso a bluetooth.</string>
     <key>NSBluetoothPeripheralUsageDescription</key>
     <string>Esta aplicación necesita acceso a bluetooth.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Se requiere permiso de la cámara para escanear códigos QR.</string>
 </dict>
 </plist>

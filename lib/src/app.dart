@@ -54,6 +54,7 @@ import 'package:provider/provider.dart';
 import 'package:sizer/sizer.dart';
 
 import 'components/entities/beneficiario.dart';
+import 'components/qr_scan.dart';
 import 'components/responsesSOAP/login_result.dart';
 import 'components/responsesSOAP/ticket_result.dart';
 import 'components/verifyCode_arguments.dart';
@@ -242,6 +243,8 @@ class _MyAppState extends State<MyApp> {
                   case ("/imprimirTicket"):
                     CreateNewTicketResult createNewTicketResult = settings.arguments as CreateNewTicketResult;
                     return ImprimirTicket(createNewTicketResult);
+                  case ("/pagarTicket"):
+                    return QrScan();
                   default:
                     return LoginPage(_deviceToken);
                 }

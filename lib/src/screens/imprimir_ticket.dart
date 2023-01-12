@@ -105,7 +105,7 @@ class _ImprimirTicket extends State<ImprimirTicket> {
     return Scaffold(
       backgroundColor: kColorBody,
       appBar: AppBar(
-          title: const Text('Selecciona Impresora'),
+          title: const Text('SELECCIONA IMPRESORA'),
         backgroundColor: kColorHead,
       ),
       body: ListView.separated(
@@ -113,6 +113,7 @@ class _ImprimirTicket extends State<ImprimirTicket> {
           return ListTile(
             title: Text(scanResult![index].device.name),
             subtitle: Text(scanResult![index].device.id.id),
+            tileColor: Colors.white,
             onTap: () => printWithDevice(scanResult![index].device),
           );
         },
@@ -388,6 +389,10 @@ class _ImprimirTicket extends State<ImprimirTicket> {
           bold: true,
           fontType: PosFontType.fontB
     ));
+
+    // Print QR Code using native function
+    bytes += ticket.qrcode(ticketNumber);
+
     bytes += ticket.text("VENCE: " + dateTimeExpiration, linesAfter: 1,styles: PosStyles(
         align: PosAlign.left,width: PosTextSize.size3,));
 
