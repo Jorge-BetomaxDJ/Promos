@@ -30,3 +30,6 @@ const kColorBTNAzulB = Color(0xFF6bf6ff);
 const kColorBTNAzulL = Color(0xFF1f5c76);
 
 const kColorBTNRojoB = Color(0xFFe32729);
+
+const kColorGreenAlerta = Color(0xff00ff47);
+const kColorRojoAlerta = Color(0xffff9697);

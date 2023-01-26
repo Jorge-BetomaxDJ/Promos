@@ -478,11 +478,10 @@ class _LoginPageState extends State<LoginPage> {
 
               if ((user.getInt('firstLogin') ?? 0) == 0) {
                 await user.setInt('firstLogin', 1);
-                Navigator.of(context)
-                    .pushNamed("/introduction", arguments: loginResult);
+                //Navigator.of(context).pushNamed("/introduction", arguments: loginResult);
+                Navigator.of(context).pushNamed("/home", arguments: loginResult);
               } else {
-                Navigator.of(context)
-                    .pushNamed("/home", arguments: loginResult);
+                Navigator.of(context).pushNamed("/home", arguments: loginResult);
               }
               setState(() => _loading = false);
             }
@@ -580,14 +579,10 @@ class _LoginPageState extends State<LoginPage> {
   late String telefono;
 
   Future<void> mostrarDatos() async {
+
     SharedPreferences prefs = await SharedPreferences.getInstance();
     telefono = prefs.getString('telefono')!;
-    if (telefono == null) {
-      telefono = '';
-    }
-    //password= await prefs.getString('password');
-    print(telefono);
-
+    telefono ??= '';
     tel.text = telefono;
   }
 }

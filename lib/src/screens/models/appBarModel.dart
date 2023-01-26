@@ -12,14 +12,14 @@ import 'package:sizer/sizer.dart';
 
 class AppBarModel extends StatelessWidget implements PreferredSizeWidget {
   AppBarModel({
-    required this.title,
-    required this.description,
-    required this.iconAppBar,
+     this.title,
+     this.description,
+     this.iconAppBar,
   });
 
-  final String title;
-  final String description;
-  final IconData iconAppBar;
+   late String? title;
+   late String? description;
+   late IconData? iconAppBar;
 
   @override
   Size get preferredSize => new Size.fromHeight(20.0.h);

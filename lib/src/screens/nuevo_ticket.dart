@@ -43,34 +43,25 @@ class _NuevoTicket extends State<NuevoTicket> {
     super.initState();
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     return Stack(
       alignment: Alignment.center,
       children: <Widget>[
-        Container(
-          decoration: BoxDecoration(
-              image: DecorationImage(
-                  image: const AssetImage("assets/images/bitmap.png"),
-                  colorFilter: ColorFilter.mode(
-                      Colors.white.withOpacity(0.95), BlendMode.dstATop),
-                  fit: BoxFit.cover)),
-        ),
         Scaffold(
           backgroundColor: kColorBody,
           appBar: AppBarModel(
-            title: "NUEVO TICKET",
-            description: "Crear ticket",
-            iconAppBar: Icons.credit_card,
+            title: "NUEVO TICKET"
           ),
-          body: Center(
-            child: FractionallySizedBox(
-              widthFactor: 1.00, // between 0 and 1
-              heightFactor: 1.00,
-              alignment: Alignment.topCenter,
-              child: _getBody(context),
+          body: SingleChildScrollView(
+            child: Center(
+              child: Container(
+                width: 80.0.w,
+                height: 80.0.h,
+                padding: EdgeInsets.only(top: 1.0.h),
+                alignment: Alignment.topCenter,
+                child: _getBody(context),
+              ),
             ),
           ),
           persistentFooterButtons: [Footer(true)],
@@ -80,80 +71,86 @@ class _NuevoTicket extends State<NuevoTicket> {
   }
 
   Widget _getBody(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: <Widget>[
-          Container(
-            //decoration: kColorBodyScreen,
-            width: 80.0.w,
-            height: 70.h,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text("Monto",
-                    style: TextStyle(
-                        fontSize: 18.0.sp,
-                        color: kColorWhite,
-                        fontWeight: FontWeight.bold)),
-                DropdownButton(
-                  items: dropdownItems,
-                  value: selectedValue,
-                  onChanged: (String? newValue) {
-                    setState(() {
-                      selectedValue = newValue!;
-                    });
-                  },
-                ),
-                //TextButton(onPressed: onPressed, child: child)
-                TextButton(
-                    onPressed: () => _crearTicket(),
-                    child: Text("Crear ticket",
-                        style: TextStyle(fontSize: 12.0.sp))),
-
-                Visibility(
-                  visible: _isError,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.cancel),
-                        color: Colors.red,
-                        onPressed: () {},
-                      ),
-                      Text("ERROR NO SE PUDO CREAR EL TICKET"),
-                      //Text(_errorMessage)
-                    ],
-                  ),
-                ),
-                Visibility(
-                  visible: _isSuccess,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.check),
-                        color: Colors.green,
-                        onPressed: () {},
-                      ),
-                      Text("TICKET CREADO CORRECTAMENTE"),
-                    ],
-                  ),
-                ),
-                ElevatedButton(
-                  // 3
-                  onPressed: _isSuccess
-                      ? () {
-                    print('Submit');
-                    _goto_ImprimirTicket(context, createNewTicketResult);
-                  }
-                      : null,
-                  child: Text('Imprimir Ticket')
-                ),
-              ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text("Monto",
+            style: TextStyle(
+                fontSize: 18.0.sp,
+                color: kColorWhite,
+                fontWeight: FontWeight.bold),
+            textAlign: TextAlign.center,),
+        DropdownButton(
+          items: dropdownItems,
+          value: selectedValue,
+          onChanged: (String? newValue) {
+            setState(() {
+              selectedValue = newValue!;
+            });
+          },
+          style: TextStyle(fontSize: 16.0.sp, color: kColorWhite),
+          dropdownColor: kColorDarkGray,
+        ),
+        //TextButton(onPressed: onPressed, child: child)
+        ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kColorBTNAzulB,
+              foregroundColor: kColorBTNAzulL,
             ),
+            onPressed: () => _crearTicket(),
+            child: Text("Crear ticket",
+                style: TextStyle(fontSize: 16.0.sp)
+            )
+        ),
+
+        Visibility(
+          visible: _isError,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              IconButton(
+                icon: const Icon(Icons.cancel),iconSize: 50,
+                color: Colors.red,
+                onPressed: () {},
+              ),
+              Text("ERROR NO SE PUDO CREAR EL TICKET",
+                  style: TextStyle(fontSize: 16.0.sp, color: kColorRojoAlerta),
+                  textAlign: TextAlign.center),
+              //Text(_errorMessage)
+            ],
           ),
-        ],
-      ),
+        ),
+        Visibility(
+          visible: _isSuccess,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              IconButton(
+                icon: const Icon(Icons.check_circle),iconSize: 50,
+                color: kColorGreenAlerta,
+                onPressed: () {},
+              ),
+              Text("TICKET CREADO CORRECTAMENTE",
+                  style: TextStyle(fontSize: 16.0.sp, color: kColorGreenAlerta),
+          textAlign: TextAlign.center),
+            ],
+          ),
+        ),
+        ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kColorBTNAzulB,
+              foregroundColor: kColorBTNAzulL,
+            ),
+          onPressed: _isSuccess
+              ? () {
+            print('Submit');
+            _goto_ImprimirTicket(context, createNewTicketResult);
+          }
+              : null,
+          child: Text('Imprimir Ticket',
+              style: TextStyle(fontSize: 16.0.sp))
+        ),
+      ],
     );
   }
 

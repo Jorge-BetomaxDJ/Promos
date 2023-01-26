@@ -26,7 +26,7 @@ class QrScan extends StatefulWidget {
 class QrScanState extends State<QrScan> {
   //String _barcode = "";
   final folioTEC = TextEditingController();
-  late FocusNode folioFocus = new FocusNode();
+  //late FocusNode folioFocus = new FocusNode();
   late bool _resultadoQR = true;
   String errorQR = "";
   final _formKey = GlobalKey<FormState>();
@@ -39,6 +39,7 @@ class QrScanState extends State<QrScan> {
   late bool _successPagarTicket = false;
   late bool _errorPagarTicket = false;
   String _errorMessagePagarTicket = "";
+  final _textFieldController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -48,159 +49,169 @@ class QrScanState extends State<QrScan> {
           title: Text('PAGAR TICKET'),
           backgroundColor: kColorHead,
         ),
-        body: Center(
-          child: Container(
-            width: 80.0.w,
-            height: 80.0.h,
-            alignment: Alignment.topCenter,
-            child: Column(
-              //mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Form(
-                  key: _formKey,
-                  child: TextFormField(
-                      controller: folioTEC,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Ingrese un numero de ticket';
-                        }
-                        return null;
-                      },
-                      focusNode: this.folioFocus,
-                      style:
-                          TextStyle(fontSize: 14.0.sp, color: kColorDarkGray),
-                      decoration: InputDecoration(
-                          counterText: "",
-                          errorStyle: TextStyle(
-                            fontSize: 10.0.sp,
-                            color: kColorWrongField,
-                          ),
-                          errorBorder: OutlineInputBorder(
+        body: SingleChildScrollView(
+          child: Center(
+            child: Container(
+              width: 80.0.w,
+              height: 80.0.h,
+              padding: EdgeInsets.only(top: 1.0.h),
+              alignment: Alignment.topCenter,
+              child: Column(
+                //mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Form(
+                    key: _formKey,
+                    child: TextFormField(
+                        controller: folioTEC,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Ingrese un numero de ticket';
+                          }
+                          return null;
+                        },
+                        //focusNode: this.folioFocus,
+                        style:
+                            TextStyle(fontSize: 16.0.sp, color: kColorDarkGray),
+                        decoration: InputDecoration(
+                            counterText: "",
+                            errorStyle: TextStyle(
+                              fontSize: 16.0.sp,
+                              color: kColorWrongField,
+                            ),
+                            errorBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: kColorWrongField, width: 2.0)),
+                            border: OutlineInputBorder(
                               borderSide: BorderSide(
-                                  color: kColorWrongField, width: 2.0)),
-                          border: OutlineInputBorder(
-                            borderSide: BorderSide(
-                              color: kColorWhite,
+                                color: kColorWhite,
+                              ),
                             ),
-                          ),
-                          contentPadding: EdgeInsets.only(
-                              top: 1.30.h, bottom: 1.30.h, left: 4.44.w),
-                          fillColor: kColorWhite,
-                          filled: true,
-                          suffixIcon: Padding(
-                            padding: EdgeInsets.only(right: 3.3.w),
-                            child: Icon(
-                              Icons.abc,
-                              color: kColorGreenButton,
-                              size: 6.0.w,
+                            contentPadding: EdgeInsets.only(
+                                top: 1.30.h, bottom: 1.30.h, left: 4.44.w),
+                            fillColor: kColorWhite,
+                            filled: true,
+                            suffixIcon: Padding(
+                              padding: EdgeInsets.only(right: 3.3.w),
+                              child: Icon(
+                                Icons.abc,
+                                color: kColorGreenButton,
+                                size: 6.0.w,
+                              ),
                             ),
-                          ),
-                          // enabledBorder: OutlineInputBorder(
-                          //     borderSide:
-                          //         BorderSide(color: Colors.grey[400], width: 2.0)),
-                          hintText: "Numero de folio",
-                          hintStyle: TextStyle(
-                              fontSize: 14.0.sp,
-                              color: kColorDarkGray,
-                              fontWeight: FontWeight.normal))),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: kColorBTNAzulB,
-                    foregroundColor: kColorBTNAzulL,
+                            // enabledBorder: OutlineInputBorder(
+                            //     borderSide:
+                            //         BorderSide(color: Colors.grey[400], width: 2.0)),
+                            hintText: "Numero de folio",
+                            hintStyle: TextStyle(
+                                fontSize: 16.0.sp,
+                                color: kColorDarkGray,
+                                fontWeight: FontWeight.normal))),
                   ),
-                  onPressed: scan,
-                  child: Text('Scanear el código QR.'),
-                ),
-                Visibility(
-                  visible: !_resultadoQR,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.cancel),
-                        color: Colors.red,
-                        onPressed: () {},
-                      ),
-                      Text(errorQR)
-                    ],
+                  SizedBox(
+                    height: 20,
                   ),
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: kColorBTNAzulB,
-                    foregroundColor: kColorBTNAzulL,
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kColorBTNAzulB,
+                      foregroundColor: kColorBTNAzulL,
+                    ),
+                    onPressed: scan,
+                    child: Text('Scanear el código QR.'),
                   ),
-                  onPressed: () => _consultarTicket(context),
-                  child: Text('Consultar Ticket'),
-                ),
-                Visibility(
-                  visible: _successConsultaTicket,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.check_circle),
-                        color: Colors.green,
-                        onPressed: () {},
-                      ),
-                      Text("CODIGO CORRECTO"),
-                      //Text(_errorMessage)
-                    ],
+                  Visibility(
+                    visible: !_resultadoQR,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        IconButton(
+                          icon: const Icon(Icons.cancel), iconSize: 50,
+                          color: Colors.red,
+                          onPressed: () {},
+                        ),
+                        Text(errorQR, style: TextStyle(fontSize: 16.0.sp, color: kColorWhite),
+                          textAlign: TextAlign.center,)
+                      ],
+                    ),
                   ),
-                ),
-                Visibility(
-                  visible: _errorConsultaTicket,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.cancel),
-                        color: Colors.red,
-                        onPressed: () {},
-                      ),
-                      Text(_errorMessageConsultaTicket),
-                    ],
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kColorBTNAzulB,
+                      foregroundColor: kColorBTNAzulL,
+                    ),
+                    onPressed: () => _consultarTicket(context),
+                    child: Text('Consultar Ticket'),
                   ),
-                ),
-                ElevatedButton(
-                    onPressed: _successConsultaTicket ? () => _pagarTicket(context) : null ,
-                    child: Text('Pagar ticket')
-                ),
-                Visibility(
-                  visible: _successPagarTicket,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.check_circle),
-                        color: Colors.green,
-                        onPressed: () {},
-                      ),
-                      Text("TICKET PAGADO"),
-                      //Text(_errorMessage)
-                    ],
+                  Visibility(
+                    visible: _successConsultaTicket,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        IconButton(
+                          icon: const Icon(Icons.check_circle), iconSize: 50,
+                          color: kColorGreenAlerta,
+                          onPressed: () {},
+                        ),
+                        Text("CODIGO CORRECTO",
+                            style: TextStyle(fontSize: 16.0.sp, color: kColorGreenAlerta),
+                            textAlign: TextAlign.center,
+                        ),
+                        //Text(_errorMessage)
+                      ],
+                    ),
                   ),
-                ),
-                Visibility(
-                  visible: _errorPagarTicket,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      IconButton(
-                        icon: const Icon(Icons.cancel),
-                        color: Colors.red,
-                        onPressed: () {},
-                      ),
-                      Text(_errorMessagePagarTicket),
-                    ],
+                  Visibility(
+                    visible: _errorConsultaTicket,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        IconButton(
+                          icon: const Icon(Icons.cancel), iconSize: 50,
+                          color: Colors.red,
+                          onPressed: () {},
+                        ),
+                        Text(_errorMessageConsultaTicket, style: TextStyle(fontSize: 16.0.sp, color: kColorRojoAlerta),
+                          textAlign: TextAlign.center,),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                  ElevatedButton(
+                      onPressed: _successConsultaTicket ? () => _displayDialog(context) : null ,
+                      child: Text('Pagar ticket')
+                  ),
+                  Visibility(
+                    visible: _successPagarTicket,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        IconButton(
+                          icon: const Icon(Icons.check_circle), iconSize: 50,
+                          color: kColorGreenAlerta,
+                          onPressed: () {},
+                        ),
+                        Text("TICKET PAGADO", style: TextStyle(fontSize: 16.0.sp, color: kColorGreenAlerta),
+                          textAlign: TextAlign.center,),
+                        //Text(_errorMessage)
+                      ],
+                    ),
+                  ),
+                  Visibility(
+                    visible: _errorPagarTicket,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        IconButton(
+                          icon: const Icon(Icons.cancel), iconSize: 50,
+                          color: Colors.red,
+                          onPressed: () {},
+                        ),
+                        Text(_errorMessagePagarTicket, style: TextStyle(fontSize: 16.0.sp, color: kColorRojoAlerta),
+                          textAlign: TextAlign.center,),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ));
@@ -302,8 +313,8 @@ class QrScanState extends State<QrScan> {
     print(pass);
     print(telefono);
 
-    var validationCode = getTicketInfoResult.ticketId.substring(getTicketInfoResult.ticketId.length-4);
-    print(validationCode);
+    //var validationCode = getTicketInfoResult.ticketId.substring(getTicketInfoResult.ticketId.length-4);
+    //print(validationCode);
 
     PayTicketService payTicketService = new PayTicketService();
     Response? response = await payTicketService.payTicket(
@@ -311,7 +322,7 @@ class QrScanState extends State<QrScan> {
         pass!,
         sessionn!,
         getTicketInfoResult.ticketNumber!,
-        validationCode,
+        _textFieldController.value.text,
         getTicketInfoResult.ticketId);
     if (response != null) {
       if (response.statusCode == 200) {
@@ -348,8 +359,33 @@ class QrScanState extends State<QrScan> {
             _errorPagarTicket = true;
           });
         }
+        _textFieldController.text= "";
       }
     }
-
   }
+
+  _displayDialog(BuildContext context) async {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text('Ingrese codigo de seguridad'),
+            content: TextField(
+              controller: _textFieldController,
+              decoration: InputDecoration(hintText: "Codigo de seguridad"),
+            ),
+            actions: <Widget>[
+              new TextButton(
+                child: new Text('PAGAR'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  FocusScope.of(context).requestFocus(new FocusNode());
+                  _pagarTicket(context);
+                },
+              )
+            ],
+          );
+        });
+  }
+
 }

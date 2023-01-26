@@ -4,8 +4,8 @@ import 'package:sizer/sizer.dart';
 import '../constants.dart';
 
 class Header extends StatelessWidget {
-  final String _title;
-  final String _subtitle;
+  final String? _title;
+  final String? _subtitle;
   final icon;
   Header(this._title, this._subtitle, this.icon);
   @override
@@ -13,7 +13,6 @@ class Header extends StatelessWidget {
     return Container(
         padding: EdgeInsets.only(top: 6.0.h),
         color: kColorHead,
-
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -54,7 +53,7 @@ class Header extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Text(
-                      _title,
+                      _title!,
                       style: TextStyle(
                           color: kColorWhite,
                           fontSize: 14.0.sp,
@@ -62,7 +61,7 @@ class Header extends StatelessWidget {
                     ),
                     if (_subtitle != null)
                       Text(
-                        _subtitle,
+                        _subtitle!,
                         style: TextStyle(
                           color: kColorWhite,
                           fontSize: 6.0.sp,
@@ -71,21 +70,23 @@ class Header extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(
-                width: 20.0.w,
-                height: 5.0.h,
-                padding: EdgeInsets.only(right: 6.0.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Icon(
-                      icon,
-                      color: kColorWhite,
-                      size: 6.0.w,
-                    ),
-                  ],
-                ),
-              )
+                Container(
+                  width: 20.0.w,
+                  height: 5.0.h,
+                  padding: EdgeInsets.only(right: 6.0.w),
+                  child:
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (icon !=  null)
+                      Icon(
+                        icon,
+                        color: kColorWhite,
+                        size: 6.0.w,
+                      ),
+                    ],
+                  ),
+                )
             ])
           ],
         ));

@@ -51,27 +51,21 @@ class _AdminTurnoState extends State<AdminTurno> {
     return Stack(
       alignment: Alignment.center,
       children: <Widget>[
-        Container(
-          decoration: BoxDecoration(
-              image: DecorationImage(
-                  image: const AssetImage("assets/images/bitmap.png"),
-                  colorFilter: ColorFilter.mode(
-                      Colors.white.withOpacity(0.95), BlendMode.dstATop),
-                  fit: BoxFit.cover)),
-        ),
         Scaffold(
           backgroundColor: kColorBody,
           appBar: AppBarModel(
             title: "ADMNISTRAR TURNO",
-            description: "ADMNISTRAR",
-            iconAppBar: Icons.credit_card,
           ),
-          body: Center(
-            child: FractionallySizedBox(
-              widthFactor: 1.00, // between 0 and 1
-              heightFactor: 1.00,
-              alignment: Alignment.topCenter,
-              child: _getBody(context),
+          body: SingleChildScrollView(
+            child: Center(
+              child: Container(
+                width: 80.0.w,
+                height: 80.0.h,
+                padding: EdgeInsets.only(top: 1.0.h),
+                alignment: Alignment.topCenter,
+                child: _getBody(context),
+              )
+
             ),
           ),
           persistentFooterButtons: [Footer(true)],
@@ -81,43 +75,33 @@ class _AdminTurnoState extends State<AdminTurno> {
   }
 
   Widget _getBody(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: <Widget>[
-          SizedBox(
-            //decoration: kColorBodyScreen,
-            width: 80.0.w,
-            height: 70.h,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  "Seleccione una opción",
-                    style: TextStyle(
-                        fontSize: 18.0.sp,
-                        color: kColorWhite,
-                        fontWeight: FontWeight.bold)),
-                ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: kColorBTNAzulB,
-                      foregroundColor: kColorBTNAzulL,
-                    ),
-                  onPressed: _nuevo ? () => _goto_Abrirturno(context) : null,
-                  child: const Text('Abrir turno')
-                ),
-                ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: kColorBTNAzulB,
-                      foregroundColor: kColorBTNAzulL,
-                    ),
-                    onPressed: !_nuevo ? () => _goto_GetTurno(context) : null,
-                    child: const Text('Modificar turno')
-                )
-              ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(
+          "Seleccione una opción",
+            style: TextStyle(
+                fontSize: 18.0.sp,
+                color: kColorWhite,
+                fontWeight: FontWeight.bold)),
+        ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kColorBTNAzulB,
+              foregroundColor: kColorBTNAzulL,
             ),
-          ),
-        ],
-      )
+          onPressed: _nuevo ? () => _goto_Abrirturno(context) : null,
+          child: const Text('Abrir turno', style: TextStyle(fontSize: 16.0),)
+        ),
+        ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kColorBTNAzulB,
+              foregroundColor: kColorBTNAzulL,
+              minimumSize: Size.fromHeight(50.0.sp),
+            ),
+            onPressed: !_nuevo ? () => _goto_GetTurno(context) : null,
+            child: const Text('Modificar turno', style: TextStyle(fontSize: 16.0),)
+        ),
+      ],
     );
   }
 
