@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_null_comparison
+
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
 
@@ -12,7 +14,7 @@ import 'package:sizer/sizer.dart';
 * */
 
 class ContainerMainModel extends StatelessWidget {
-  ContainerMainModel({
+  const ContainerMainModel({super.key,
     required this.titleScreen,
     required this.titleBodyScreen,
   });
@@ -23,7 +25,7 @@ class ContainerMainModel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Color(0xffc5cee0),
+      color: const Color(0xffc5cee0),
       width: 100.0.w,
       height: 8.5.h,
       child: Column(
@@ -33,14 +35,14 @@ class ContainerMainModel extends StatelessWidget {
             titleScreen,
             style: TextStyle(
                 fontSize: 18.0.sp,
-                color: Color(0xff222b45),
+                color: const Color(0xff222b45),
                 fontWeight: FontWeight.bold),
           ),
           Text(
-            titleBodyScreen == null ? "" : titleBodyScreen,
+            titleBodyScreen,
             style: TextStyle(
                 fontSize: titleBodyScreen == null ? 0.0.sp : 9.0.sp,
-                color: Color(0xff222b45),
+                color: const Color(0xff222b45),
                 fontWeight: FontWeight.bold),
           )
         ],

@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names, use_build_context_synchronously
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -12,7 +14,7 @@ class Util {
   static const String URL_BASE =
       "https://promos-ruta.online/com.slots.api.ws/wsCashFlow.asmx";
   static const String TOKEN = "9EB6D063FE91";
-  static final storage = new FlutterSecureStorage();
+  static const storage = FlutterSecureStorage();
   static Timer? timerr;
 
   static String utf8convert(String text) {
@@ -70,7 +72,7 @@ class Util {
     List<DropdownMenuItem<String>> items = [];
     List<String> meses = [];
     for (int i = 1; i <= 12; i++) {
-      meses.add(i < 10 ? "0" + i.toString() : i.toString());
+      meses.add(i < 10 ? "0$i" : i.toString());
     }
     for (String mes in meses) {
       items.add(DropdownMenuItem(value: mes, child: Text(mes)));
@@ -91,8 +93,8 @@ class Util {
 
   static List<DropdownMenuItem<String>> getAnios() {
     List<DropdownMenuItem<String>> items = [];
-    var now = new DateTime.now();
-    var formatter = new DateFormat('yyyy');
+    var now = DateTime.now();
+    var formatter = DateFormat('yyyy');
     String anio = formatter.format(now);
     int anioInt = int.parse(anio);
     List<String> anios = [];
@@ -141,10 +143,10 @@ class Util {
     String mascaraCuenta = "";
     switch (numDigi) {
       case 16:
-        mascaraCuenta = "**** **** **** " + digi;
+        mascaraCuenta = "**** **** **** $digi";
         break;
       case 18:
-        mascaraCuenta = "** **** **** **** " + digi;
+        mascaraCuenta = "** **** **** **** $digi";
         break;
     }
     return mascaraCuenta;
@@ -172,11 +174,11 @@ class Util {
     //print(miInitSession);
     if (miInitSession == "true") {
       //print('_initializeTimer Inicia contador');
-      String? _DURACION_SESSION =
+      String? duracionSession =
           await Util.storage.read(key: "DURACION_SESSION");
-      int DURACION_SESSION = int.parse(_DURACION_SESSION!);
+      int duracionSessionI = int.parse(duracionSession!);
       timerr =
-          Timer(Duration(minutes: DURACION_SESSION), () => logOutUser(context));
+          Timer(Duration(minutes: duracionSessionI), () => logOutUser(context));
     }
   }
 
@@ -199,7 +201,7 @@ class Util {
   }
 
   static Future<void> getDuracionSession(String token) async {
-    ParamService paramsService = new ParamService();
+    ParamService paramsService = ParamService();
     try {
       String? response =
           await paramsService.getParametro(token, "DURACION_SESSION_MINUTOS");
@@ -210,7 +212,7 @@ class Util {
   }
 
   static Future<void> getComisionBitmarcs(String token) async {
-    ParamService paramsService = new ParamService();
+    ParamService paramsService = ParamService();
     try {
       String? response =
           await paramsService.getParametro(token, "BITMARCS_COMISION");
@@ -221,7 +223,7 @@ class Util {
   }
 
   static Future<void> getComiaionBitmarcsEnvio(String token) async {
-    ParamService paramsService = new ParamService();
+    ParamService paramsService = ParamService();
     try {
       String? response =
           await paramsService.getParametro(token, "BITMARCS_COMISION_ENVIO");

@@ -1,5 +1,8 @@
+// ignore_for_file: prefer_interpolation_to_compose_strings
+
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 
 import '../util.dart';
@@ -12,7 +15,7 @@ class LoginChangePswService{
     var url = Uri.parse(Util.URL_BASE);
     String token = Util.TOKEN;
 
-    String _body = '''
+    String body = '''
       <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
        <soapenv:Header/>
        <soapenv:Body>
@@ -33,15 +36,17 @@ class LoginChangePswService{
       final response = await post(url,
           headers: {
             "Content-Type": "text/xml; charset=utf-8",
-            "Content-Length": utf8.encode(_body).length.toString(),
+            "Content-Length": utf8.encode(body).length.toString(),
             "SOAPAction": "http://Promos.CashFlow.com/LoginChangePsw"
           },
-          body: utf8.encode(_body));
+          body: utf8.encode(body));
 
 
       return response;
     } catch (e) {
-      print(e);
+      if (kDebugMode) {
+        print(e);
+      }
       return null;
     }
   }

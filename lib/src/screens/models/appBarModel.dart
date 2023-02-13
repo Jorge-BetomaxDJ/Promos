@@ -1,3 +1,5 @@
+// ignore_for_file: file_names, must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:promos/src/screens/header.dart';
 import 'package:sizer/sizer.dart';
@@ -11,7 +13,7 @@ import 'package:sizer/sizer.dart';
 * */
 
 class AppBarModel extends StatelessWidget implements PreferredSizeWidget {
-  AppBarModel({
+  AppBarModel({super.key,
      this.title,
      this.description,
      this.iconAppBar,
@@ -22,7 +24,7 @@ class AppBarModel extends StatelessWidget implements PreferredSizeWidget {
    late IconData? iconAppBar;
 
   @override
-  Size get preferredSize => new Size.fromHeight(20.0.h);
+  Size get preferredSize => Size.fromHeight(20.0.h);
 
   @override
   Widget build(BuildContext context) {

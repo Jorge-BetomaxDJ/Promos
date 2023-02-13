@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names, library_private_types_in_public_api, no_logic_in_create_state
+
 import 'package:promos/src/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
@@ -8,10 +10,11 @@ import 'models/appBarModel.dart';
 class TurnoResult extends StatefulWidget {
   final bool resultado;
   final String accion;
-  TurnoResult(this.resultado, this.accion);
+  const TurnoResult(this.resultado, this.accion, {super.key});
 
   @override
-  _TurnoResultState createState() => _TurnoResultState(this.resultado, this.accion);
+  _TurnoResultState createState() =>
+      _TurnoResultState(resultado, accion);
 }
 
 class _TurnoResultState extends State<TurnoResult> {
@@ -30,17 +33,18 @@ class _TurnoResultState extends State<TurnoResult> {
             title: "ADMINISTRAR TURNO",
           ),
           body: SingleChildScrollView(
-            child: Center(
+              child: Column(children: [
+            Center(
               child: Container(
                 width: 80.0.w,
-                height: 80.0.h,
+                //height: 80.0.h,
                 padding: EdgeInsets.only(top: 1.0.h),
                 alignment: Alignment.topCenter,
                 child: _getBody(context),
               ),
             ),
-          ),
-          persistentFooterButtons: [Footer(true)],
+          ])),
+          persistentFooterButtons: const [Footer(true)],
         )
       ],
     );
@@ -56,18 +60,23 @@ class _TurnoResultState extends State<TurnoResult> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               IconButton(
-                icon: const Icon(Icons.check_circle), iconSize: 50,
+                icon: const Icon(Icons.check_circle),
+                iconSize: 50,
                 color: kColorGreenAlerta,
                 onPressed: () {},
               ),
               if (accion == "crear")
-                Text("TURNO NUEVO CREADO CORRECTAMENTE",
+                Text(
+                  "TURNO NUEVO CREADO CORRECTAMENTE",
                   style: TextStyle(fontSize: 16.0.sp, color: kColorGreenAlerta),
-                  textAlign: TextAlign.center,)
+                  textAlign: TextAlign.center,
+                )
               else
-                Text("TURNO CERRADO CORRECTAMENTE",
+                Text(
+                  "TURNO CERRADO CORRECTAMENTE",
                   style: TextStyle(fontSize: 16.0.sp, color: kColorGreenAlerta),
-                  textAlign: TextAlign.center,)
+                  textAlign: TextAlign.center,
+                )
             ],
           ),
         ),
@@ -77,44 +86,46 @@ class _TurnoResultState extends State<TurnoResult> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               IconButton(
-                icon: const Icon(Icons.cancel), iconSize: 50,
+                icon: const Icon(Icons.cancel),
+                iconSize: 50,
                 color: Colors.red,
                 onPressed: () {},
               ),
               if (accion == "crear")
-                Text("NO SE PUDO CREAR TURNO",
+                Text(
+                  "NO SE PUDO CREAR TURNO",
                   style: TextStyle(fontSize: 16.0.sp, color: kColorRojoAlerta),
-                  textAlign: TextAlign.center,)
+                  textAlign: TextAlign.center,
+                )
               else
-                Text("NO SE PUDO CERRAR TURNO",
+                Text(
+                  "NO SE PUDO CERRAR TURNO",
                   style: TextStyle(fontSize: 16.0.sp, color: kColorRojoAlerta),
-                  textAlign: TextAlign.center,)
+                  textAlign: TextAlign.center,
+                )
             ],
           ),
         ),
         ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: kColorBTNAzulB,
-            foregroundColor: kColorBTNAzulL,
-          ),
-            onPressed: resultado ?
-                      (accion == "crear") ?
-                        () => _goto_GetTurno(context)
-                      :
-                        () => _goto_Abrirturno(context)
-                      : null,
-          child: (accion == "crear") ?
-                    Text('Modificar Turno')
-                  :
-                Text('Abrir Tuevo Turno')
-        ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kColorBTNAzulB,
+              foregroundColor: kColorBTNAzulL,
+            ),
+            onPressed: resultado
+                ? (accion == "crear")
+                    ? () => _goto_GetTurno(context)
+                    : () => _goto_Abrirturno(context)
+                : null,
+            child: (accion == "crear")
+                ? const Text('Modificar Turno')
+                : const Text('Abrir Tuevo Turno')),
         ElevatedButton(
           style: ElevatedButton.styleFrom(
             backgroundColor: kColorBTNRojoB,
             foregroundColor: kColorWhite,
           ),
           onPressed: () => _goto_Home(context),
-          child: Text('Cerrar'),
+          child: const Text('Cerrar'),
         ),
       ],
     );
@@ -135,5 +146,4 @@ class _TurnoResultState extends State<TurnoResult> {
     //Navigator.of(context).pushNamed("/abrirTurno");
     Util.cerrarSession(context);
   }
-
 }
