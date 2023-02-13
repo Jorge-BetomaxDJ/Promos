@@ -70,71 +70,136 @@ class Ultimos10State extends State<Ultimos10> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          DataTable(
-                              sortAscending: false,
-                              headingRowHeight: 0,
-                              dataRowHeight: 30,
-                              columns: const [
-                                DataColumn(label: Text("TicketNumber")),
-                                DataColumn(label: Text("DatetimeCreate")),
-                                DataColumn(label: Text("CurrentStatusName")),
-                                DataColumn(label: Text("Amount")),
-                                DataColumn(label: Text("AmountCurrentBalance")),
-                                DataColumn(label: Text("AmountCashierPaid")),
-                                DataColumn(label: Text("Area")),
-                              ],
-                              /*
-                              columns: listaEncabezados // Loops through dataColumnText, each iteration assigning the value to element
-                                  .map(
-                                ((element) =>
-                                    DataColumn(label: Text(element)) //Extracting from Map element the value
-                                ),
-                              ).toList(),
-                               */
-                              rows: listaTabla // Loops through dataColumnText, each iteration assigning the value to element
-                                  .map(
-                                ((element) => DataRow(
-                                  cells: <DataCell>[
-                                    DataCell(Text(element.ticketNumber)), //Extracting from Map element the value
-                                    DataCell(Text(element.datetimeCreate.toString())),
-                                    DataCell(Text(element.currentStatusName.toString())),
-                                    DataCell(Text(element.amount.toString())),
-                                    DataCell(Text(element.amountCurrentBalance.toString())),
-                                    DataCell(Text(element.amountCashierPaid.toString())),
-                                    DataCell(Text(element.area.toString())),
-                                  ],
-                                )),
-                              ).toList(),
-                              //[
-                                /*
-                                DataRow(cells: [
-                                  DataCell(Text("Id: ",
+                          SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            scrollDirection: Axis.horizontal,
+                            child: DataTable(
+                              sortAscending: true,
+                              sortColumnIndex: 3,
+                                columns: const [
+                                  //DataColumn(label: Text("")),
+                                  //DataColumn(label: Text("")),
+
+                                  DataColumn(label: Text("TicketNumber",
                                       style: TextStyle(
-                                        fontSize: 16.0.sp,
+                                        fontSize: 24,
                                         color: kColorWhite,
                                       ))),
-                                  DataCell(
-                                      Text(getTicketInfoResult.ticketId ?? "",
+                                  DataColumn(label: Text("DatetimeCreate",
+                                      style: TextStyle(
+                                        fontSize: 24,
+                                        color: kColorWhite,
+                                      ))),
+                                  DataColumn(label: Text("CurrentStatusName",
+                                      style: TextStyle(
+                                        fontSize: 24,
+                                        color: kColorWhite,
+                                      ))),
+                                  DataColumn(label: Text("Amount",
+                                      style: TextStyle(
+                                        fontSize: 24,
+                                        color: kColorWhite,
+                                      ))),
+                                  DataColumn(label: Text("AmountCurrentBalance",
+                                      style: TextStyle(
+                                        fontSize: 24,
+                                        color: kColorWhite,
+                                      ))),
+                                  DataColumn(label: Text("AmountCashierPaid",
+                                      style: TextStyle(
+                                        fontSize: 24,
+                                        color: kColorWhite,
+                                      ))),
+                                  DataColumn(label: Text("Area",
+                                      style: TextStyle(
+                                        fontSize: 24,
+                                        color: kColorWhite,
+                                      ))),
+
+                                ],
+                                /*
+                                columns: listaEncabezados // Loops through dataColumnText, each iteration assigning the value to element
+                                    .map(
+                                  ((element) =>
+                                      DataColumn(label: Text(element)) //Extracting from Map element the value
+                                  ),
+                                ).toList(),
+                                 */
+                                rows: listaTabla // Loops through dataColumnText, each iteration assigning the value to element
+                                    .map(
+                                  ((element) => DataRow(
+                                    cells: <DataCell>[
+
+                                      DataCell(Text(element.ticketNumber,
                                           style: TextStyle(
-                                            fontSize: 12.0.sp,
+                                            fontSize: 16.0.sp,
+                                            color: kColorWhite,
+                                          ))), //Extracting from Map element the value
+                                      DataCell(Text(element.datetimeCreate.toString(),
+                                          style: TextStyle(
+                                            fontSize: 16.0.sp,
                                             color: kColorWhite,
                                           ))),
-                                ]),
-                                DataRow(cells: [
-                                  DataCell(Text("Estatus: ",
-                                      style: TextStyle(
-                                        fontSize: 16.0.sp,
-                                        color: kColorWhite,
-                                      ))),
-                                  DataCell(Text(
-                                      getTicketInfoResult.ticketStatus ?? "",
-                                      style: TextStyle(
-                                        fontSize: 16.0.sp,
-                                        color: kColorWhite,
-                                      ))),
-                                ]),
-                                 */
-                              //]
+                                      DataCell(Text(element.currentStatusName.toString(),
+                                          style: TextStyle(
+                                            fontSize: 16.0.sp,
+                                            color: kColorWhite,
+                                          ))),
+                                      DataCell(Text(element.amount.toString(),
+                                          style: TextStyle(
+                                            fontSize: 16.0.sp,
+                                            color: kColorWhite,
+                                          ))),
+                                      DataCell(Text(element.amountCurrentBalance.toString(),
+                                          style: TextStyle(
+                                            fontSize: 16.0.sp,
+                                            color: kColorWhite,
+                                          ))),
+                                      DataCell(Text(element.amountCashierPaid.toString(),
+                                          style: TextStyle(
+                                            fontSize: 16.0.sp,
+                                            color: kColorWhite,
+                                          ))),
+                                      DataCell(Text(element.area.toString(),
+                                          style: TextStyle(
+                                            fontSize: 16.0.sp,
+                                            color: kColorWhite,
+                                          ))),
+
+                                    ],
+                                  )),
+                                ).toList(),
+                                //[
+                                  /*
+                                  DataRow(cells: [
+                                    DataCell(Text("Id: ",
+                                        style: TextStyle(
+                                          fontSize: 16.0.sp,
+                                          color: kColorWhite,
+                                        ))),
+                                    DataCell(
+                                        Text(getTicketInfoResult.ticketId ?? "",
+                                            style: TextStyle(
+                                              fontSize: 12.0.sp,
+                                              color: kColorWhite,
+                                            ))),
+                                  ]),
+                                  DataRow(cells: [
+                                    DataCell(Text("Estatus: ",
+                                        style: TextStyle(
+                                          fontSize: 16.0.sp,
+                                          color: kColorWhite,
+                                        ))),
+                                    DataCell(Text(
+                                        getTicketInfoResult.ticketStatus ?? "",
+                                        style: TextStyle(
+                                          fontSize: 16.0.sp,
+                                          color: kColorWhite,
+                                        ))),
+                                  ]),
+                                   */
+                                //]
+                            ),
                           ),
                           ElevatedButton(
                               style: ElevatedButton.styleFrom(
@@ -143,7 +208,7 @@ class Ultimos10State extends State<Ultimos10> {
                               ),
                               onPressed: _successConsultaTicket
                                   ? () {
-                                //_goto_ImprimirTicket(context, getTicketInfoResult);
+                                _goto_ImprimirUltimos10(context, getTicketInfoResult);
                               }
                                   : null,
                               child:
@@ -226,12 +291,8 @@ class Ultimos10State extends State<Ultimos10> {
     }
   }
 
-  /*
-  void _goto_ImprimirTicket(
-      BuildContext context, CreateNewTicketResult createNewTicketResult) {
-    Navigator.of(context)
-        .pushNamed('/imprimirTicketPagado', arguments: createNewTicketResult);
+  void _goto_ImprimirUltimos10(BuildContext context, GetLastTop10TicketCreatesResult lastTop10TicketResult) {
+    Navigator.of(context).pushNamed('/imprimirUltimos10', arguments: lastTop10TicketResult);
   }
-   */
 
 }

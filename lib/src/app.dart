@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:promos/src/screens/ultimos10tikets.dart';
+import 'components/responsesSOAP/GetLastTop10TicketCreatesResult.dart';
 import 'components/util.dart';
 import 'providers/temaProvider.dart';
 import 'screens/abrir_turno.dart';
@@ -11,6 +12,7 @@ import 'screens/edit_beneficiario_correct.dart';
 import 'screens/get_turno.dart';
 import 'screens/home_page.dart';
 import 'screens/imprimir_ticket.dart';
+import 'screens/imprimir_ultimos10.dart';
 import 'screens/intro_screen.dart';
 import 'screens/loading_init_app_page.dart';
 import 'screens/login_page.dart';
@@ -135,6 +137,9 @@ class _MyAppState extends State<MyApp> {
                     return ImprimirTicketPagado(createNewTicketResult);
                   case ("/ultimos10Tickets"):
                     return const Ultimos10();
+                  case ("/imprimirUltimos10"):
+                    GetLastTop10TicketCreatesResult lastTop10TicketResult = settings.arguments as GetLastTop10TicketCreatesResult;
+                    return ImprimirUltimos10(lastTop10TicketResult);
                   default:
                     return LoginPage(_deviceToken);
                 }
