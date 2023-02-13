@@ -1,5 +1,8 @@
+// ignore_for_file: non_constant_identifier_names
+
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:promos/src/components/services/ticket_service.dart';
@@ -25,9 +28,9 @@ class NuevoTicket extends StatefulWidget {
 
 class _NuevoTicket extends State<NuevoTicket> {
   late TextEditingController searchController;
-  late  bool _isSuccess = false;
-  late  bool _isError = false;
-  late CreateNewTicketResult createNewTicketResult;
+  late bool _isSuccess = false;
+  late bool _isError = false;
+  late CreateNewTicketResult createNewTicketResult = CreateNewTicketResult();
 
   //String _errorMessage = "";
   String selectedValue = "2000";
@@ -37,6 +40,7 @@ class _NuevoTicket extends State<NuevoTicket> {
       _isError = !_isError;
     });
   }
+
   @override
   void initState() {
     searchController = TextEditingController();
@@ -50,21 +54,19 @@ class _NuevoTicket extends State<NuevoTicket> {
       children: <Widget>[
         Scaffold(
           backgroundColor: kColorBody,
-          appBar: AppBarModel(
-            title: "NUEVO TICKET"
-          ),
+          appBar: AppBarModel(title: "NUEVO TICKET"),
           body: SingleChildScrollView(
-            child: Center(
-              child: Container(
-                width: 80.0.w,
-                height: 80.0.h,
-                padding: EdgeInsets.only(top: 1.0.h),
-                alignment: Alignment.topCenter,
-                child: _getBody(context),
-              ),
-            ),
-          ),
-          persistentFooterButtons: [Footer(true)],
+              child: Column(children: [
+            Center(
+                child: Container(
+              width: 80.0.w,
+              //height: 80.0.h,
+              padding: EdgeInsets.only(top: 1.0.h),
+              alignment: Alignment.topCenter,
+              child: _getBody(context),
+            )),
+          ])),
+          persistentFooterButtons: const [Footer(true)],
         )
       ],
     );
@@ -74,15 +76,19 @@ class _NuevoTicket extends State<NuevoTicket> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text("Monto",
-            style: TextStyle(
-                fontSize: 18.0.sp,
-                color: kColorWhite,
-                fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,),
+        Text(
+          "Monto",
+          style: TextStyle(
+              fontSize: 18.0.sp,
+              color: kColorWhite,
+              fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
+        ),
         DropdownButton(
           items: dropdownItems,
           value: selectedValue,
+          isExpanded: true,
+          alignment: Alignment.center,
           onChanged: (String? newValue) {
             setState(() {
               selectedValue = newValue!;
@@ -97,11 +103,8 @@ class _NuevoTicket extends State<NuevoTicket> {
               backgroundColor: kColorBTNAzulB,
               foregroundColor: kColorBTNAzulL,
             ),
-            onPressed: () => _crearTicket(),
-            child: Text("Crear ticket",
-                style: TextStyle(fontSize: 16.0.sp)
-            )
-        ),
+            onPressed: () => _displayDialog(context),
+            child: Text("Crear ticket", style: TextStyle(fontSize: 16.0.sp))),
 
         Visibility(
           visible: _isError,
@@ -109,7 +112,8 @@ class _NuevoTicket extends State<NuevoTicket> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               IconButton(
-                icon: const Icon(Icons.cancel),iconSize: 50,
+                icon: const Icon(Icons.cancel),
+                iconSize: 50,
                 color: Colors.red,
                 onPressed: () {},
               ),
@@ -126,13 +130,119 @@ class _NuevoTicket extends State<NuevoTicket> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               IconButton(
-                icon: const Icon(Icons.check_circle),iconSize: 50,
+                icon: const Icon(Icons.check_circle),
+                iconSize: 50,
                 color: kColorGreenAlerta,
                 onPressed: () {},
               ),
               Text("TICKET CREADO CORRECTAMENTE",
                   style: TextStyle(fontSize: 16.0.sp, color: kColorGreenAlerta),
-          textAlign: TextAlign.center),
+                  textAlign: TextAlign.center),
+              DataTable(
+                  sortAscending: false,
+                  headingRowHeight: 0,
+                  dataRowHeight: 30,
+                  columns: const [
+                    DataColumn(label: Text("")),
+                    DataColumn(label: Text(''))
+                  ],
+                  rows: [
+                    DataRow(cells: [
+                      DataCell(Text("Id: ",
+                          style: TextStyle(
+                            fontSize: 16.0.sp,
+                            color: kColorWhite,
+                          ))),
+                      DataCell(
+                          Text(createNewTicketResult.ticketId ?? "",
+                              style: TextStyle(
+                                fontSize: 12.0.sp,
+                                color: kColorWhite,
+                              ))),
+                    ]),
+                    DataRow(cells: [
+                      DataCell(Text("Numero: ",
+                          style: TextStyle(
+                            fontSize: 16.0.sp,
+                            color: kColorWhite,
+                          ))),
+                      DataCell(Text(
+                          createNewTicketResult.ticketNumber
+                              .toString(),
+                          style: TextStyle(
+                            fontSize: 16.0.sp,
+                            color: kColorWhite,
+                          ))),
+                    ]),
+                    DataRow(
+                        cells: [
+                          DataCell(
+                              Text("Fecha creacion: ",
+                                  style: TextStyle(
+                                    fontSize: 12.0.sp,
+                                    color: kColorWhite,
+                                  ))),
+                          DataCell(Text(
+                              createNewTicketResult.dateTimeCreate != null ? createNewTicketResult.dateTimeCreate!.toString() : "",
+                              style: TextStyle(
+                                fontSize: 12.0.sp,
+                                color: kColorWhite,
+                              ))),
+                        ]),
+                    DataRow(cells: [
+                      DataCell(Text("Local: ",
+                          style: TextStyle(
+                            fontSize: 16.0.sp,
+                            color: kColorWhite,
+                          ))),
+                      DataCell(Text(
+                          createNewTicketResult.local?? "",
+                          style: TextStyle(
+                            fontSize: 16.0.sp,
+                            color: kColorWhite,
+                          ))),
+                    ]),
+                    DataRow(cells: [
+                      DataCell(Text("Folio Serie: ",
+                          style: TextStyle(
+                            fontSize: 12.0.sp,
+                            color: kColorWhite,
+                          ))),
+                      DataCell(Text(
+                          createNewTicketResult.folioSerie?? "",
+                          style: TextStyle(
+                            fontSize: 16.0.sp,
+                            color: kColorWhite,
+                          ))),
+                    ]),
+                    DataRow(cells: [
+                      DataCell(Text("Folio Numero: ",
+                          style: TextStyle(
+                            fontSize: 12.0.sp,
+                            color: kColorWhite,
+                          ))),
+                      DataCell(Text(
+                          createNewTicketResult.folioNumber?? "",
+                          style: TextStyle(
+                            fontSize: 16.0.sp,
+                            color: kColorWhite,
+                          ))),
+                    ]),
+                    DataRow(cells: [
+                      DataCell(Text("Monto: ",
+                          style: TextStyle(
+                            fontSize: 12.0.sp,
+                            color: kColorWhite,
+                          ))),
+                      DataCell(Text(
+                          createNewTicketResult.ticketAmount != null ? createNewTicketResult.ticketAmount.toString() : "",
+                          style: TextStyle(
+                            fontSize: 16.0.sp,
+                            color: kColorWhite,
+                          ))),
+                    ]),
+                  ]
+              ),
             ],
           ),
         ),
@@ -141,27 +251,28 @@ class _NuevoTicket extends State<NuevoTicket> {
               backgroundColor: kColorBTNAzulB,
               foregroundColor: kColorBTNAzulL,
             ),
-          onPressed: _isSuccess
-              ? () {
-            print('Submit');
-            _goto_ImprimirTicket(context, createNewTicketResult);
-          }
-              : null,
-          child: Text('Imprimir Ticket',
-              style: TextStyle(fontSize: 16.0.sp))
-        ),
+            onPressed: _isSuccess
+                ? () {
+                    if (kDebugMode) {
+                      print('Submit');
+                    }
+                    _goto_ImprimirTicket(context, createNewTicketResult);
+                  }
+                : null,
+            child:
+                Text('Imprimir Ticket', style: TextStyle(fontSize: 16.0.sp))),
       ],
     );
   }
 
   List<DropdownMenuItem<String>> get dropdownItems {
     List<DropdownMenuItem<String>> menuItems = [
-      DropdownMenuItem(child: Text("2000"), value: "2000"),
-      DropdownMenuItem(child: Text("5000"), value: "5000"),
-      DropdownMenuItem(child: Text("10000"), value: "10000"),
-      DropdownMenuItem(child: Text("20000"), value: "20000"),
-      DropdownMenuItem(child: Text("50000"), value: "50000"),
-      DropdownMenuItem(child: Text("100000"), value: "100000"),
+      const DropdownMenuItem(value: "2000", child: Text("2000")),
+      const DropdownMenuItem(value: "5000", child: Text("5000")),
+      const DropdownMenuItem(value: "10000", child: Text("10000")),
+      const DropdownMenuItem(value: "20000", child: Text("20000")),
+      const DropdownMenuItem(value: "50000", child: Text("50000")),
+      const DropdownMenuItem(value: "100000", child: Text("100000")),
     ];
     return menuItems;
   }
@@ -172,40 +283,49 @@ class _NuevoTicket extends State<NuevoTicket> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String telefono = prefs.getString('telefono')!;
 
-    print(sessionn);
-    print(pass);
-    print(telefono);
+    if (kDebugMode) {
+      print(sessionn);
+      print(pass);
+      print(telefono);
+    }
 
-    TicketService ticketService = new TicketService();
+
+    TicketService ticketService = TicketService();
     Response? response = await ticketService.crearTicket(
         telefono, pass!, sessionn!, selectedValue);
     if (response != null) {
       if (response.statusCode == 200) {
-        print(response.body);
+        //print(response.body);
         var xmlResponse = XmlDocument.parse(response.body);
 
         var xml2Json = Xml2Json();
         xml2Json.parse(xmlResponse.toString());
 
         var jsonResponse = xml2Json.toParker();
-        print("jsonResponse: -----------------------------------");
-        print(jsonResponse);
+        //print("jsonResponse: -----------------------------------");
+        //print(jsonResponse);
 
         var data = jsonDecode(jsonResponse);
-        print("data: -------------------------------------------");
-        print(data);
-        createNewTicketResult = CreateNewTicketResult
-            .fromJson(data["soap:Envelope"]
-        ["soap:Body"]["CreateNewTicketResponse"]["CreateNewTicketResult"]);
+        //print("data: -------------------------------------------");
+        //print(data);
+        createNewTicketResult = CreateNewTicketResult.fromJson(
+            data["soap:Envelope"]["soap:Body"]["CreateNewTicketResponse"]
+                ["CreateNewTicketResult"]);
         if (createNewTicketResult.errorCode == 0) {
-          print("Folio ticket:" );
-          print(createNewTicketResult.folioNumber );
+          if (kDebugMode) {
+            print("Folio ticket:");
+            print(createNewTicketResult.folioNumber);
+          }
+
           setState(() {
             _isSuccess = !_isSuccess;
           });
-        }else {
-          print("no se pudo crear ticket");
-          print(createNewTicketResult.errorMessage );
+        } else {
+          if (kDebugMode) {
+            print("no se pudo crear ticket");
+            print(createNewTicketResult.errorMessage);
+          }
+
           setState(() {
             //_errorMessage = createNewTicketResult.errorMessage!;
             _isError = !_isError;
@@ -215,7 +335,37 @@ class _NuevoTicket extends State<NuevoTicket> {
     }
   }
 
-  void _goto_ImprimirTicket(BuildContext context, CreateNewTicketResult createNewTicketResult) {
-    Navigator.of(context).pushNamed('/imprimirTicket', arguments: createNewTicketResult);
+  void _goto_ImprimirTicket(
+      BuildContext context, CreateNewTicketResult createNewTicketResult) {
+    Navigator.of(context)
+        .pushNamed('/imprimirTicket', arguments: createNewTicketResult);
+  }
+
+  _displayDialog(BuildContext context) async {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: const Text('AVISO'),
+            content: Text("ESTA A PUNTO DE CREAR UN TIKET POR LA CANTIDAD DE: $selectedValue"),
+            actions: <Widget>[
+              TextButton(
+                child: const Text('CREAR TICKET'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  FocusScope.of(context).requestFocus(FocusNode());
+                  _crearTicket();
+                },
+              ),
+              TextButton(
+                child: const Text('CANCELAR'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  FocusScope.of(context).requestFocus(FocusNode());
+                },
+              )
+            ],
+          );
+        });
   }
 }

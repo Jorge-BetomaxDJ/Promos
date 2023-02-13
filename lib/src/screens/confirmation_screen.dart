@@ -5,7 +5,7 @@ import 'package:promos/src/screens/models/container_main_model.dart';
 import 'package:promos/src/screens/models/button_green_icon_model.dart';
 
 class ConfirmationScreen extends StatelessWidget {
-  ConfirmationScreen({
+  const ConfirmationScreen({super.key,
     required this.titleScreen,
     this.titleBodyScreen,
     required this.bodyTitleInformation,
@@ -43,13 +43,14 @@ class ConfirmationScreen extends StatelessWidget {
             width: 100.0.w,
             height: 15.0.h,
             margin: EdgeInsets.only(top: 3.5.h, bottom: 4.0.h),
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               image: DecorationImage(
                   image: AssetImage("assets/images/pulgar_confirmacion.png"),
                   fit: BoxFit.fitHeight),
             ),
           ),
           Container(
+            margin: EdgeInsets.only(bottom: 3.0.h, left: 15.0.w, right: 15.0.w),
             child: Text(
               bodyTitleInformation,
               textAlign: TextAlign.center,
@@ -59,9 +60,9 @@ class ConfirmationScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            margin: EdgeInsets.only(bottom: 3.0.h, left: 15.0.w, right: 15.0.w),
           ),
           Container(
+            margin: EdgeInsets.only(bottom: 4.0.h),
             child: Text(
               bodyInformation,
               style: TextStyle(
@@ -70,7 +71,6 @@ class ConfirmationScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            margin: EdgeInsets.only(bottom: 4.0.h),
           ),
           ButtonGreenIconModel(
             textButton: textFirstButton,

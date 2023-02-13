@@ -22,6 +22,8 @@ class CreateNewTicketResult {
     this.nuc,
     this.folioSerie,
     this.folioNumber,
+    this.amountPaid,
+    this.dateTimeCashierPaid,
   });
 
   late String? ticketId;
@@ -42,13 +44,15 @@ class CreateNewTicketResult {
   late String? nuc;
   late String? folioSerie;
   late String? folioNumber;
+  late int? amountPaid;
+  late String? dateTimeCashierPaid;
 
   factory CreateNewTicketResult.fromJson(Map<String, dynamic> json) => CreateNewTicketResult(
     ticketId: json["TicketID"],
     ticketNumber: json["TicketNumber"],
     dateTimeCreate: json["DateTimeCreate"],
-    ticketAmount: int.parse(json["TicketAmount"] != null ? json["TicketAmount"] : "0"),
-    ticketType: int.parse(json["TicketType"] != null ? json["TicketType"] : "0"),
+    ticketAmount: int.parse(json["TicketAmount"] ?? "0"),
+    ticketType: int.parse(json["TicketType"] ?? "0"),
     dateTimeExpiration: json["DateTimeExpiration"],
     errorCode: int.parse(json["ErrorCode"]),
     errorMessage: json["ErrorMessage"],
@@ -62,6 +66,8 @@ class CreateNewTicketResult {
     nuc: json["NUC"],
     folioSerie: json["FolioSerie"],
     folioNumber: json["FolioNumber"],
+    amountPaid: int.parse(json["AmountPaid"] ?? "0"),
+    dateTimeCashierPaid: json["DateTimeCashierPaid"],
   );
 
   Map<String, dynamic> toJson() => {

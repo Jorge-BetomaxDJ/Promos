@@ -1,5 +1,8 @@
+// ignore_for_file: unused_field, library_private_types_in_public_api, prefer_typing_uninitialized_variables, use_build_context_synchronously
+
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 import 'package:promos/src/constants.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +15,7 @@ import '../components/responsesSOAP/close_session_result.dart';
 import '../components/responsesSOAP/get_session_info_result.dart';
 import '../components/services/close_cashier_session_service.dart';
 import '../components/services/get_cashier_session_info_service.dart';
+import '../components/services/update_cashier_session_service.dart';
 import '../components/util.dart';
 import 'footer.dart';
 import 'models/appBarModel.dart';
@@ -38,9 +42,13 @@ class _GetTurnoState extends State<GetTurno> {
   final cantTicketTEC = TextEditingController();
   late String? _cantTicket = "";
   final fechaTEC = TextEditingController();
-  late String? _fecha = "";
+  late final String _fecha = "";
   final montoTEC = TextEditingController();
   late String? _monto = "";
+  final folioTEC = TextEditingController();
+  late String? _folio = "";
+  final folioNumeroTEC = TextEditingController();
+  late String? _folioNumero = "";
 
   var _errorMessage;
 
@@ -48,7 +56,7 @@ class _GetTurnoState extends State<GetTurno> {
   void initState() {
     _sessionb = false;
     _sessionId = "";
-    sessionFocus = new FocusNode();
+    sessionFocus = FocusNode();
     super.initState();
 
     _consultarSesion();
@@ -65,16 +73,17 @@ class _GetTurnoState extends State<GetTurno> {
             title: "ADMNISTRAR TURNO",
           ),
           body: SingleChildScrollView(
-            child: Center(
+              child: Column(children: [
+            Center(
                 child: Container(
               width: 80.0.w,
-              height: 80.0.h,
+              //height: 80.0.h,
               padding: EdgeInsets.only(top: 1.0.h),
               alignment: Alignment.topCenter,
               child: _getBody(context),
             )),
-          ),
-          persistentFooterButtons: [Footer(true)],
+          ])),
+          persistentFooterButtons: const [Footer(true)],
         )
       ],
     );
@@ -89,66 +98,65 @@ class _GetTurnoState extends State<GetTurno> {
                 fontSize: 18.0.sp,
                 color: kColorWhite,
                 fontWeight: FontWeight.bold)),
-        Container(
-          child: TextFormField(
-              controller: sessionTEC,
-              enabled: !_sessionb,
-              onSaved: (value) {
-                _sessionId = value!;
-                _isEmptySession = false;
-              },
-              // ignore: missing_return
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  setState(() {
-                    _isEmptySession = true;
-                  });
-                  return "Sesion Requerido";
-                } else {
-                  setState(() {
-                    _isEmptySession = false;
-                  });
-                }
-              },
-              focusNode: this.sessionFocus,
-              style: TextStyle(fontSize: 16.0.sp, color: kColorDarkGray),
-              decoration: InputDecoration(
-                  counterText: "",
-                  errorStyle: TextStyle(
+        TextFormField(
+            controller: sessionTEC,
+            enabled: !_sessionb,
+            onSaved: (value) {
+              _sessionId = value!;
+              _isEmptySession = false;
+            },
+            // ignore: missing_return
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                setState(() {
+                  _isEmptySession = true;
+                });
+                return "Sesion Requerido";
+              } else {
+                setState(() {
+                  _isEmptySession = false;
+                });
+              }
+              return null;
+            },
+            focusNode: sessionFocus,
+            style: TextStyle(fontSize: 16.0.sp, color: kColorDarkGray),
+            decoration: InputDecoration(
+                counterText: "",
+                errorStyle: TextStyle(
+                  fontSize: 16.0.sp,
+                  color: kColorWrongField,
+                ),
+                errorBorder: const OutlineInputBorder(
+                    borderSide:
+                        BorderSide(color: kColorWrongField, width: 2.0)),
+                border: const OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: kColorWhite,
+                  ),
+                ),
+                contentPadding: EdgeInsets.only(
+                    top: 1.30.h, bottom: 1.30.h, left: 4.44.w),
+                fillColor: kColorWhite,
+                filled: true,
+                suffixIcon: Padding(
+                  padding: EdgeInsets.only(right: 3.3.w),
+                  child: Icon(
+                    Icons.abc,
+                    color: _isEmptySession
+                        ? kColorWrongField
+                        : kColorGreenButton,
+                    size: 6.0.w,
+                  ),
+                ),
+                // enabledBorder: OutlineInputBorder(
+                //     borderSide:
+                //         BorderSide(color: Colors.grey[400], width: 2.0)),
+                hintText: "session",
+                hintStyle: TextStyle(
                     fontSize: 16.0.sp,
-                    color: kColorWrongField,
-                  ),
-                  errorBorder: OutlineInputBorder(
-                      borderSide:
-                          BorderSide(color: kColorWrongField, width: 2.0)),
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      color: kColorWhite,
-                    ),
-                  ),
-                  contentPadding: EdgeInsets.only(
-                      top: 1.30.h, bottom: 1.30.h, left: 4.44.w),
-                  fillColor: kColorWhite,
-                  filled: true,
-                  suffixIcon: Padding(
-                    padding: EdgeInsets.only(right: 3.3.w),
-                    child: Icon(
-                      Icons.abc,
-                      color: _isEmptySession
-                          ? kColorWrongField
-                          : kColorGreenButton,
-                      size: 6.0.w,
-                    ),
-                  ),
-                  // enabledBorder: OutlineInputBorder(
-                  //     borderSide:
-                  //         BorderSide(color: Colors.grey[400], width: 2.0)),
-                  hintText: "session",
-                  hintStyle: TextStyle(
-                      fontSize: 16.0.sp,
-                      color: kColorDarkGray,
-                      fontWeight: FontWeight.normal))),
-        ),
+                    color: kColorDarkGray,
+                    fontWeight: FontWeight.normal))),
         Visibility(
           visible: _isUpdate,
           child: Column(children: [
@@ -157,22 +165,45 @@ class _GetTurnoState extends State<GetTurno> {
               "LA INFORMACION SE OBTUVO CORRECTAMENTE",
               style: TextStyle(fontSize: 18.sp, color: kColorGreenAlerta),
               textAlign: TextAlign.center,
-              
             ),
             Padding(padding: EdgeInsets.only(top: 1.0.h)),
             Row(
               children: [
                 Expanded(
                     child: Text(
-                  'Cant. Ticket   ',
+                      'Fecha   ',
                       style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
                       textAlign: TextAlign.right,
-
-                )
-                ),
+                    )),
+                Padding(padding: EdgeInsets.only(right: 2.0.h)),
+                Expanded(
+                    child: TextFormField(
+                        enabled: false,
+                        controller: fechaTEC,
+                        decoration: const InputDecoration(
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: kColorWhite,
+                            ),
+                          ),
+                          fillColor: kColorWhite,
+                          filled: true,
+                        )))
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                    child: Text(
+                  'Cant. Ticket   ',
+                  style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
+                  textAlign: TextAlign.right,
+                )),
                 Padding(padding: EdgeInsets.only(right: 2.0.h)),
                 Expanded(
                   child: TextFormField(
+                      enabled: false,
+                      keyboardType: TextInputType.number,
                       controller: cantTicketTEC,
                       onSaved: (value) {
                         _cantTicket = value!;
@@ -181,8 +212,9 @@ class _GetTurnoState extends State<GetTurno> {
                         if (value == null || value.isEmpty) {
                           return "Cantidad Ticket Requerido";
                         }
+                        return null;
                       },
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: kColorWhite,
@@ -197,17 +229,27 @@ class _GetTurnoState extends State<GetTurno> {
             Row(
               children: [
                 Expanded(
-                    child: Text(
-                  'Fecha   ',
-                      style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
-                      textAlign: TextAlign.right,
-                )),
+                  child: Text(
+                    'Monto   ',
+                    style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
+                    textAlign: TextAlign.right,
+                  ),
+                ),
                 Padding(padding: EdgeInsets.only(right: 2.0.h)),
                 Expanded(
                     child: TextFormField(
-                        enabled: false,
-                        controller: fechaTEC,
-                        decoration: InputDecoration(
+                        keyboardType: TextInputType.number,
+                        controller: montoTEC,
+                        onSaved: (value) {
+                          _monto = value!;
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Monto Requerido";
+                          }
+                          return null;
+                        },
+                        decoration: const InputDecoration(
                           border: OutlineInputBorder(
                             borderSide: BorderSide(
                               color: kColorWhite,
@@ -221,7 +263,8 @@ class _GetTurnoState extends State<GetTurno> {
             Row(
               children: [
                 Expanded(
-                  child: Text('Monto   ',
+                  child: Text(
+                    'Folio   ',
                     style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
                     textAlign: TextAlign.right,
                   ),
@@ -229,16 +272,52 @@ class _GetTurnoState extends State<GetTurno> {
                 Padding(padding: EdgeInsets.only(right: 2.0.h)),
                 Expanded(
                     child: TextFormField(
-                        controller: montoTEC,
+                        keyboardType: TextInputType.text,
+                        controller: folioTEC,
                         onSaved: (value) {
-                          _monto = value!;
+                          _folio = value!;
                         },
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return "Monto Requerido";
+                            return "Folio Requerido";
                           }
+                          return null;
                         },
-                        decoration: InputDecoration(
+                        decoration: const InputDecoration(
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: kColorWhite,
+                            ),
+                          ),
+                          fillColor: kColorWhite,
+                          filled: true,
+                        )))
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Folio Numero   ',
+                    style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
+                    textAlign: TextAlign.right,
+                  ),
+                ),
+                Padding(padding: EdgeInsets.only(right: 2.0.h)),
+                Expanded(
+                    child: TextFormField(
+                        keyboardType: TextInputType.number,
+                        controller: folioNumeroTEC,
+                        onSaved: (value) {
+                          _folioNumero = value!;
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Folio Numero Requerido";
+                          }
+                          return null;
+                        },
+                        decoration: const InputDecoration(
                           border: OutlineInputBorder(
                             borderSide: BorderSide(
                               color: kColorWhite,
@@ -252,23 +331,32 @@ class _GetTurnoState extends State<GetTurno> {
           ]),
         ),
         ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: kColorBTNAzulB,
-            foregroundColor: kColorBTNAzulL,
-          ),
-          //onPressed: () => _consultarSesion(),
-          onPressed: null,
-          child: Text('Modificar turno', style: TextStyle(fontSize: 16.0.sp),)
-        ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kColorBTNAzulB,
+              foregroundColor: kColorBTNAzulL,
+            ),
+            onPressed: () {
+              if (_isUpdate) {
+                _modificarSesion(context);
+              } else {
+                null;
+              }
+            },
+            child: Text(
+              'Modificar turno',
+              style: TextStyle(fontSize: 16.0.sp),
+            )),
         Visibility(
           visible: _isSuccess,
           child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-                backgroundColor: kColorBTNRojoB,
-                textStyle: const TextStyle(color: kColorWhite)),
-            onPressed: () => _cerrar(),
-            child: Text('Cerrar turno', style: TextStyle(fontSize: 16.0.sp),)
-          ),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: kColorBTNRojoB,
+                  textStyle: const TextStyle(color: kColorWhite)),
+              onPressed: () => _cerrar(),
+              child: Text(
+                'Cerrar turno',
+                style: TextStyle(fontSize: 16.0.sp),
+              )),
         ),
       ],
     );
@@ -281,29 +369,33 @@ class _GetTurnoState extends State<GetTurno> {
     String userName = prefs.getString('telefono')!;
 
     sessionTEC.text = _sessionId!;
-    print(_sessionId);
-    print(pass);
-    print(userName);
+    if (kDebugMode) {
+      print(_sessionId);
+      print(pass);
+      print(userName);
+    }
+
 
     GetCashierSessionInfoService cashierSessionInfoService =
-        new GetCashierSessionInfoService();
+        GetCashierSessionInfoService();
     Response? response = await cashierSessionInfoService.GetCashierSessionInfo(
         userName, pass!, _sessionId!);
     if (response != null) {
       if (response.statusCode == 200) {
-        print(response.body);
+        //print(response.body);
         var xmlResponse = XmlDocument.parse(response.body);
 
         var xml2Json = Xml2Json();
         xml2Json.parse(xmlResponse.toString());
 
         var jsonResponse = xml2Json.toParker();
-        print("jsonResponse: -----------------------------------");
-        print(jsonResponse);
+        //print("jsonResponse: -----------------------------------");
+        //print(jsonResponse);
 
         var data = jsonDecode(jsonResponse);
-        print("data: -------------------------------------------");
-        print(data);
+        //print("data: -------------------------------------------");
+        //print(data);
+
         getSessionInfoResult = GetSessionInfoResult.fromJson(
             data["soap:Envelope"]["soap:Body"]["GetCashierSessionInfoResponse"]
                 ["GetCashierSessionInfoResult"]);
@@ -312,21 +404,27 @@ class _GetTurnoState extends State<GetTurno> {
             value: jsonEncode(getSessionInfoResult.sessionId));
 
         if (getSessionInfoResult.errorCode == 0) {
-          print("Folio sesion:");
-          print(getSessionInfoResult.folioSerie);
-          print(getSessionInfoResult.sessionId);
+          if (kDebugMode) {
+            print("Folio sesion:");
+            print(getSessionInfoResult.folioSerie);
+            print(getSessionInfoResult.sessionId);
+          }
+
           setState(() {
             _isSuccess = !_isSuccess;
             _isUpdate = true;
-            cantTicketTEC.text =
-                getSessionInfoResult.cantTicketCreated.toString();
             fechaTEC.text = getSessionInfoResult.dateTimeOpen.toString();
-            montoTEC.text =
-                getSessionInfoResult.cashTheoreticalAmount.toString();
+            cantTicketTEC.text = getSessionInfoResult.cantTicketCreated.toString();
+            montoTEC.text = getSessionInfoResult.cashTheoreticalAmount.toString();
+            folioTEC.text = getSessionInfoResult.folioSerie.toString();
+            folioNumeroTEC.text = getSessionInfoResult.folioStartNumber.toString();
           });
         } else {
-          print("no se pudo encontrar el folio");
-          print(getSessionInfoResult.errorMessage);
+          if (kDebugMode) {
+            print("no se pudo encontrar el folio");
+            print(getSessionInfoResult.errorMessage);
+          }
+
           setState(() {
             _errorMessage = getSessionInfoResult.errorMessage;
             _isError = !_isError;
@@ -343,12 +441,15 @@ class _GetTurnoState extends State<GetTurno> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userName = prefs.getString('telefono')!;
 
-    print(sessionn);
-    print(pass);
-    print(userName);
+    if (kDebugMode) {
+      print(sessionn);
+      print(pass);
+      print(userName);
+    }
+
 
     CloseCashierSessionService cashierSessionService =
-        new CloseCashierSessionService();
+        CloseCashierSessionService();
     Response? response = await cashierSessionService.closeCashierSession(
         userName,
         pass!,
@@ -358,19 +459,20 @@ class _GetTurnoState extends State<GetTurno> {
         getSessionInfoResult.handPayAmount.toString());
     if (response != null) {
       if (response.statusCode == 200) {
-        print(response.body);
+        //print(response.body);
         var xmlResponse = XmlDocument.parse(response.body);
 
         var xml2Json = Xml2Json();
         xml2Json.parse(xmlResponse.toString());
 
         var jsonResponse = xml2Json.toParker();
-        print("jsonResponse: -----------------------------------");
-        print(jsonResponse);
+        //print("jsonResponse: -----------------------------------");
+        //print(jsonResponse);
 
         var data = jsonDecode(jsonResponse);
-        print("data: -------------------------------------------");
-        print(data);
+        //print("data: -------------------------------------------");
+        //print(data);
+
         CloseSessionResult closeSessionResult = CloseSessionResult.fromJson(
             data["soap:Envelope"]["soap:Body"]["CloseCashierSessionResponse"]
                 ["CloseCashierSessionResult"]);
@@ -380,8 +482,8 @@ class _GetTurnoState extends State<GetTurno> {
         de que se ce serro o no correctamente el turno
          */
         if (closeSessionResult.errorCode == 0) {
-          print("Turno cerrado:");
-          print(closeSessionResult.sessionId);
+          //print("Turno cerrado:");
+          //print(closeSessionResult.sessionId);
           await Util.storage.write(
               key: "sessionId",
               value: jsonEncode(closeSessionResult.sessionId));
@@ -389,14 +491,93 @@ class _GetTurnoState extends State<GetTurno> {
           Navigator.of(context).pushNamed('/turnoResultado',
               arguments: {"succes": true, "action": "cerrar"});
         } else {
-          print("no se pudo cerrar el turno"); //
-          print(closeSessionResult.errorMessage);
+          //print("no se pudo cerrar el turno"); //
+          //print(closeSessionResult.errorMessage);
 
           Navigator.of(context).pushNamed('/turnoResultado',
               arguments: {"succes": false, "action": "cerrar"});
         }
       }
     }
+  }
+
+  Future<void> _modificarSesion(BuildContext context) async {
+    String? sessionn = await Util.storage.read(key: "sessionId");
+    String? pass = await Util.storage.read(key: "token");
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userName = prefs.getString('telefono')!;
+
+    if (kDebugMode) {
+      print(sessionn);
+      print(pass);
+      print(userName);
+    }
+
+    UpdateCashierSessionService cashierSessionService =
+    UpdateCashierSessionService();
+    Response? response = await cashierSessionService.updateCashierSession(
+        userName,
+        pass!,
+        sessionn!,
+        montoTEC.text,
+        folioTEC.text,
+        folioNumeroTEC.text);
+    if (response != null) {
+      if (response.statusCode == 200) {
+        //print(response.body);
+        var xmlResponse = XmlDocument.parse(response.body);
+
+        var xml2Json = Xml2Json();
+        xml2Json.parse(xmlResponse.toString());
+
+        var jsonResponse = xml2Json.toParker();
+        //print("jsonResponse: -----------------------------------");
+        //print(jsonResponse);
+
+        var data = jsonDecode(jsonResponse);
+        //print("data: -------------------------------------------");
+        //print(data);
+
+        CloseSessionResult closeSessionResult = CloseSessionResult.fromJson(
+            data["soap:Envelope"]["soap:Body"]["UpdateCashierSessionResponse"]
+            ["UpdateCashierSessionResult"]);
+
+        /*
+        mandar el _isSuccess y _isError a la pantalla de admin_turno para que muestre los mensajes
+        de que se ce serro o no correctamente el turno
+         */
+        if (closeSessionResult.errorCode == 0) {
+          //print("Turno modificado:");
+          //print(closeSessionResult.sessionId);
+          Navigator.pop(context);
+          _displayDialog(context, "Sesion modifcada correctamente");
+        } else {
+          //print("no se pudo modificar el turno el turno"); //
+          //print(closeSessionResult.errorMessage);
+          _displayDialog(context, "No se pudo modificar la sesion");
+        }
+      }
+    }
+  }
+
+  _displayDialog(BuildContext context, String mensaje) async {
+    return showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: const Text('Aviso'),
+            content: Text(mensaje),
+            actions: <Widget>[
+              TextButton(
+                child: const Text('OK'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  FocusScope.of(context).requestFocus(FocusNode());
+                },
+              )
+            ],
+          );
+        });
   }
 
   void requestFocus(BuildContext context, FocusNode focusNode) {

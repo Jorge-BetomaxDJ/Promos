@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class MiNombrePantalla extends StatefulWidget {
+  const MiNombrePantalla({super.key});
+
   @override
   MiNombrePantallaState createState() => MiNombrePantallaState();
 }
@@ -13,7 +15,7 @@ class MiNombrePantallaState extends State<MiNombrePantalla> {
       alignment: Alignment.center,
       children: <Widget>[
         Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
               image: DecorationImage(
                   image: AssetImage("assets/images/back.jpg"),
                   fit: BoxFit.cover)),
@@ -45,7 +47,7 @@ class MiNombrePantallaState extends State<MiNombrePantalla> {
   Widget _getBody(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
-        children: <Widget>[],
+        children: const <Widget>[],
       ),
     );
   }

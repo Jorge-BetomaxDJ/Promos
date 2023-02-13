@@ -1,14 +1,15 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'package:flutter/material.dart';
 import 'package:promos/src/components/util.dart';
 import 'package:sizer/sizer.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../constants.dart';
 
 class Footer extends StatefulWidget {
   final bool hasSession;
 
-  Footer(this.hasSession);
+  const Footer(this.hasSession, {super.key});
 
   @override
   _FooterState createState() => _FooterState();
@@ -103,17 +104,17 @@ class _FooterState extends State<Footer> {
            */
           InkWell(
             onTap: () => _showMyDialog(context),
-            child: Container(
+            child: SizedBox(
               width: widget.hasSession ? 20.0.w : 30.0.w,
               child: Column(
                 children: [
                   SizedBox(
+                    height: 4.5.h,
                     child: Icon(
                       Icons.power_settings_new,
                       size: 4.0.h,
                       color: kColorDarkGray,
                     ),
-                    height: 4.5.h,
                   ),
                   Text(
                     "Salir",
@@ -158,6 +159,7 @@ class _FooterState extends State<Footer> {
     Util.cerrarSession(context);
   }
 
+  /*
   void _goHome(BuildContext context) {
     Navigator.of(context).pushNamed("/home");
   }
@@ -173,4 +175,5 @@ class _FooterState extends State<Footer> {
     final Uri _url = Uri.parse('https://www.google.com.mx/');
     await canLaunchUrl(_url) ? await launchUrl(_url) : throw 'Could not launch';
   }
+   */
 }

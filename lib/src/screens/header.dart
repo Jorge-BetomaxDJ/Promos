@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_typing_uninitialized_variables
+
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
 
@@ -7,7 +9,7 @@ class Header extends StatelessWidget {
   final String? _title;
   final String? _subtitle;
   final icon;
-  Header(this._title, this._subtitle, this.icon);
+  const Header(this._title, this._subtitle, this.icon, {super.key});
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -17,12 +19,8 @@ class Header extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-              Container(
-                //width: 50.0.w,
-                //height: 7.0.h,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               )
             ]),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
@@ -45,7 +43,7 @@ class Header extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(
+              SizedBox(
                 width: 60.0.w,
                 height: 5.0.h,
                 child: Column(

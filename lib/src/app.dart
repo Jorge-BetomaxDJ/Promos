@@ -1,45 +1,52 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:promos/src/components/util.dart';
-import 'package:promos/src/providers/temaProvider.dart';
-import 'package:promos/src/screens/abrir_turno.dart';
-import 'package:promos/src/screens/account_bank_success_screen.dart';
-import 'package:promos/src/screens/edit_beneficiario_correct.dart';
-import 'package:promos/src/screens/get_turno.dart';
-import 'package:promos/src/screens/home_page.dart';
-import 'package:promos/src/screens/imprimir_ticket.dart';
-import 'package:promos/src/screens/intro_screen.dart';
-import 'package:promos/src/screens/loading_init_app_page.dart';
-import 'package:promos/src/screens/login_page.dart';
-import 'package:promos/src/screens/nuevo_ticket.dart';
-import 'package:promos/src/screens/register_success.dart';
-import 'package:promos/src/screens/turno_result.dart';
-import 'package:promos/src/screens/admin_turno.dart';
+import 'package:promos/src/screens/ultimos10tikets.dart';
+import 'components/util.dart';
+import 'providers/temaProvider.dart';
+import 'screens/abrir_turno.dart';
+import 'screens/account_bank_success_screen.dart';
+import 'screens/edit_beneficiario_correct.dart';
+import 'screens/get_turno.dart';
+import 'screens/home_page.dart';
+import 'screens/imprimir_ticket.dart';
+import 'screens/intro_screen.dart';
+import 'screens/loading_init_app_page.dart';
+import 'screens/login_page.dart';
+import 'screens/nuevo_ticket.dart';
+import 'screens/register_success.dart';
+import 'screens/reportes.dart';
+import 'screens/turno_result.dart';
+import 'screens/admin_turno.dart';
 import 'package:provider/provider.dart';
 import 'package:sizer/sizer.dart';
 
-import 'components/qr_scan.dart';
+import 'screens/imprimir_ticket_pagado.dart';
+import 'screens/pagar_tiket.dart';
 import 'components/responsesSOAP/login_result.dart';
 import 'components/responsesSOAP/ticket_result.dart';
 
 class MyApp extends StatefulWidget {
-  MyApp();
+  const MyApp({super.key});
   @override
+  // ignore: library_private_types_in_public_api
   _MyAppState createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
+  // ignore: prefer_typing_uninitialized_variables
   var _initialized;
-  String _deviceToken = "";
+  final String _deviceToken = "";
   // bool _error;
   @override
   void initState() {
     _initialized = true;
     // _error = false;
-    print(
+    if (kDebugMode) {
+      print(
         "----------------------------------------------------Iniciando plicacion 2 ----------------------------------------------------");
+    }
     //Util.storage.write(key: "pangeaInitSession", value: "false");
     super.initState();
   }
@@ -71,12 +78,12 @@ class _MyAppState extends State<MyApp> {
             title: 'Material App',
             initialRoute: "/",
             debugShowCheckedModeBanner: false,
-            localizationsDelegates: [
+            localizationsDelegates: const [
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate
             ],
-            supportedLocales: [const Locale('en'), const Locale('es')],
+            supportedLocales: const [Locale('en'), Locale('es')],
             theme: ThemeData(
                 //textTheme: GoogleFonts.openSansTextTheme(),
                 brightness: Brightness.light,
@@ -89,7 +96,7 @@ class _MyAppState extends State<MyApp> {
                   case "/":
                     return _initialized
                         ? LoginPage(_deviceToken)
-                        : LoadingInitAppPage();
+                        : const LoadingInitAppPage();
                   case "/home":
                     LoginResult? loginResponse = settings.arguments as LoginResult?;
                     return HomePage(loginResponse);
@@ -98,21 +105,21 @@ class _MyAppState extends State<MyApp> {
                         settings.arguments as LoginResult?;
                     return IntroScreen(loginResponse!);
                   case "/editBeneficiarioCorrect":
-                    return EditBeneficiarioCorrect();
+                    return const EditBeneficiarioCorrect();
                   case "/bankSuccesScreen":
-                    return AccountBankSuccessScreen();
+                    return const AccountBankSuccessScreen();
                   case "/registerSuccess":
-                    return RegisterSuccess();
+                    return const RegisterSuccess();
                   case "/loadingInitApp":
-                    return LoadingInitAppPage();
+                    return const LoadingInitAppPage();
                   case ("/nuevoTicket"):
-                    return NuevoTicket();
+                    return const NuevoTicket();
                   case ("/adminTurno"):
-                    return AdminTurno();
+                    return const AdminTurno();
                   case ("/getTurno"):
-                    return GetTurno();
+                    return const GetTurno();
                   case ("/abrirTurno"):
-                    return AbrirTurno();
+                    return const AbrirTurno();
                   case ("/turnoResultado"):
                     Map? args = settings.arguments as Map?;
                     return TurnoResult(args!["succes"], args["action"]);
@@ -120,7 +127,14 @@ class _MyAppState extends State<MyApp> {
                     CreateNewTicketResult createNewTicketResult = settings.arguments as CreateNewTicketResult;
                     return ImprimirTicket(createNewTicketResult);
                   case ("/pagarTicket"):
-                    return QrScan();
+                    return const PagarTiket();
+                  case ("/nuevoReporte"):
+                    return const Reportes();
+                  case ("/imprimirTicketPagado"):
+                    CreateNewTicketResult createNewTicketResult = settings.arguments as CreateNewTicketResult;
+                    return ImprimirTicketPagado(createNewTicketResult);
+                  case ("/ultimos10Tickets"):
+                    return const Ultimos10();
                   default:
                     return LoginPage(_deviceToken);
                 }

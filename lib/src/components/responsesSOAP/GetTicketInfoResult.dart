@@ -1,51 +1,53 @@
+// ignore_for_file: file_names
+
 class GetTicketInfoResult {
   GetTicketInfoResult({
-    required this.ticketId,
-    required this.ticketNumber,
-    required this.idTicketType,
-    required this.dateTimeCreate,
-    required this.ticketAmount,
-    required this.amountCurrentBalance,
-    required this.deteTimeExpiration,
-    required this.ticketStatus,
-    required this.ticketStatusName,
-    required this.lastSlotValidation,
-    required this.dateTimeCashierPaid,
-    required this.cashierSessionIdPaid,
-    required this.errorCode,
-    required this.errorMessage,
+    this.ticketId,
+     this.ticketNumber,
+     this.idTicketType,
+     this.dateTimeCreate,
+     this.ticketAmount,
+     this.amountCurrentBalance,
+     this.deteTimeExpiration,
+     this.ticketStatus,
+     this.ticketStatusName,
+     this.lastSlotValidation,
+     this.dateTimeCashierPaid,
+     this.cashierSessionIdPaid,
+     this.errorCode,
+     this.errorMessage,
     //required this.wap,
-    required this.titulo,
-    required this.local,
-    required this.headerText,
-    required this.footerText,
-    required this.legalText,
-    required this.userName,
-    required this.devolutionAmount,
-    required this.winAmount,
-    required this.payableAmount,
-    required this.relatedCode,
-    required this.payableAmountWap,
-    required this.idCageCreate,
-    required this.lastSlotSerialNumberValidation,
-    required this.nuc,
-    required this.folioSerie,
-    required this.folioNumber,
+     this.titulo,
+     this.local,
+     this.headerText,
+     this.footerText,
+     this.legalText,
+     this.userName,
+     this.devolutionAmount,
+     this.winAmount,
+     this.payableAmount,
+     this.relatedCode,
+     this.payableAmountWap,
+     this.idCageCreate,
+     this.lastSlotSerialNumberValidation,
+     this.nuc,
+     this.folioSerie,
+     this.folioNumber,
   });
 
-  String ticketId;
+  String? ticketId;
   String? ticketNumber;
-  String idTicketType;
-  DateTime dateTimeCreate;
-  String ticketAmount;
-  String amountCurrentBalance;
-  DateTime deteTimeExpiration;
-  String ticketStatus;
+  String? idTicketType;
+  DateTime? dateTimeCreate;
+  String? ticketAmount;
+  String? amountCurrentBalance;
+  DateTime? deteTimeExpiration;
+  String? ticketStatus;
   String? ticketStatusName;
   String? lastSlotValidation;
-  DateTime dateTimeCashierPaid;
-  String cashierSessionIdPaid;
-  int errorCode;
+  DateTime? dateTimeCashierPaid;
+  String? cashierSessionIdPaid;
+  int? errorCode;
   String? errorMessage;
   //Wap wap;
   String? titulo;
@@ -54,11 +56,11 @@ class GetTicketInfoResult {
   String? footerText;
   String? legalText;
   String? userName;
-  String devolutionAmount;
-  String winAmount;
-  String payableAmount;
+  String? devolutionAmount;
+  String? winAmount;
+  String? payableAmount;
   String? relatedCode;
-  String payableAmountWap;
+  String? payableAmountWap;
   String? idCageCreate;
   String? lastSlotSerialNumberValidation;
   String? nuc;
@@ -103,14 +105,14 @@ class GetTicketInfoResult {
     "TicketID": ticketId,
     "TicketNumber": ticketNumber,
     "IDTicketType": idTicketType,
-    "DateTimeCreate": dateTimeCreate.toIso8601String(),
+    "DateTimeCreate": dateTimeCreate?.toIso8601String(),
     "TicketAmount": ticketAmount,
     "AmountCurrentBalance": amountCurrentBalance,
-    "DeteTimeExpiration": deteTimeExpiration.toIso8601String(),
+    "DeteTimeExpiration": deteTimeExpiration?.toIso8601String(),
     "TicketStatus": ticketStatus,
     "TicketStatusName": ticketStatusName,
     "LastSlotValidation": lastSlotValidation,
-    "DateTimeCashierPaid": dateTimeCashierPaid.toIso8601String(),
+    "DateTimeCashierPaid": dateTimeCashierPaid?.toIso8601String(),
     "CashierSessionIDPaid": cashierSessionIdPaid,
     "ErrorCode": errorCode,
     "ErrorMessage": errorMessage,

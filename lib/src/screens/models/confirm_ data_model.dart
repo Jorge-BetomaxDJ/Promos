@@ -1,10 +1,11 @@
-import 'package:flutter/cupertino.dart';
+// ignore_for_file: file_names
+
 import 'package:flutter/material.dart';
 import 'package:promos/src/constants.dart';
 import 'package:sizer/sizer.dart';
 
 class ConfirmDataModel extends StatelessWidget {
-  ConfirmDataModel({required this.title, required this.value});
+  const ConfirmDataModel({super.key, required this.title, required this.value});
   final String title;
   final String value;
 

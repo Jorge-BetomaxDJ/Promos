@@ -1,5 +1,8 @@
+// ignore_for_file: library_private_types_in_public_api, use_build_context_synchronously
+
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 import 'package:promos/src/components/responsesSOAP/open_session_result.dart';
 import 'package:promos/src/constants.dart';
@@ -32,11 +35,10 @@ class _AbrirTurnoState extends State<AbrirTurno> {
   final montoTEC = TextEditingController();
   late String? _monto = "";
 
-  var _errorMessage;
 
   @override
   void initState() {
-    sessionFocus = new FocusNode();
+    sessionFocus = FocusNode();
     super.initState();
   }
 
@@ -51,16 +53,17 @@ class _AbrirTurnoState extends State<AbrirTurno> {
             title: "ABRIR TURNO",
           ),
           body: SingleChildScrollView(
-            child: Center(
+              child: Column(children: [
+            Center(
                 child: Container(
               width: 80.0.w,
-              height: 80.0.h,
+              //height: 80.0.h,
               padding: EdgeInsets.only(top: 1.0.h),
               alignment: Alignment.topCenter,
               child: _getBody(context),
             )),
-          ),
-          persistentFooterButtons: [Footer(true)],
+          ])),
+          persistentFooterButtons: const [Footer(true)],
         )
       ],
     );
@@ -81,8 +84,8 @@ class _AbrirTurnoState extends State<AbrirTurno> {
                 Expanded(
                     child: Text(
                   'Folio Serie',
-                      style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
-                      textAlign: TextAlign.right,
+                  style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
+                  textAlign: TextAlign.right,
                 )),
                 Padding(padding: EdgeInsets.only(right: 2.0.h)),
                 Expanded(
@@ -91,36 +94,7 @@ class _AbrirTurnoState extends State<AbrirTurno> {
                       onSaved: (value) {
                         _folio = value!;
                       },
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: kColorWhite,
-                          ),
-                        ),
-                        fillColor: kColorWhite,
-                        filled: true,
-                      )
-                  ),
-                )
-              ],
-            ),
-            Row(
-              children: [
-                Expanded(
-                    child: Text(
-                  'Número inicio folio',
-                      style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
-                      textAlign: TextAlign.right,
-                )),
-                Padding(padding: EdgeInsets.only(right: 2.0.h)),
-                Expanded(
-                  child: TextFormField(
-                    keyboardType: TextInputType.number,
-                      controller: numeroComienzoTEC,
-                      onSaved: (value) {
-                        _numeroComienzo = value!;
-                      },
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: kColorWhite,
@@ -135,7 +109,36 @@ class _AbrirTurnoState extends State<AbrirTurno> {
             Row(
               children: [
                 Expanded(
-                  child: Text('Monto',
+                    child: Text(
+                  'Número inicio folio',
+                  style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
+                  textAlign: TextAlign.right,
+                )),
+                Padding(padding: EdgeInsets.only(right: 2.0.h)),
+                Expanded(
+                  child: TextFormField(
+                      keyboardType: TextInputType.number,
+                      controller: numeroComienzoTEC,
+                      onSaved: (value) {
+                        _numeroComienzo = value!;
+                      },
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: kColorWhite,
+                          ),
+                        ),
+                        fillColor: kColorWhite,
+                        filled: true,
+                      )),
+                )
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Monto',
                     style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
                     textAlign: TextAlign.right,
                   ),
@@ -154,7 +157,7 @@ class _AbrirTurnoState extends State<AbrirTurno> {
                           }
                           return null;
                         },
-                        decoration: InputDecoration(
+                        decoration: const InputDecoration(
                           border: OutlineInputBorder(
                             borderSide: BorderSide(
                               color: kColorWhite,
@@ -173,9 +176,11 @@ class _AbrirTurnoState extends State<AbrirTurno> {
             foregroundColor: kColorBTNAzulL,
           ),
           onPressed: _isSuccess ? null : () => _abrir(),
-          child: Text('Abrir Nuevo Turno',
+          child: Text(
+            'Abrir Nuevo Turno',
             style: TextStyle(fontSize: 16.0.sp),
-            textAlign: TextAlign.center,),
+            textAlign: TextAlign.center,
+          ),
         ),
         Visibility(
           visible: _isSuccess,
@@ -183,11 +188,13 @@ class _AbrirTurnoState extends State<AbrirTurno> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               IconButton(
-                icon: const Icon(Icons.check_circle),iconSize: 50,
+                icon: const Icon(Icons.check_circle),
+                iconSize: 50,
                 color: kColorGreenAlerta,
                 onPressed: () {},
               ),
-              Text("TURNO NUEVO CREADO CORRECTAMENTE",
+              Text(
+                "TURNO NUEVO CREADO CORRECTAMENTE",
                 style: TextStyle(fontSize: 16.0.sp, color: kColorGreenAlerta),
                 textAlign: TextAlign.center,
               ),
@@ -200,11 +207,13 @@ class _AbrirTurnoState extends State<AbrirTurno> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               IconButton(
-                icon: const Icon(Icons.cancel),iconSize: 50,
+                icon: const Icon(Icons.cancel),
+                iconSize: 50,
                 color: Colors.red,
                 onPressed: () {},
               ),
-              Text("NO SE PUDO CREAR TURNO",
+              Text(
+                "NO SE PUDO CREAR TURNO",
                 style: TextStyle(fontSize: 16.0.sp, color: kColorRojoAlerta),
                 textAlign: TextAlign.center,
               ),
@@ -216,36 +225,39 @@ class _AbrirTurnoState extends State<AbrirTurno> {
   }
 
   Future<void> _abrir() async {
-    if (!_monto!.isEmpty) {
+    if (_monto!.isNotEmpty) {
       String? sessionn = await Util.storage.read(key: "sessionId");
       String? pass = await Util.storage.read(key: "token");
       SharedPreferences prefs = await SharedPreferences.getInstance();
       String userName = prefs.getString('telefono')!;
 
-      print(sessionn);
-      print(pass);
-      print(userName);
+      if (kDebugMode) {
+        print(sessionn);
+        print(pass);
+        print(userName);
+      }
+
 
       OpenCashierSessionService openCashierSessionService =
-          new OpenCashierSessionService();
+          OpenCashierSessionService();
       Response? response = await openCashierSessionService.penCashierSession(
           userName, pass!, _monto!, _folio!, _numeroComienzo!);
 
       if (response != null) {
         if (response.statusCode == 200) {
-          print(response.body);
+          //print(response.body);
           var xmlResponse = XmlDocument.parse(response.body);
 
           var xml2Json = Xml2Json();
           xml2Json.parse(xmlResponse.toString());
 
           var jsonResponse = xml2Json.toParker();
-          print("jsonResponse: -----------------------------------");
-          print(jsonResponse);
+          //print("jsonResponse: -----------------------------------");
+          //print(jsonResponse);
 
           var data = jsonDecode(jsonResponse);
-          print("data: -------------------------------------------");
-          print(data);
+          //print("data: -------------------------------------------");
+          //print(data);
 
           OpenSessionResponse openSessionResponse =
               OpenSessionResponse.fromJson(data["soap:Envelope"]["soap:Body"]
@@ -258,18 +270,17 @@ class _AbrirTurnoState extends State<AbrirTurno> {
           de que se ce serro o no correctamente el turno
            */
           if (openSessionResponse.errorCode == 0) {
-            print("Turno Creado correctamente:");
-            print(openSessionResponse.folioSerie);
+            //print("Turno Creado correctamente:");
+            //print(openSessionResponse.folioSerie);
             setState(() {
               _isSuccess = !_isSuccess;
             });
             Navigator.of(context).pushNamed('/turnoResultado',
                 arguments: {"succes": true, "action": "crear"});
           } else {
-            print("no se pudo cerrar el turno"); //
-            print(openSessionResponse.errorMessage);
+            //print("no se pudo cerrar el turno"); //
+            //print(openSessionResponse.errorMessage);
             setState(() {
-              _errorMessage = openSessionResponse.errorMessage;
               _isError = !_isError;
             });
             Navigator.of(context).pushNamed('/turnoResultado',
