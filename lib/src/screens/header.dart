@@ -1,28 +1,26 @@
+// ignore_for_file: prefer_typing_uninitialized_variables
+
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
 
 import '../constants.dart';
 
 class Header extends StatelessWidget {
-  final String _title;
-  final String _subtitle;
+  final String? _title;
+  final String? _subtitle;
   final icon;
-  Header(this._title, this._subtitle, this.icon);
+  const Header(this._title, this._subtitle, this.icon, {super.key});
   @override
   Widget build(BuildContext context) {
     return Container(
         padding: EdgeInsets.only(top: 6.0.h),
-        color: kColorWhite,
+        color: kColorHead,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-              Container(
-                //width: 50.0.w,
-                //height: 7.0.h,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               )
             ]),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
@@ -37,7 +35,7 @@ class Header extends StatelessWidget {
                       child: IconButton(
                           icon: Icon(
                             Icons.arrow_back,
-                            color: kColorDarkBlue,
+                            color: kColorWhite,
                             size: 4.0.h,
                           ),
                           onPressed: () => Navigator.pop(context)),
@@ -45,7 +43,7 @@ class Header extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(
+              SizedBox(
                 width: 60.0.w,
                 height: 5.0.h,
                 child: Column(
@@ -53,38 +51,40 @@ class Header extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Text(
-                      _title,
+                      _title!,
                       style: TextStyle(
-                          color: kColorDarkBlue,
+                          color: kColorWhite,
                           fontSize: 14.0.sp,
                           fontWeight: FontWeight.bold),
                     ),
                     if (_subtitle != null)
                       Text(
-                        _subtitle,
+                        _subtitle!,
                         style: TextStyle(
-                          color: kColorDarkGray,
+                          color: kColorWhite,
                           fontSize: 6.0.sp,
                         ),
                       )
                   ],
                 ),
               ),
-              Container(
-                width: 20.0.w,
-                height: 5.0.h,
-                padding: EdgeInsets.only(right: 6.0.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Icon(
-                      icon,
-                      color: kColorDarkBlue,
-                      size: 6.0.w,
-                    ),
-                  ],
-                ),
-              )
+                Container(
+                  width: 20.0.w,
+                  height: 5.0.h,
+                  padding: EdgeInsets.only(right: 6.0.w),
+                  child:
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (icon !=  null)
+                      Icon(
+                        icon,
+                        color: kColorWhite,
+                        size: 6.0.w,
+                      ),
+                    ],
+                  ),
+                )
             ])
           ],
         ));

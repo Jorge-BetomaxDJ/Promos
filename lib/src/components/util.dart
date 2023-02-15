@@ -1,32 +1,20 @@
+// ignore_for_file: constant_identifier_names, use_build_context_synchronously
+
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:http/http.dart';
 import 'package:intl/intl.dart';
-import 'package:promos/src/components/services/exchangeratesapi_service.dart';
 import 'package:promos/src/components/services/param_service.dart';
 import 'package:sizer/sizer.dart';
 
-import 'entities/cuenta_bancaria.dart';
-
 class Util {
   static const String URL_BASE =
-      "http://promos-ruta.online/com.slots.api.ws/wsCashFlow.asmx";
+      "https://promos-ruta.online/com.slots.api.ws/wsCashFlow.asmx";
   static const String TOKEN = "9EB6D063FE91";
-  //static const String URL_BASE = "https://qa.facturalia-service.com/ApiVolaris/api/rest";
-  //static const String URL_BASE = "http://app.remexas.digital/APIPecuniam";
-  //static const String URL_BASE = "http://192.168.1.72:8080";
-  //static const String API_KEY_CONEKTA = "key_Apdr3taYqLGmxrybwqzwVHg";
-  //double COMISION = 1.5;
-  //double COMISION_ENVIO = 0.007;
-  //int DURACION_SESSION = 1;
-  static final storage = new FlutterSecureStorage();
-  static final String pangeaPublicKey =
-      "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuOUfBpqmsteyGJJFKYs4alvcTzwOy50E8EWrnQj7EkH7wvgNzVrOVthWzlWSvV4zI+lM5Cf8tJo+3L1tQPdU80h93Hq4sY0utzwtybXdfd8P1c6t1ehDyYQHBuiuSdmStOLFzKqubuP+VWO9oOD8QvvCmYvZquTTiCYYUyz17xope0O8BAJZ5QAJ6+bxC0wTy7U+9oCylHLcsG+DzT0jO9sY1XuLUqZhg5UPmDqSnX4QbFFVDSg9YrCR38IbbeWB8vIt7ht2CCf4crMClmp39CEUHRfMyYZ+X/il90UfTz3qE0Y/jY5P69geazbc5GcH6YPPTH9gaLOBq+FSLIJHjwIDAQAB";
-  static final String pangeaPartnerIdentifier = "bitmarcs";
+  static const storage = FlutterSecureStorage();
   static Timer? timerr;
 
   static String utf8convert(String text) {
@@ -80,25 +68,11 @@ class Util {
     );
   }
 
-  static Future<int> getExchangeDolar() async {
-    var dolarValue = 0;
-    ExchangeratesapiService exchangeratesapiService =
-        new ExchangeratesapiService();
-    try {
-      Response? response = await exchangeratesapiService.getChangeLocal();
-      //print("Estableciendo valor de dolar de: la API");
-      dolarValue = response?.body as int;
-      return dolarValue;
-    } catch (e) {
-      return dolarValue;
-    }
-  }
-
   static List<DropdownMenuItem<String>> getMeses() {
     List<DropdownMenuItem<String>> items = [];
     List<String> meses = [];
     for (int i = 1; i <= 12; i++) {
-      meses.add(i < 10 ? "0" + i.toString() : i.toString());
+      meses.add(i < 10 ? "0$i" : i.toString());
     }
     for (String mes in meses) {
       items.add(DropdownMenuItem(value: mes, child: Text(mes)));
@@ -119,8 +93,8 @@ class Util {
 
   static List<DropdownMenuItem<String>> getAnios() {
     List<DropdownMenuItem<String>> items = [];
-    var now = new DateTime.now();
-    var formatter = new DateFormat('yyyy');
+    var now = DateTime.now();
+    var formatter = DateFormat('yyyy');
     String anio = formatter.format(now);
     int anioInt = int.parse(anio);
     List<String> anios = [];
@@ -163,26 +137,16 @@ class Util {
     return parts.join('.');
   }
 
-  static bool hasCuentaInterna(List<CuentaBancaria> cuentas) {
-    bool flag = false;
-    for (CuentaBancaria cuentaBancaria in cuentas) {
-      if (cuentaBancaria.tiposUsoCuenta?.idTipousocuenta == 1) {
-        flag = true;
-      }
-    }
-    return flag;
-  }
-
   static String mascaraCuenta(String cuenta) {
     String digi = cuenta.substring(cuenta.length - 4);
     int numDigi = cuenta.length;
     String mascaraCuenta = "";
     switch (numDigi) {
       case 16:
-        mascaraCuenta = "**** **** **** " + digi;
+        mascaraCuenta = "**** **** **** $digi";
         break;
       case 18:
-        mascaraCuenta = "** **** **** **** " + digi;
+        mascaraCuenta = "** **** **** **** $digi";
         break;
     }
     return mascaraCuenta;
@@ -210,11 +174,11 @@ class Util {
     //print(miInitSession);
     if (miInitSession == "true") {
       //print('_initializeTimer Inicia contador');
-      String? _DURACION_SESSION =
+      String? duracionSession =
           await Util.storage.read(key: "DURACION_SESSION");
-      int DURACION_SESSION = int.parse(_DURACION_SESSION!);
+      int duracionSessionI = int.parse(duracionSession!);
       timerr =
-          Timer(Duration(minutes: DURACION_SESSION), () => logOutUser(context));
+          Timer(Duration(minutes: duracionSessionI), () => logOutUser(context));
     }
   }
 
@@ -237,7 +201,7 @@ class Util {
   }
 
   static Future<void> getDuracionSession(String token) async {
-    ParamService paramsService = new ParamService();
+    ParamService paramsService = ParamService();
     try {
       String? response =
           await paramsService.getParametro(token, "DURACION_SESSION_MINUTOS");
@@ -248,7 +212,7 @@ class Util {
   }
 
   static Future<void> getComisionBitmarcs(String token) async {
-    ParamService paramsService = new ParamService();
+    ParamService paramsService = ParamService();
     try {
       String? response =
           await paramsService.getParametro(token, "BITMARCS_COMISION");
@@ -259,7 +223,7 @@ class Util {
   }
 
   static Future<void> getComiaionBitmarcsEnvio(String token) async {
-    ParamService paramsService = new ParamService();
+    ParamService paramsService = ParamService();
     try {
       String? response =
           await paramsService.getParametro(token, "BITMARCS_COMISION_ENVIO");

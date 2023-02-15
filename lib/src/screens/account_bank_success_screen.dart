@@ -5,6 +5,8 @@ import 'package:promos/src/constants.dart';
 import 'package:promos/src/screens/models/appBarModel.dart';
 
 class AccountBankSuccessScreen extends StatelessWidget {
+  const AccountBankSuccessScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -43,7 +45,7 @@ class AccountBankSuccessScreen extends StatelessWidget {
           ),
           // bottomNavigationBar: BottomAppBar(
           //     color: Colors.transparent, elevation: 0, child: Footer()),
-          persistentFooterButtons: [Footer(true)],
+          persistentFooterButtons: const [Footer(true)],
         ),
       ],
     );

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 
 import '../util.dart';
@@ -9,12 +10,11 @@ class GetTicketWAPInfo{
       String ticketNumber) async {
     var url = Uri.parse(Util.URL_BASE);
 
-    String _body = '''
-      <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
+    String body = '''      <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
        <soapenv:Header/>
        <soapenv:Body>
         <prom:GetTicketWAPInfo>
-          <prom:TicketNumber>''' +ticketNumber + '''</prom:TicketNumber>
+          <prom:TicketNumber>$ticketNumber</prom:TicketNumber>
         </prom:GetTicketWAPInfo>
        </soapenv:Body>
     </soapenv:Envelope>
@@ -25,15 +25,17 @@ class GetTicketWAPInfo{
       final response = await post(url,
           headers: {
             "Content-Type": "text/xml; charset=utf-8",
-            "Content-Length": utf8.encode(_body).length.toString(),
+            "Content-Length": utf8.encode(body).length.toString(),
             "SOAPAction": "http://Promos.CashFlow.com/GetTicketWAPInfo"
           },
-          body: utf8.encode(_body));
+          body: utf8.encode(body));
 
 
       return response;
     } catch (e) {
-      print(e);
+      if (kDebugMode) {
+        print(e);
+      }
       return null;
     }
   }

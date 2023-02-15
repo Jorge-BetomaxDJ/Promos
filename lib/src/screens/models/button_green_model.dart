@@ -4,8 +4,8 @@ import 'package:sizer/sizer.dart';
 import '../../constants.dart';
 
 class ButtonGreenModel extends StatelessWidget {
-  ButtonGreenModel(
-      {required this.textButton,
+  const ButtonGreenModel(
+      {super.key, required this.textButton,
       required this.onPressedButton,
       required this.loading});
 
@@ -20,8 +20,7 @@ class ButtonGreenModel extends StatelessWidget {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.only(
-              top: 1.5.h, bottom: 1.5.h, left: 6.6.w, right: 6.6.w),
-          primary: kColorGreenButton,
+              top: 1.5.h, bottom: 1.5.h, left: 6.6.w, right: 6.6.w), backgroundColor: kColorGreenButton,
         ),
         onPressed: onPressedButton,
         child: Row(
@@ -39,7 +38,7 @@ class ButtonGreenModel extends StatelessWidget {
                 height: 20,
                 width: 20,
                 margin: const EdgeInsets.only(left: 20),
-                child: CircularProgressIndicator(
+                child: const CircularProgressIndicator(
                     valueColor:
                         AlwaysStoppedAnimation<Color>(kColorGreenButton)),
               )

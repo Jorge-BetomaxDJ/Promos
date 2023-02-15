@@ -1,3 +1,5 @@
+// ignore_for_file: file_names
+
 import 'package:flutter/material.dart';
 
 import '../constants.dart';
@@ -12,9 +14,9 @@ class TemaProvider with ChangeNotifier {
   }
 
   set isDark(bool isDark) {
-    this._isDark = isDark;
-    this.colorBase = isDark ? kColorDarkBlue : kColorWhite;
-    this.textBase = isDark ? kColorWhite : kColorDarkBlue;
+    _isDark = isDark;
+    colorBase = isDark ? kColorDarkBlue : kColorWhite;
+    textBase = isDark ? kColorWhite : kColorDarkBlue;
     notifyListeners();
   }
 }

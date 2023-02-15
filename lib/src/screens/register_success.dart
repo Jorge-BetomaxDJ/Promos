@@ -6,6 +6,8 @@ import 'models/button_green_icon_model.dart';
 import 'models/container_main_model.dart';
 
 class RegisterSuccess extends StatelessWidget {
+  const RegisterSuccess({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Stack(alignment: Alignment.center, children: <Widget>[
@@ -18,7 +20,7 @@ class RegisterSuccess extends StatelessWidget {
                   heightFactor: 1.00,
                   alignment: Alignment.topCenter,
                   child: _getBody(context))),
-          persistentFooterButtons: [Footer(false)])
+          persistentFooterButtons: const [Footer(false)])
     ]);
   }
 
@@ -30,7 +32,7 @@ class RegisterSuccess extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-              ContainerMainModel(
+              const ContainerMainModel(
                 titleScreen: "Registro",
                 titleBodyScreen: '',
               ),
@@ -38,21 +40,23 @@ class RegisterSuccess extends StatelessWidget {
                   width: 100.0.w,
                   height: 15.0.h,
                   margin: EdgeInsets.only(top: 10.0.h, bottom: 5.0.h),
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                       image: DecorationImage(
                           image: AssetImage("assets/images/wait.png"),
                           fit: BoxFit.fitHeight))),
               Container(
+                  margin: EdgeInsets.only(
+                      bottom: 3.0.h, left: 15.0.w, right: 15.0.w),
                   child: Text("Registro exitoso",
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 11.0.sp,
                         color: kColorWhite,
                         fontWeight: FontWeight.bold,
-                      )),
-                  margin: EdgeInsets.only(
-                      bottom: 3.0.h, left: 15.0.w, right: 15.0.w)),
+                      ))),
               Container(
+                  margin: EdgeInsets.only(
+                      bottom: 3.0.h, left: 15.0.w, right: 15.0.w),
                   child: Text(
                       "Sus documentos se evaluarán y una vez aprobados podrá entrar a su cuenta.",
                       textAlign: TextAlign.center,
@@ -60,9 +64,7 @@ class RegisterSuccess extends StatelessWidget {
                         fontSize: 14.0.sp,
                         color: kColorWhite,
                         fontWeight: FontWeight.bold,
-                      )),
-                  margin: EdgeInsets.only(
-                      bottom: 3.0.h, left: 15.0.w, right: 15.0.w))
+                      )))
             ])),
         Expanded(
             child: Container(

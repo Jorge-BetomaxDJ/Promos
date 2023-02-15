@@ -1,5 +1,8 @@
+// ignore_for_file: non_constant_identifier_names
+
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 
 import '../util.dart';
@@ -12,19 +15,18 @@ class PayTicketWAPService{
     var url = Uri.parse(Util.URL_BASE);
     String token = Util.TOKEN;
 
-    String _body = '''
-      <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
+    String body = '''      <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
        <soapenv:Header/>
          <soapenv:Body>
             <prom:PayTicketWAP>
               <prom:Data>
-                <prom:UserName>''' +userName + '''</prom:UserName>
-                <prom:PassWord>''' +password + '''</prom:PassWord>
-                <prom:Token>''' +token + '''</prom:Token>
-                <prom:SessionID>''' + sessionId + '''</prom:SessionID>
-                <prom:TicketID>''' +ticketID + '''</prom:TicketID>
-                <prom:TicketNumber>''' +ticketNumber + '''</prom:TicketNumber>
-                <prom:ValidationCode>''' +validationCode + '''</prom:ValidationCode>
+                <prom:UserName>$userName</prom:UserName>
+                <prom:PassWord>$password</prom:PassWord>
+                <prom:Token>$token</prom:Token>
+                <prom:SessionID>$sessionId</prom:SessionID>
+                <prom:TicketID>$ticketID</prom:TicketID>
+                <prom:TicketNumber>$ticketNumber</prom:TicketNumber>
+                <prom:ValidationCode>$validationCode</prom:ValidationCode>
               </prom:Data>
             </prom:PayTicketWAP>
           </soapenv:Body>
@@ -36,15 +38,17 @@ class PayTicketWAPService{
       final response = await post(url,
           headers: {
             "Content-Type": "text/xml; charset=utf-8",
-            "Content-Length": utf8.encode(_body).length.toString(),
+            "Content-Length": utf8.encode(body).length.toString(),
             "SOAPAction": "http://Promos.CashFlow.com/PayTicketWAP"
           },
-          body: utf8.encode(_body));
+          body: utf8.encode(body));
 
 
       return response;
     } catch (e) {
-      print(e);
+      if (kDebugMode) {
+        print(e);
+      }
       return null;
     }
   }

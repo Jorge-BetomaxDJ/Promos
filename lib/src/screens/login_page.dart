@@ -1,5 +1,8 @@
+// ignore_for_file: library_private_types_in_public_api, no_logic_in_create_state, prefer_typing_uninitialized_variables, use_build_context_synchronously
+
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart';
@@ -15,13 +18,13 @@ import '../components/responsesSOAP/login_result.dart';
 
 class LoginPage extends StatefulWidget {
   final String _deviceToken;
-  LoginPage(this._deviceToken);
+  const LoginPage(this._deviceToken, {super.key});
   @override
-  _LoginPageState createState() => _LoginPageState(this._deviceToken);
+  _LoginPageState createState() => _LoginPageState(_deviceToken);
 }
 
 class _LoginPageState extends State<LoginPage> {
-  late String _deviceToken;
+  late final String _deviceToken;
   _LoginPageState(this._deviceToken);
 
   late bool _loading;
@@ -46,8 +49,8 @@ class _LoginPageState extends State<LoginPage> {
     _loading = false;
     _password = "";
     _errorMessage = null;
-    telefonoFocus = new FocusNode();
-    paswordFocus = new FocusNode();
+    telefonoFocus = FocusNode();
+    paswordFocus = FocusNode();
     _isEmptyPhone = false;
     _isEmptyPass = false;
     _obscureConfirmPass = true;
@@ -67,7 +70,7 @@ class _LoginPageState extends State<LoginPage> {
       children: <Widget>[
         Container(
           // color: Color(0xff2e3a59),
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
               image: DecorationImage(
                   image: AssetImage("assets/images/back.png"),
                   fit: BoxFit.cover,
@@ -96,11 +99,11 @@ class _LoginPageState extends State<LoginPage> {
           //height: 10.0.h,
           margin: EdgeInsets.only(top: 6.0.h),
           //color: Colors.green,
-          child: Text(
+          child: const Text(
             "BIENVENIDO",
             textAlign: TextAlign.center,
             //overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
                 color: Color(0xFF6bf6ff),
                 fontWeight: FontWeight.bold,
                 fontSize: 30),
@@ -111,11 +114,11 @@ class _LoginPageState extends State<LoginPage> {
           height: 8.0.h,
           padding: EdgeInsets.only(right: 7.5.w, left: 7.5.w, top: 1.0.h),
           margin: EdgeInsets.only(top: 7.0.h),
-          child: Text(
+          child: const Text(
             "INICIE SESION CON SU CUENTA",
             textAlign: TextAlign.center,
             //overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
                 color: Color(0xFF6bf6ff),
                 fontWeight: FontWeight.bold,
                 fontSize: 20),
@@ -126,13 +129,18 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             children: [
               Container(
+                margin: EdgeInsets.only(bottom: 1.30.h, top: 5.20.h),
                 child: Text(
                   "Usuario",
                   style: TextStyle(fontSize: 14.0.sp, color: kColorWhite),
                 ),
-                margin: EdgeInsets.only(bottom: 1.30.h, top: 5.20.h),
               ),
               Container(
+                margin: EdgeInsets.only(
+                  bottom: 1.30.h,
+                  left: 8.0.w,
+                  right: 8.0.w,
+                ),
                 child: TextFormField(
                   controller: tel,
                   enabled: !_loading,
@@ -152,8 +160,9 @@ class _LoginPageState extends State<LoginPage> {
                         _isEmptyPhone = false;
                       });
                     }
+                    return null;
                   },
-                  focusNode: this.telefonoFocus,
+                  focusNode: telefonoFocus,
                   onEditingComplete: () => requestFocus(context, paswordFocus),
                   // onEditingComplete: _clearError(),
                   //inputFormatters: [
@@ -167,10 +176,10 @@ class _LoginPageState extends State<LoginPage> {
                         fontSize: 10.0.sp,
                         color: kColorWrongField,
                       ),
-                      errorBorder: OutlineInputBorder(
+                      errorBorder: const OutlineInputBorder(
                           borderSide:
                               BorderSide(color: kColorWrongField, width: 2.0)),
-                      border: OutlineInputBorder(
+                      border: const OutlineInputBorder(
                         borderSide: BorderSide(
                           color: kColorWhite,
                         ),
@@ -199,20 +208,16 @@ class _LoginPageState extends State<LoginPage> {
                           fontWeight: FontWeight.normal)),
                   keyboardType: TextInputType.emailAddress,
                 ),
-                margin: EdgeInsets.only(
-                  bottom: 1.30.h,
-                  left: 8.0.w,
-                  right: 8.0.w,
-                ),
               ),
               Container(
+                margin: EdgeInsets.only(bottom: 1.30.h),
                 child: Text(
                   "Ingresa tu contraseña",
                   style: TextStyle(fontSize: 14.0.sp, color: kColorWhite),
                 ),
-                margin: EdgeInsets.only(bottom: 1.30.h),
               ),
               Container(
+                margin: EdgeInsets.only(left: 8.0.w, right: 8.0.w),
                 child: TextFormField(
                   obscureText: _obscureConfirmPass,
                   enabled: !_loading,
@@ -232,8 +237,9 @@ class _LoginPageState extends State<LoginPage> {
                         _isEmptyPass = false;
                       });
                     }
+                    return null;
                   },
-                  focusNode: this.paswordFocus,
+                  focusNode: paswordFocus,
                   inputFormatters: [
                     LengthLimitingTextInputFormatter(30),
                     FilteringTextInputFormatter.deny(RegExp(r"\s"))
@@ -244,10 +250,10 @@ class _LoginPageState extends State<LoginPage> {
                         fontSize: 10.0.sp,
                         color: kColorWrongField,
                       ),
-                      errorBorder: OutlineInputBorder(
+                      errorBorder: const OutlineInputBorder(
                           borderSide:
                               BorderSide(color: kColorWrongField, width: 2.0)),
-                      border: OutlineInputBorder(
+                      border: const OutlineInputBorder(
                         borderSide: BorderSide(
                           color: kColorWhite,
                         ),
@@ -280,13 +286,12 @@ class _LoginPageState extends State<LoginPage> {
                           color: kColorDarkGray,
                           fontWeight: FontWeight.normal)),
                 ),
-                margin: EdgeInsets.only(left: 8.0.w, right: 8.0.w),
               ),
               Container(
+                margin: EdgeInsets.only(top: 3.50.h, right: 8.0.w, left: 8.0.w),
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(vertical: 1.55.h),
-                    primary: kColorGreenButton,
+                    padding: EdgeInsets.symmetric(vertical: 1.55.h), backgroundColor: kColorGreenButton,
                   ),
                   onPressed: onPressedLogin,
                   child: Row(
@@ -304,14 +309,13 @@ class _LoginPageState extends State<LoginPage> {
                           height: 20,
                           width: 20,
                           margin: const EdgeInsets.only(left: 20),
-                          child: CircularProgressIndicator(
+                          child: const CircularProgressIndicator(
                               valueColor: AlwaysStoppedAnimation<Color>(
                                   kColorGreenButton)),
                         )
                     ],
                   ),
                 ),
-                margin: EdgeInsets.only(top: 3.50.h, right: 8.0.w, left: 8.0.w),
               ),
               Container(
                   margin: EdgeInsets.only(top: 1.0.h),
@@ -319,7 +323,7 @@ class _LoginPageState extends State<LoginPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        _errorMessage != null ? _errorMessage : "",
+                        _errorMessage ?? "",
                         style: TextStyle(
                             color: kColorWrongField,
                             fontSize: 11.0.sp,
@@ -346,21 +350,21 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),*/
               Container(
+                decoration:
+                    BoxDecoration(border: Border.all(color: kColorDarkGray)),
+                margin: EdgeInsets.only(top: 3.0.h, left: 8.0.w, right: 8.0.w),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     TextButton(
-                      child: Text("¿Olvidó su contraseña?",
-                          style: TextStyle(
-                              color: Color(0xFFd76b6b), fontSize: 11.0.sp)),
                       onPressed: () => _showForgotPass(context),
                       style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                      child: Text("¿Olvidó su contraseña?",
+                          style: TextStyle(
+                              color: const Color(0xFFd76b6b), fontSize: 11.0.sp)),
                     ),
                   ],
                 ),
-                decoration:
-                    BoxDecoration(border: Border.all(color: kColorDarkGray)),
-                margin: EdgeInsets.only(top: 3.0.h, left: 8.0.w, right: 8.0.w),
               ),
               /*Container(
                 child: ElevatedButton(
@@ -392,7 +396,7 @@ class _LoginPageState extends State<LoginPage> {
               Container(
                 width: 20.0.w,
                 height: 8.h,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   image: DecorationImage(
                       fit: BoxFit.scaleDown,
                       image: AssetImage("assets/images/prometeo_2_2.png")),
@@ -401,7 +405,7 @@ class _LoginPageState extends State<LoginPage> {
               Container(
                 width: 60.0.w,
                 height: 8.h,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   image: DecorationImage(
                       fit: BoxFit.scaleDown,
                       image: AssetImage(
@@ -422,13 +426,13 @@ class _LoginPageState extends State<LoginPage> {
       //String imeiNo = await DeviceInformation.deviceIMEINumber;
       //print("imeiNo: -----------------------------------");
       //print(imeiNo);
-      LoginService loginService = new LoginService();
+      LoginService loginService = LoginService();
       Response? response =
           await loginService.loginV(_telefono, _password, _deviceToken);
       if (response != null) {
         if (response.statusCode == 200) {
           guardarDatos(_telefono);
-          print(response.body);
+          //print(response.body);
 
           var xmlResponse = XmlDocument.parse(response.body);
 
@@ -436,20 +440,19 @@ class _LoginPageState extends State<LoginPage> {
           xml2Json.parse(xmlResponse.toString());
 
           var jsonResponse = xml2Json.toParker();
-          print("jsonResponse: -----------------------------------");
-          print(jsonResponse);
+          //print("jsonResponse: -----------------------------------");
+          //print(jsonResponse);
 
           var data = jsonDecode(jsonResponse);
-          print("data: -------------------------------------------");
-          print(data);
+          //print("data: -------------------------------------------");
+          //print(data);
 
-          print(
-              "LoginResponse data: -------------------------------------------");
-          print(data["soap:Envelope"]["soap:Body"]["LoginResponse"]);
+          //print("LoginResponse data: -------------------------------------------");
+          //print(data["soap:Envelope"]["soap:Body"]["LoginResponse"]);
           LoginResult loginResult = LoginResult.fromJson(data["soap:Envelope"]
               ["soap:Body"]["LoginResponse"]["LoginResult"]);
-          print("loginResult: -------------------------------------------");
-          print(loginResult.toString());
+          //print("loginResult: -------------------------------------------");
+          //print(loginResult.toString());
 
           /*
           LoginResponse loginResponse = LoginResponse.fromJson(
@@ -459,38 +462,34 @@ class _LoginPageState extends State<LoginPage> {
            */
 
           if (loginResult.success!) {
-            if (_password != null) {
-              await Util.storage.write(key: "token", value: _password);
-              await Util.storage.write(
-                  key: "cliente", value: jsonEncode(loginResult.sessionId));
-              //await Util.getDuracionSession("token");
-              await Util.storage.write(key: "DURACION_SESSION", value: "10");
-              //await Util.getComisionBitmarcs(loginResponse.token);
-              //await  Util.getComiaionBitmarcsEnvio(loginResponse.token);
+            await Util.storage.write(key: "token", value: _password);
+            await Util.storage.write(key: "sessionId", value: jsonEncode(loginResult.sessionId));
+            //await Util.getDuracionSession("token");
+            await Util.storage.write(key: "DURACION_SESSION", value: "10");
+            //await Util.getComisionBitmarcs(loginResponse.token);
+            //await  Util.getComiaionBitmarcsEnvio(loginResponse.token);
 
-              String? pangeaInitSession =
-                  await Util.storage.read(key: "pangeaInitSession");
-              print(
-                  "Pangea session: ----------------------------------------------");
-              print(pangeaInitSession);
+            //String? pangeaInitSession = await Util.storage.read(key: "pangeaInitSession");
+            //print("Pangea session: ----------------------------------------------");
+            //print(pangeaInitSession);
 
-              await Util.storage.write(key: "miInitSession", value: "true");
-              Util.initializeTimer(context);
+            await Util.storage.write(key: "miInitSession", value: "true");
+            Util.initializeTimer(context);
 
-              SharedPreferences user = await SharedPreferences.getInstance();
+            SharedPreferences user = await SharedPreferences.getInstance();
 
-              if ((user.getInt('firstLogin') ?? 0) == 0) {
-                await user.setInt('firstLogin', 1);
-                Navigator.of(context)
-                    .pushNamed("/introduction", arguments: loginResult);
-              } else {
-                Navigator.of(context)
-                    .pushNamed("/home", arguments: loginResult);
-              }
-              setState(() => _loading = false);
+            if ((user.getInt('firstLogin') ?? 0) == 0) {
+              await user.setInt('firstLogin', 1);
+              //Navigator.of(context).pushNamed("/introduction", arguments: loginResult);
+              Navigator.of(context).pushNamed("/home", arguments: loginResult);
+            } else {
+              Navigator.of(context).pushNamed("/home", arguments: loginResult);
             }
+            setState(() => _loading = false);
           } else {
-            print("no logueado");
+            if (kDebugMode) {
+              print("no logueado");
+            }
             setState(() {
               _errorMessage = loginResult.errorMessage;
               _loading = false;
@@ -539,7 +538,9 @@ class _LoginPageState extends State<LoginPage> {
           }
           */
         } else {
-          print("no logueado");
+          if (kDebugMode) {
+            print("no logueado");
+          }
           setState(() {
             _errorMessage = "Error de peticion";
             _loading = false;
@@ -549,7 +550,9 @@ class _LoginPageState extends State<LoginPage> {
         }
       } else {
         setState(() => _loading = false);
-        print("Servicio no disponible");
+        if (kDebugMode) {
+          print("Servicio no disponible");
+        }
         Util.showServiceNotAvailable(context);
       }
     }
@@ -559,9 +562,11 @@ class _LoginPageState extends State<LoginPage> {
     Navigator.of(context).pushNamed('/resetPassword');
   }
 
+  /*
   void _showFormRegistro(BuildContext context) {
     Navigator.of(context).pushNamed('/register');
   }
+   */
 
   void requestFocus(BuildContext context, FocusNode focusNode) {
     FocusScope.of(context).requestFocus(focusNode);
@@ -583,14 +588,9 @@ class _LoginPageState extends State<LoginPage> {
   late String telefono;
 
   Future<void> mostrarDatos() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    telefono = prefs.getString('telefono')!;
-    if (telefono == null) {
-      telefono = '';
-    }
-    //password= await prefs.getString('password');
-    print(telefono);
 
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    telefono = prefs.getString('telefono') ?? "";
     tel.text = telefono;
   }
 }

@@ -1,13 +1,13 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 
 import '../util.dart';
 
 class CloseCashierSessionService{
   Future<Response?> closeCashierSession(
-  String userName, String password,
-  String ticketNumber,String  sessionID,
+  String userName, String password, String  sessionID,
   String cashAmountAmount, String creditCardAmount,
   String handPayAmount) async {
   var url = Uri.parse(Util.URL_BASE);
@@ -15,39 +15,53 @@ class CloseCashierSessionService{
 
 
   // ignore: prefer_interpolation_to_compose_strings
-  String _body = '''     
+  String body = '''     
   <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
-       <soapenv:Header/>
-       <soapenv:Body>
-        <prom:CloseCashierSession>
-          <prom:Data>
-              <prom:UserName>''' + userName + '''</prom:UserName>
-              <prom:PassWord>''' + password+ '''</prom:PassWord>
-              <prom:Token>''' + token+ '''</prom:Token>
-              <prom:SessionID>''' + sessionID + '''</prom:SessionID>
-              <prom:CashAmountAmount>''' +cashAmountAmount+ '''</prom:CashAmountAmount>
-              <prom:CreditCardAmount>''' +creditCardAmount+ '''</prom:CreditCardAmount>
-              <prom:HandPayAmount>''' +handPayAmount+ '''</prom:HandPayAmount>
-          </prom:Data>
-        </prom:CloseCashierSession>
-    </soapenv:Body>
+   <soapenv:Header/>
+   <soapenv:Body>
+      <prom:CloseCashierSession>
+         <!--Optional:-->
+         <prom:data>
+            <!--Optional:-->
+            <prom:LoginData>
+               <!--Optional:-->
+               <prom:UserName>'''+userName+'''</prom:UserName>
+               <!--Optional:-->
+               <prom:PassWord>'''+password+'''</prom:PassWord>
+               <!--Optional:-->
+               <prom:Token>'''+token+'''</prom:Token>
+            </prom:LoginData>
+            <prom:SessionID>'''+sessionID+'''</prom:SessionID>
+            <prom:CashAmountAmount>'''+cashAmountAmount+'''</prom:CashAmountAmount>
+            <prom:CreditCardAmount>'''+creditCardAmount+'''</prom:CreditCardAmount>
+            <prom:HandPayAmount>'''+handPayAmount+'''</prom:HandPayAmount>
+         </prom:data>
+      </prom:CloseCashierSession>
+   </soapenv:Body>
 </soapenv:Envelope>
     ''';
 
-  //print(_body);
+  if (kDebugMode) {
+    print("BODY: ----------");
+    print(body);
+    print("BODY: ---------- FIN");
+  }
+
   try {
   final response = await post(url,
   headers: {
   "Content-Type": "text/xml; charset=utf-8",
-  "Content-Length": utf8.encode(_body).length.toString(),
+  "Content-Length": utf8.encode(body).length.toString(),
   "SOAPAction": "http://Promos.CashFlow.com/CloseCashierSession"
   },
-  body: utf8.encode(_body));
+  body: utf8.encode(body));
 
 
   return response;
   } catch (e) {
-    print(e);
+    if (kDebugMode) {
+      print(e);
+    }
   return null;
   }
 }
