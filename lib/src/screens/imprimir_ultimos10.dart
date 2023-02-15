@@ -123,8 +123,6 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
         ));
      */
 
-    //bytes += ticket.hr();
-
     for (var element in lastTop10TicketResult.diffgram!.newDataSet!.table!) {
           bytes += ticket.text("TICKET NUMBER: " + element.ticketNumber,
               //linesAfter: 1,
