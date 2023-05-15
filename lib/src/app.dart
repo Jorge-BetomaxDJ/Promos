@@ -2,32 +2,34 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:promos/src/screens/ultimos10tikets.dart';
+import 'package:promos/src/screens/configuracion.dart';
+import 'package:promos/src/screens/reporte_product_detail.dart';
+import 'package:provider/provider.dart';
+import 'package:sizer/sizer.dart';
+
 import 'components/responsesSOAP/GetLastTop10TicketCreatesResult.dart';
+import 'components/responsesSOAP/login_result.dart';
+import 'components/responsesSOAP/ticket_result.dart';
 import 'components/util.dart';
 import 'providers/temaProvider.dart';
 import 'screens/abrir_turno.dart';
 import 'screens/account_bank_success_screen.dart';
+import 'screens/admin_turno.dart';
 import 'screens/edit_beneficiario_correct.dart';
 import 'screens/get_turno.dart';
 import 'screens/home_page.dart';
 import 'screens/imprimir_ticket.dart';
+import 'screens/imprimir_ticket_pagado.dart';
 import 'screens/imprimir_ultimos10.dart';
 import 'screens/intro_screen.dart';
 import 'screens/loading_init_app_page.dart';
 import 'screens/login_page.dart';
 import 'screens/nuevo_ticket.dart';
+import 'screens/pagar_tiket.dart';
 import 'screens/register_success.dart';
 import 'screens/reportes.dart';
 import 'screens/turno_result.dart';
-import 'screens/admin_turno.dart';
-import 'package:provider/provider.dart';
-import 'package:sizer/sizer.dart';
-
-import 'screens/imprimir_ticket_pagado.dart';
-import 'screens/pagar_tiket.dart';
-import 'components/responsesSOAP/login_result.dart';
-import 'components/responsesSOAP/ticket_result.dart';
+import 'screens/ultimos10tikets.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -47,7 +49,7 @@ class _MyAppState extends State<MyApp> {
     // _error = false;
     if (kDebugMode) {
       print(
-        "----------------------------------------------------Iniciando plicacion 2 ----------------------------------------------------");
+          "----------------------------------------------------Iniciando plicacion 2 ----------------------------------------------------");
     }
     //Util.storage.write(key: "pangeaInitSession", value: "false");
     super.initState();
@@ -100,7 +102,8 @@ class _MyAppState extends State<MyApp> {
                         ? LoginPage(_deviceToken)
                         : const LoadingInitAppPage();
                   case "/home":
-                    LoginResult? loginResponse = settings.arguments as LoginResult?;
+                    LoginResult? loginResponse =
+                        settings.arguments as LoginResult?;
                     return HomePage(loginResponse);
                   case "/introduction":
                     LoginResult? loginResponse =
@@ -126,20 +129,27 @@ class _MyAppState extends State<MyApp> {
                     Map? args = settings.arguments as Map?;
                     return TurnoResult(args!["succes"], args["action"]);
                   case ("/imprimirTicket"):
-                    CreateNewTicketResult createNewTicketResult = settings.arguments as CreateNewTicketResult;
+                    CreateNewTicketResult createNewTicketResult =
+                        settings.arguments as CreateNewTicketResult;
                     return ImprimirTicket(createNewTicketResult);
                   case ("/pagarTicket"):
                     return const PagarTiket();
                   case ("/nuevoReporte"):
                     return const Reportes();
                   case ("/imprimirTicketPagado"):
-                    CreateNewTicketResult createNewTicketResult = settings.arguments as CreateNewTicketResult;
+                    CreateNewTicketResult createNewTicketResult =
+                        settings.arguments as CreateNewTicketResult;
                     return ImprimirTicketPagado(createNewTicketResult);
                   case ("/ultimos10Tickets"):
                     return const Ultimos10();
                   case ("/imprimirUltimos10"):
-                    GetLastTop10TicketCreatesResult lastTop10TicketResult = settings.arguments as GetLastTop10TicketCreatesResult;
+                    GetLastTop10TicketCreatesResult lastTop10TicketResult =
+                        settings.arguments as GetLastTop10TicketCreatesResult;
                     return ImprimirUltimos10(lastTop10TicketResult);
+                  case ("/configuracion"):
+                    return const Configuracion();
+                  case ("/reporteProductDetail"):
+                    return const ReporteProductDetail();
                   default:
                     return LoginPage(_deviceToken);
                 }

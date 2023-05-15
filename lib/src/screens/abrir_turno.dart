@@ -76,7 +76,7 @@ class _AbrirTurnoState extends State<AbrirTurno> {
         Form(
           autovalidateMode: AutovalidateMode.always,
           onChanged: () {
-            Form.of(primaryFocus!.context!)?.save();
+            Form.of(primaryFocus!.context!).save();
           },
           child: Column(children: [
             Row(

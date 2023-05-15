@@ -435,9 +435,64 @@ class _LoginPageState extends State<LoginPage> {
           //print(response.body);
 
           var xmlResponse = XmlDocument.parse(response.body);
+          //print(xmlResponse);
 
           var xml2Json = Xml2Json();
           xml2Json.parse(xmlResponse.toString());
+          if (kDebugMode) {
+            print(xml2Json.xmlParserResult);
+            print('XML string');
+            print(xmlResponse.toString());
+            print('');
+          }
+
+
+
+          // Transform to JSON using Badgerfish
+          var json = xml2Json.toBadgerfish();
+          if (kDebugMode) {
+            print('Badgerfish');
+            print('');
+            print(json);
+            print('');
+          }
+
+          // Transform to JSON using GData
+          json = xml2Json.toGData();
+          if (kDebugMode) {
+            print('GData');
+            print('');
+            print(json);
+            print('');
+          }
+
+          // Transform to JSON using Parker
+          json = xml2Json.toParker();
+          if (kDebugMode) {
+            print('Parker');
+            print('');
+            print(json);
+            print('');
+          }
+
+          // Transform to JSON using ParkerWithAttrs
+          json = xml2Json.toParkerWithAttrs();
+          if (kDebugMode) {
+            print('ParkerWithAttrs');
+            print('');
+            print(json);
+            print('');
+          }
+
+          // Transform to JSON using ParkerWithAttrs
+          // A node in XML should be an array, but if there is only one element in the array,
+          // it will only be parsed into an object, so we need to specify the node as an array
+          json = xml2Json.toParkerWithAttrs(array: ['ValuesCatalog']);
+          if (kDebugMode) {
+            print('ParkerWithAttrs, specify the node as an array');
+            print('');
+            print(json);
+          }
 
           var jsonResponse = xml2Json.toParker();
           //print("jsonResponse: -----------------------------------");
@@ -447,12 +502,17 @@ class _LoginPageState extends State<LoginPage> {
           //print("data: -------------------------------------------");
           //print(data);
 
-          //print("LoginResponse data: -------------------------------------------");
-          //print(data["soap:Envelope"]["soap:Body"]["LoginResponse"]);
+          if (kDebugMode) {
+            print("LoginResponse data: -------------------------------------------");
+            print(data["soap:Envelope"]["soap:Body"]["LoginResponse"]);
+          }
           LoginResult loginResult = LoginResult.fromJson(data["soap:Envelope"]
               ["soap:Body"]["LoginResponse"]["LoginResult"]);
-          //print("loginResult: -------------------------------------------");
-          //print(loginResult.toString());
+
+          if (kDebugMode) {
+            print("loginResult: -------------------------------------------");
+            print(loginResult.toJson());
+          }
 
           /*
           LoginResponse loginResponse = LoginResponse.fromJson(
@@ -466,6 +526,7 @@ class _LoginPageState extends State<LoginPage> {
             await Util.storage.write(key: "sessionId", value: jsonEncode(loginResult.sessionId));
             //await Util.getDuracionSession("token");
             await Util.storage.write(key: "DURACION_SESSION", value: "10");
+            await Util.storage.write(key: "infoUser", value: jsonEncode(loginResult.valuesCatalog));
             //await Util.getComisionBitmarcs(loginResponse.token);
             //await  Util.getComiaionBitmarcsEnvio(loginResponse.token);
 

@@ -11,7 +11,7 @@ class GetLastTop10TicketCreatesResult {
 
   factory GetLastTop10TicketCreatesResult.fromJson(Map<String, dynamic> json) => GetLastTop10TicketCreatesResult(
     schema: Schema.fromJson(json["xs:schema"]),
-    diffgram: Diffgram.fromJson(json["diffgr:diffgram"]),
+    diffgram: json["diffgr:diffgram"] !=null ? Diffgram.fromJson(json["diffgr:diffgram"]) : Diffgram(newDataSet: NewDataSet(table: [])),
   );
 
   Map<String, dynamic> toJson() => {
@@ -44,7 +44,12 @@ class NewDataSet {
   List<Table>? table;
 
   factory NewDataSet.fromJson(Map<String, dynamic> json) => NewDataSet(
-    table: List<Table>.from(json["Table"].map((x) => Table.fromJson(x))),
+    table: List<Table>.from(json["Table"] == null ? [] :
+    json["Table"] != null ? json["Table"].map(
+                (x) => Table.fromJson(x)
+        )
+        : []
+    ),
   );
 
   Map<String, dynamic> toJson() => {

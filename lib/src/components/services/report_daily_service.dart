@@ -5,15 +5,14 @@ import 'package:http/http.dart';
 
 import '../util.dart';
 
-class PayTicketService{
-  Future<Response?> payTicket(
-      String userName, String password,
-      String dateTimeStart,String dateTimeEnd
-      ) async {
+class ReportDailyService {
+  Future<Response?> reportDailyService(String userName, String password,
+      String dateTimeStart, String dateTimeEnd) async {
     var url = Uri.parse(Util.URL_BASE);
     String token = Util.TOKEN;
 
-    String body = '''      <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
+    String body =
+        '''      <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
        <soapenv:Header/>
        <soapenv:Body>
     <prom:Report_DailySettlement_By_DateRange>
@@ -35,10 +34,10 @@ class PayTicketService{
           headers: {
             "Content-Type": "text/xml; charset=utf-8",
             "Content-Length": utf8.encode(body).length.toString(),
-            "SOAPAction": "http://Promos.CashFlow.com/Report_DailySettlement_By_DateRange"
+            "SOAPAction":
+                "http://Promos.CashFlow.com/Report_DailySettlement_By_DateRange"
           },
           body: utf8.encode(body));
-
 
       return response;
     } catch (e) {

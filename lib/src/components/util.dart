@@ -11,9 +11,11 @@ import 'package:promos/src/components/services/param_service.dart';
 import 'package:sizer/sizer.dart';
 
 class Util {
-  static const String URL_BASE =
-      "https://promos-ruta.online/com.slots.api.ws/wsCashFlow.asmx";
-  static const String TOKEN = "9EB6D063FE91";
+  //static const String URL_BASE = "https://promos-ruta.online/com.slots.api.ws/wsCashFlow.asmx";
+  //static const String TOKEN = "9EB6D063FE91";
+  static const String URL_BASE = "http://52.36.32.130:8010/com.slots.api.ws/wsCashFlow.asmx";
+  static const String TOKEN = "6C2F8ACFA095";
+
   static const storage = FlutterSecureStorage();
   static Timer? timerr;
 

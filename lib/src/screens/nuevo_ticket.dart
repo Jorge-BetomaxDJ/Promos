@@ -34,6 +34,8 @@ class _NuevoTicket extends State<NuevoTicket> {
 
   //String _errorMessage = "";
   String selectedValue = "2000";
+  String? infoUser = "";
+
 
   void showToast() {
     setState(() {
@@ -43,8 +45,19 @@ class _NuevoTicket extends State<NuevoTicket> {
 
   @override
   void initState() {
+    _initUser();
     searchController = TextEditingController();
     super.initState();
+    if (kDebugMode) {
+      print("Iniciado");
+    }
+  }
+
+  _initUser() async {
+    infoUser = await Util.storage.read(key: "infoUser");
+    if (kDebugMode) {
+      print(infoUser);
+    }
   }
 
   @override
@@ -284,9 +297,10 @@ class _NuevoTicket extends State<NuevoTicket> {
     String telefono = prefs.getString('telefono')!;
 
     if (kDebugMode) {
-      print(sessionn);
-      print(pass);
-      print(telefono);
+      print(infoUser);
+      //print(sessionn);
+      //print(pass);
+      //print(telefono);
     }
 
 

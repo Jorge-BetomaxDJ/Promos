@@ -74,26 +74,28 @@ class _FooterState extends State<Footer> {
               ),
             ),
           ),
+
+           */
           InkWell(
             onTap: () {
-              _goTerminos();
+              _goConfiguracion();
             },
             child: Container(
               width: widget.hasSession ? 20.0.w : 30.0.w,
-              margin: EdgeInsets.all(0),
-              padding: EdgeInsets.all(0),
+              margin: const EdgeInsets.all(0),
+              padding: const EdgeInsets.all(0),
               child: Column(
                 children: [
                   SizedBox(
+                    height: 4.5.h,
                     child: Icon(
-                      Icons.article,
+                      Icons.settings,
                       color: kColorDarkGray,
                       size: 4.0.h,
                     ),
-                    height: 4.5.h,
                   ),
                   Text(
-                    "Términos",
+                    "Configuracion",
                     style: TextStyle(color: kColorDarkGray, fontSize: 8.0.sp),
                   )
                 ],
@@ -101,7 +103,7 @@ class _FooterState extends State<Footer> {
             ),
           ),
 
-           */
+
           InkWell(
             onTap: () => _showMyDialog(context),
             child: SizedBox(
@@ -169,11 +171,10 @@ class _FooterState extends State<Footer> {
     final Uri _url = Uri.parse('https://www.google.com.mx/');
     await canLaunchUrl(_url) ? await launchUrl(_url) : throw 'Could not launch';
   }
-
-  Future<void> _goTerminos() async {
-    print("Términos");
-    final Uri _url = Uri.parse('https://www.google.com.mx/');
-    await canLaunchUrl(_url) ? await launchUrl(_url) : throw 'Could not launch';
-  }
    */
+
+  Future<void> _goConfiguracion() async {
+    Navigator.of(context).pushNamed("/configuracion");
+  }
+
 }

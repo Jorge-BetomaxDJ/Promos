@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:promos/src/constants.dart';
 import 'package:promos/src/screens/models/appBarModel.dart';
@@ -75,7 +74,8 @@ class _Reportes extends State<Reportes> {
               backgroundColor: kColorBTNAzulB,
               foregroundColor: kColorBTNAzulL,
             ),
-            onPressed: () => Navigator.of(context).pushNamed('/ultimos10Tickets'),
+            onPressed: () =>
+                Navigator.of(context).pushNamed('/ultimos10Tickets'),
             child: Text("ULTIMOS 10", style: TextStyle(fontSize: 16.0.sp))),
         ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -84,8 +84,15 @@ class _Reportes extends State<Reportes> {
             ),
             onPressed: null,
             child: Text("CORTE TENDERO", style: TextStyle(fontSize: 16.0.sp))),
+        ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kColorBTNAzulB,
+              foregroundColor: kColorBTNAzulL,
+            ),
+            onPressed: () =>
+                Navigator.of(context).pushNamed('/reporteProductDetail'),
+            child: Text("PRODUCT DETAIL", style: TextStyle(fontSize: 16.0.sp))),
       ],
     );
   }
-
 }

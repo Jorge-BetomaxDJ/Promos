@@ -56,7 +56,8 @@ class _HomePageState extends State<HomePage> {
                 image: DecorationImage(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.bottomLeft,
-                    image: AssetImage("assets/images/icon_hamburger.png")),
+                    image: AssetImage("assets/images/icon_hamburger.png"),
+                ),
               ),
             ),
           ),
