@@ -12,7 +12,7 @@ import 'package:sizer/sizer.dart';
 import 'package:xml/xml.dart';
 import 'package:xml2json/xml2json.dart';
 
-import '../components/services/report_ProductDetail_service.dart';
+import '../components/services/report_service.dart';
 import '../components/util.dart';
 import '../constants.dart';
 import 'footer.dart';
@@ -27,14 +27,10 @@ class ReporteProductDetail extends StatefulWidget {
 }
 
 class ReporteProductDetailState extends State<ReporteProductDetail> {
-  final folioTEC = TextEditingController();
-  String errorQR = "";
-
   late bool _successConsultaTicket = false;
   late ReportProductDetailResult getReportProductDetailResult =
       ReportProductDetailResult();
   final ScrollController _controller = ScrollController();
-  late List<String> listaEncabezados = ["1", "2"];
   late var listaTabla = [];
 
   @override
@@ -48,7 +44,7 @@ class ReporteProductDetailState extends State<ReporteProductDetail> {
     return Scaffold(
       backgroundColor: kColorBody,
       appBar: AppBar(
-        title: const Text('Product Detail'),
+        title: const Text('RESUMEN DE GANANCIA'),
         backgroundColor: kColorHead,
       ),
       body: SingleChildScrollView(
@@ -70,8 +66,25 @@ class ReporteProductDetailState extends State<ReporteProductDetail> {
                     Visibility(
                       visible: _successConsultaTicket,
                       child: Column(
-                        mainAxisSize: MainAxisSize.min,
+                        //mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
+                          ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: kColorBTNAzulB,
+                                foregroundColor: kColorBTNAzulL,
+                              ),
+                              onPressed: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (context) => PdfPreviewPage(
+                                        reportProductDetailResult:
+                                            getReportProductDetailResult),
+                                  ),
+                                );
+                              },
+                              child: Text('PDF',
+                                  style: TextStyle(fontSize: 16.0.sp))),
                           SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),
                             scrollDirection: Axis.horizontal,
@@ -79,9 +92,6 @@ class ReporteProductDetailState extends State<ReporteProductDetail> {
                               sortAscending: true,
                               sortColumnIndex: 3,
                               columns: const [
-                                //DataColumn(label: Text("")),
-                                //DataColumn(label: Text("")),
-
                                 DataColumn(
                                     label: Text("Descripcion",
                                         style: TextStyle(
@@ -107,14 +117,6 @@ class ReporteProductDetailState extends State<ReporteProductDetail> {
                                           color: kColorWhite,
                                         ))),
                               ],
-                              /*
-                                columns: listaEncabezados // Loops through dataColumnText, each iteration assigning the value to element
-                                    .map(
-                                  ((element) =>
-                                      DataColumn(label: Text(element)) //Extracting from Map element the value
-                                  ),
-                                ).toList(),
-                                 */
                               rows:
                                   listaTabla // Loops through dataColumnText, each iteration assigning the value to element
                                       .map(
@@ -150,70 +152,8 @@ class ReporteProductDetailState extends State<ReporteProductDetail> {
                                             )),
                                       )
                                       .toList(),
-                              //[
-                              /*
-                                  DataRow(cells: [
-                                    DataCell(Text("Id: ",
-                                        style: TextStyle(
-                                          fontSize: 16.0.sp,
-                                          color: kColorWhite,
-                                        ))),
-                                    DataCell(
-                                        Text(getTicketInfoResult.ticketId ?? "",
-                                            style: TextStyle(
-                                              fontSize: 12.0.sp,
-                                              color: kColorWhite,
-                                            ))),
-                                  ]),
-                                  DataRow(cells: [
-                                    DataCell(Text("Estatus: ",
-                                        style: TextStyle(
-                                          fontSize: 16.0.sp,
-                                          color: kColorWhite,
-                                        ))),
-                                    DataCell(Text(
-                                        getTicketInfoResult.ticketStatus ?? "",
-                                        style: TextStyle(
-                                          fontSize: 16.0.sp,
-                                          color: kColorWhite,
-                                        ))),
-                                  ]),
-                                   */
-                              //]
                             ),
                           ),
-                          ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: kColorBTNAzulB,
-                                foregroundColor: kColorBTNAzulL,
-                              ),
-                              onPressed: () {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (context) => PdfPreviewPage(
-                                        reportProductDetailResult:
-                                            getReportProductDetailResult),
-                                  ),
-                                );
-                                // rootBundle.
-                              },
-                              child: Text('PDF',
-                                  style: TextStyle(fontSize: 16.0.sp))),
-                          /*
-                          IconButton(
-                            icon: const Icon(Icons.check_circle),
-                            iconSize: 50,
-                            color: kColorGreenAlerta,
-                            onPressed: () {},
-                          ),
-                          Text(
-                            "CODIGO CORRECTO",
-                            style: TextStyle(
-                                fontSize: 16.0.sp, color: kColorGreenAlerta),
-                            textAlign: TextAlign.center,
-                          ),
-                           */
-                          //Text(_errorMessage)
                         ],
                       ),
                     ),
@@ -233,8 +173,7 @@ class ReporteProductDetailState extends State<ReporteProductDetail> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String telefono = prefs.getString('telefono')!;
 
-    ReportProductDetailService getReportProductDetailService =
-        ReportProductDetailService();
+    ReportService getReportProductDetailService = ReportService();
     Response? response = await getReportProductDetailService
         .reportProductDetailService(telefono, pass!);
     if (response != null) {

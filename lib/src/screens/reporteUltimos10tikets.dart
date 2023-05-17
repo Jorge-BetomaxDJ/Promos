@@ -16,16 +16,16 @@ import '../components/util.dart';
 import '../constants.dart';
 import 'footer.dart';
 
-class Ultimos10 extends StatefulWidget {
-  const Ultimos10({super.key});
+class ReporteUltimos10 extends StatefulWidget {
+  const ReporteUltimos10({super.key});
 
   @override
   State<StatefulWidget> createState() {
-    return Ultimos10State();
+    return ReporteUltimos10State();
   }
 }
 
-class Ultimos10State extends State<Ultimos10> {
+class ReporteUltimos10State extends State<ReporteUltimos10> {
   final folioTEC = TextEditingController();
   String errorQR = "";
 
@@ -298,12 +298,6 @@ class Ultimos10State extends State<Ultimos10> {
               data["soap:Envelope"]["soap:Body"]
                       ["GetLastTop10TicketCreatesResponse"]
                   ["GetLastTop10TicketCreatesResult"]);
-
-          /*
-          if (getTicketInfoResult.schema!.element!.complexType!.choice!.element!.complexType!.sequence!.element! != null){
-            listaEncabezados = getTicketInfoResult.schema!.element!.complexType!.choice!.element!.complexType!.sequence!.element!;
-          }
-           */
 
           listaTabla = getTicketInfoResult.diffgram!.newDataSet!.table!;
           _successConsultaTicket = true;

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:printing/printing.dart';
-import 'package:promos/src/screens/pdf/pdfexport.dart';
 
 import '../../components/responsesSOAP/report_product_detail_result.dart';
 import '../../constants.dart';
+import 'pdfexport.dart';
 
 class PdfPreviewPage extends StatelessWidget {
   final ReportProductDetailResult reportProductDetailResult;
@@ -14,12 +14,12 @@ class PdfPreviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('PDF'),
+        title: const Text('PDF RESUMEN DE GANANCIA'),
         backgroundColor: kColorHead,
       ),
       body: PdfPreview(
         build: (context) => makePdf(reportProductDetailResult),
-        pdfFileName: "Detalle Productos",
+        pdfFileName: "RESUMEN DE GANANCIA",
         //scrollViewDecoration: new BoxDecoration(color: Colors.greenAccent),
         //pdfPreviewPageDecoration: new BoxDecoration(color: Colors.green),
         //useActions: false,

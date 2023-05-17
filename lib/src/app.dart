@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:promos/src/screens/configuracion.dart';
+import 'package:promos/src/screens/reporteLiquidacionTendero.dart';
 import 'package:promos/src/screens/reporte_product_detail.dart';
 import 'package:provider/provider.dart';
 import 'package:sizer/sizer.dart';
@@ -27,9 +28,9 @@ import 'screens/login_page.dart';
 import 'screens/nuevo_ticket.dart';
 import 'screens/pagar_tiket.dart';
 import 'screens/register_success.dart';
+import 'screens/reporteUltimos10tikets.dart';
 import 'screens/reportes.dart';
 import 'screens/turno_result.dart';
-import 'screens/ultimos10tikets.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -141,7 +142,7 @@ class _MyAppState extends State<MyApp> {
                         settings.arguments as CreateNewTicketResult;
                     return ImprimirTicketPagado(createNewTicketResult);
                   case ("/ultimos10Tickets"):
-                    return const Ultimos10();
+                    return const ReporteUltimos10();
                   case ("/imprimirUltimos10"):
                     GetLastTop10TicketCreatesResult lastTop10TicketResult =
                         settings.arguments as GetLastTop10TicketCreatesResult;
@@ -150,6 +151,8 @@ class _MyAppState extends State<MyApp> {
                     return const Configuracion();
                   case ("/reporteProductDetail"):
                     return const ReporteProductDetail();
+                  case ("/reporteLiquidacionTedero"):
+                    return const ReporteLiquidacionTendero();
                   default:
                     return LoginPage(_deviceToken);
                 }

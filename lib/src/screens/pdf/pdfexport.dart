@@ -25,7 +25,7 @@ Future<Uint8List> makePdf(
               children: [
                 Column(
                   children: [
-                    Text("Reporte de detalle de productos"),
+                    Text("REPORTE RESUMEN DE GANANCIA"),
                   ],
                   crossAxisAlignment: CrossAxisAlignment.start,
                 ),
