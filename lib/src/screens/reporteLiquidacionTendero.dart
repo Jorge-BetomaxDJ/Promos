@@ -50,7 +50,7 @@ class ReporteLiquidacionTenderoState extends State<ReporteLiquidacionTendero> {
     return Scaffold(
       backgroundColor: kColorBody,
       appBar: AppBar(
-        title: const Text('LIQUIDACION TENDERO'),
+        title: const Text('LIQUIDACION DIARIA'),
         backgroundColor: kColorHead,
       ),
       body: SingleChildScrollView(

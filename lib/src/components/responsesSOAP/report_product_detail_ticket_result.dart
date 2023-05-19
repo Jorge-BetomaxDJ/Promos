@@ -11,8 +11,8 @@ class ReportProductDetailTicketResult {
 
   factory ReportProductDetailTicketResult.fromJson(Map<String, dynamic> json) =>
       ReportProductDetailTicketResult(
-        schema: Schema.fromJson(json["schema"]),
-        diffgram: Diffgram.fromJson(json["diffgram"]),
+        schema: Schema.fromJson(json["xs:schema"]),
+        diffgram: Diffgram.fromJson(json["diffgr:diffgram"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -42,10 +42,10 @@ class NewDataSet {
     this.table,
   });
 
-  List<Table>? table;
+  List<TableL>? table;
 
   factory NewDataSet.fromJson(Map<String, dynamic> json) => NewDataSet(
-        table: List<Table>.from(json["Table"].map((x) => Table.fromJson(x))),
+        table: List<TableL>.from(json["Table"].map((x) => TableL.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -53,8 +53,8 @@ class NewDataSet {
       };
 }
 
-class Table {
-  Table({
+class TableL {
+  TableL({
     this.idRow,
     this.name,
     this.value,
@@ -76,16 +76,17 @@ class Table {
   bool? isline;
   bool? isTitle;
 
-  factory Table.fromJson(Map<String, dynamic> json) => Table(
-        idRow: json["IDRow"],
-        name: json["Name"],
-        value: json["Value"],
-        idStyle: json["IDStyle"],
-        fontBold: json["Font_Bold"],
-        fontSize: json["Font_size"],
-        displaOrder: json["DisplaOrder"],
-        isline: json["Isline"],
-        isTitle: json["IsTitle"],
+  factory TableL.fromJson(Map<String, dynamic> json) => TableL(
+        idRow: json["IDRow"] != null ? int.parse(json["IDRow"]) : 0,
+        name: json["Name"] ?? "",
+        value: json["Value"] ?? "",
+        idStyle: json["IDStyle"] != null ? int.parse(json["IDStyle"]) : 0,
+        fontBold: json["Font_Bold"] == "true",
+        fontSize: json["Font_size"] != null ? int.parse(json["Font_size"]) : 0,
+        displaOrder:
+            json["DisplaOrder"] != null ? int.parse(json["DisplaOrder"]) : 0,
+        isline: json["Isline"] == "true",
+        isTitle: json["IsTitle"] == "true",
       );
 
   Map<String, dynamic> toJson() => {
@@ -109,7 +110,7 @@ class Schema {
   SchemaElement? element;
 
   factory Schema.fromJson(Map<String, dynamic> json) => Schema(
-        element: SchemaElement.fromJson(json["element"]),
+        element: SchemaElement.fromJson(json["xs:element"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -125,7 +126,7 @@ class SchemaElement {
   PurpleComplexType? complexType;
 
   factory SchemaElement.fromJson(Map<String, dynamic> json) => SchemaElement(
-        complexType: PurpleComplexType.fromJson(json["complexType"]),
+        complexType: PurpleComplexType.fromJson(json["xs:complexType"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -142,7 +143,7 @@ class PurpleComplexType {
 
   factory PurpleComplexType.fromJson(Map<String, dynamic> json) =>
       PurpleComplexType(
-        choice: Choice.fromJson(json["choice"]),
+        choice: Choice.fromJson(json["xs:choice"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -158,7 +159,7 @@ class Choice {
   ChoiceElement? element;
 
   factory Choice.fromJson(Map<String, dynamic> json) => Choice(
-        element: ChoiceElement.fromJson(json["element"]),
+        element: ChoiceElement.fromJson(json["xs:element"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -174,7 +175,7 @@ class ChoiceElement {
   FluffyComplexType? complexType;
 
   factory ChoiceElement.fromJson(Map<String, dynamic> json) => ChoiceElement(
-        complexType: FluffyComplexType.fromJson(json["complexType"]),
+        complexType: FluffyComplexType.fromJson(json["xs:complexType"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -191,7 +192,7 @@ class FluffyComplexType {
 
   factory FluffyComplexType.fromJson(Map<String, dynamic> json) =>
       FluffyComplexType(
-        sequence: Sequence.fromJson(json["sequence"]),
+        sequence: Sequence.fromJson(json["xs:sequence"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -207,7 +208,9 @@ class Sequence {
   List<String>? element;
 
   factory Sequence.fromJson(Map<String, dynamic> json) => Sequence(
-        element: List<String>.from(json["element"].map((x) => x)),
+        element: json['xs:element'] == null
+            ? null
+            : List<String>.from(json["xs:element"].map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

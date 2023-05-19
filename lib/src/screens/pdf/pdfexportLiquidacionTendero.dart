@@ -1,4 +1,5 @@
-// ignore_for_file: non_constant_identifier_names
+// ignore: file_names
+// ignore_for_file: non_constant_identifier_names, file_names, duplicate_ignore
 
 import 'dart:typed_data';
 
@@ -25,7 +26,7 @@ Future<Uint8List> makePdfLiquidacionTendero(
               children: [
                 Column(
                   children: [
-                    Text("REPORTE LIQUIDACION TENDERO"),
+                    Text("REPORTE LIQUIDACION DIARIA"),
                   ],
                   crossAxisAlignment: CrossAxisAlignment.start,
                 ),

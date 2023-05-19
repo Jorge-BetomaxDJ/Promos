@@ -23,7 +23,7 @@ class ReportService {
                   <prom:PassWord>$password</prom:PassWord>
                   <prom:Token>$token</prom:Token>
                </prom:Data>
-               <prom:BusinessDay>2023-05-15</prom:BusinessDay>
+               <prom:BusinessDay>$fecha</prom:BusinessDay>
             </prom:Report_LiquidacionTendero>
          </soapenv:Body>
       </soapenv:Envelope>
@@ -75,6 +75,51 @@ class ReportService {
             "Content-Type": "text/xml; charset=utf-8",
             "Content-Length": utf8.encode(body).length.toString(),
             "SOAPAction": "http://Promos.CashFlow.com/Report_ProductDetail"
+          },
+          body: utf8.encode(body));
+
+      return response;
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+      return null;
+    }
+  }
+
+  Future<Response?> reportProductDetailTicketService(
+      String userName, String password, String fecha) async {
+    var url = Uri.parse(Util.URL_BASE);
+    String token = Util.TOKEN;
+
+    String body = '''
+    <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:prom="http://Promos.CashFlow.com/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <prom:Report_ProductDetail_Ticket>
+         <!--Optional:-->
+         <prom:Data>
+            <!--Optional:-->
+            <prom:UserName>$userName</prom:UserName>
+            <!--Optional:-->
+            <prom:PassWord>$password</prom:PassWord>
+            <!--Optional:-->
+            <prom:Token>$token</prom:Token>
+         </prom:Data>
+         <prom:BusinessDay>$fecha</prom:BusinessDay>
+      </prom:Report_ProductDetail_Ticket>
+   </soapenv:Body>
+</soapenv:Envelope>
+    ''';
+
+    //print(_body);
+    try {
+      final response = await post(url,
+          headers: {
+            "Content-Type": "text/xml; charset=utf-8",
+            "Content-Length": utf8.encode(body).length.toString(),
+            "SOAPAction":
+                "http://Promos.CashFlow.com/Report_ProductDetail_Ticket"
           },
           body: utf8.encode(body));
 

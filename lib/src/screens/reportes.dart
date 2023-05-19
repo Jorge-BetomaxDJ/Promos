@@ -83,7 +83,16 @@ class _Reportes extends State<Reportes> {
               foregroundColor: kColorBTNAzulL,
             ),
             onPressed: () =>
-                Navigator.of(context).pushNamed('/reporteLiquidacionTedero'),
+                Navigator.of(context).pushNamed('/reporteProductDetail'),
+            child: Text("RESUMEN DE GANANCIA",
+                style: TextStyle(fontSize: 16.0.sp))),
+        ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: kColorBTNAzulB,
+              foregroundColor: kColorBTNAzulL,
+            ),
+            onPressed: () =>
+                Navigator.of(context).pushNamed('/reporteProductDetailTicket'),
             child: Text("LIQUIDACION TENDERO",
                 style: TextStyle(fontSize: 16.0.sp))),
         ElevatedButton(
@@ -92,8 +101,8 @@ class _Reportes extends State<Reportes> {
               foregroundColor: kColorBTNAzulL,
             ),
             onPressed: () =>
-                Navigator.of(context).pushNamed('/reporteProductDetail'),
-            child: Text("RESUMEN DE GANANCIA",
+                Navigator.of(context).pushNamed('/reporteLiquidacionTedero'),
+            child: Text("LIQUIDACION DIARIA",
                 style: TextStyle(fontSize: 16.0.sp))),
       ],
     );

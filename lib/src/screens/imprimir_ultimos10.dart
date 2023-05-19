@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_interpolation_to_compose_strings
 
 import 'package:esc_pos_utils/esc_pos_utils.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/services.dart';
@@ -35,6 +36,10 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
     super.initState();
     _consultarConfiguracion();
     findDevices();
+    if (kDebugMode) {
+      print("Numero de tikets: " +
+          lastTop10TicketResult.diffgram!.newDataSet!.table!.length.toString());
+    }
   }
 
   void findDevices() {
@@ -48,9 +53,6 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
   }
 
   void printWithDevice(BluetoothDevice device) async {
-    await device.connect();
-    final printer = BluePrint();
-
     const PaperSize paper = PaperSize.mm58;
     final profile = await CapabilityProfile.load();
 
@@ -60,10 +62,24 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
       lastTop10TicketResult,
     );
 
+    final printer = BluePrint();
     printer.add(tiket);
+    if (kDebugMode) {
+      print("Printer Creado ........................");
+    }
 
+    await device.connect();
+    if (kDebugMode) {
+      print("Conectado ........................");
+    }
     await printer.printData(device);
-    await device.disconnect();
+    if (kDebugMode) {
+      print("Imprimiento ........................");
+    }
+    device.disconnect();
+    if (kDebugMode) {
+      print("Desconectado ........................");
+    }
   }
 
   @override
@@ -112,25 +128,7 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
         await rootBundle.load('assets/images/enGrandeApuestas.png');
     final Uint8List imageBytes = data.buffer.asUint8List();
     final image = decodeImage(imageBytes);
-    bytes += ticket.image(image!, align: PosAlign.center);
-
-    //Header
-    /*
-    bytes += ticket.text(titulo,
-        styles: PosStyles(
-          align: PosAlign.left, bold: true, fontType: PosFontType.fontB
-        ));
-    bytes += ticket.text(headerText,
-        styles: PosStyles(
-          align: PosAlign.left,
-            bold: true, fontType: PosFontType.fontB
-        ));
-    bytes += ticket.text(legalText,
-        styles: PosStyles(
-          align: PosAlign.left,
-            bold: true, fontType: PosFontType.fontB
-        ));
-     */
+    bytes += ticket.image(image!, align: PosAlign.right);
 
     for (var element in lastTop10TicketResult.diffgram!.newDataSet!.table!) {
       bytes += ticket.text("TICKET NUMBER: " + element.ticketNumber,
@@ -182,14 +180,16 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
             align: PosAlign.left,
             width: PosTextSize.size3,
           ));
-
-      bytes += ticket.feed(1);
-
-      ///bytes += ticket.hr();
     }
 
-    bytes += ticket.feed(4);
-    ticket.cut();
+    // Print image
+    final ByteData data1 = await rootBundle.load('assets/images/footer.png');
+    final Uint8List imageBytes1 = data1.buffer.asUint8List();
+    final image1 = decodeImage(imageBytes1);
+    bytes += ticket.image(image1!);
+
+    //bytes += ticket.feed(1);
+    bytes += ticket.cut();
     return bytes;
   }
 

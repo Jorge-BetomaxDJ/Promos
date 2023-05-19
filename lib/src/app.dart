@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:promos/src/screens/configuracion.dart';
 import 'package:promos/src/screens/reporteLiquidacionTendero.dart';
 import 'package:promos/src/screens/reporte_product_detail.dart';
+import 'package:promos/src/screens/reporte_product_detail_ticket.dart';
 import 'package:provider/provider.dart';
 import 'package:sizer/sizer.dart';
 
@@ -153,6 +154,8 @@ class _MyAppState extends State<MyApp> {
                     return const ReporteProductDetail();
                   case ("/reporteLiquidacionTedero"):
                     return const ReporteLiquidacionTendero();
+                  case ("/reporteProductDetailTicket"):
+                    return const ReporteProductDetailTicket();
                   default:
                     return LoginPage(_deviceToken);
                 }

@@ -1,6 +1,7 @@
 // ignore_for_file: no_logic_in_create_state, duplicate_ignore
 
 import 'package:esc_pos_utils/esc_pos_utils.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/services.dart';
@@ -49,9 +50,6 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
   }
 
   void printWithDevice(BluetoothDevice device) async {
-    await device.connect();
-    final printer = BluePrint();
-
     // TODO Don't forget to choose printer's paper
     const PaperSize paper = PaperSize.mm58;
     final profile = await CapabilityProfile.load();
@@ -68,10 +66,24 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
       createNewTicketResult.folioSerie!,
     );
 
+    final printer = BluePrint();
     printer.add(tiket);
+    if (kDebugMode) {
+      print("Printer Creado ........................");
+    }
 
+    await device.connect();
+    if (kDebugMode) {
+      print("Conectado ........................");
+    }
     await printer.printData(device);
+    if (kDebugMode) {
+      print("Imprimiento ........................");
+    }
     device.disconnect();
+    if (kDebugMode) {
+      print("Desconectado ........................");
+    }
   }
 
   @override
@@ -135,7 +147,7 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
         await rootBundle.load('assets/images/enGrandeApuestas.png');
     final Uint8List imageBytes = data.buffer.asUint8List();
     final image = decodeImage(imageBytes);
-    bytes += ticket.image(image!, align: PosAlign.center);
+    bytes += ticket.image(image!, align: PosAlign.right);
 
     //Header
     /*
@@ -184,32 +196,15 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
 
     bytes += ticket.hr();
 
-    bytes += ticket.text("CODIGO",
-        styles: const PosStyles(
-          align: PosAlign.center,
-          width: PosTextSize.size3,
-        ));
-    bytes += ticket.text(ticketID,
-        styles: const PosStyles(
-            align: PosAlign.center,
-            height: PosTextSize.size5,
-            bold: true,
-            fontType: PosFontType.fontB));
+    bytes +=
+        ticket.text("CODIGO: $ticketID", styles: const PosStyles(bold: true));
 
-    bytes += ticket.text("VALOR PAGADO",
-        styles: const PosStyles(
-          align: PosAlign.left,
-          width: PosTextSize.size3,
-        ));
-    bytes += ticket.text(ticketAmount.toString(),
+    bytes += ticket.text("VALOR PAGADO: " + ticketAmount.toString(),
         styles: const PosStyles(
             align: PosAlign.left,
-            height: PosTextSize.size5,
+            width: PosTextSize.size3,
             bold: true,
             fontType: PosFontType.fontB));
-
-    // Print QR Code using native function
-    //bytes += ticket.qrcode(ticketNumber, align: PosAlign.center);
 
     bytes += ticket.text("FECHA PAGO: $dateTimeCaiserPaid",
         linesAfter: 1,
@@ -267,29 +262,14 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
     bytes += ticket.text("* Prohibida la venta a menores de edad.",
         containsChinese: false);
 
-    /*
     // Print image
-    final ByteData data1 = await rootBundle.load('assets/images/AutorizaColjuegos.png');
+    final ByteData data1 = await rootBundle.load('assets/images/footer.png');
     final Uint8List imageBytes1 = data1.buffer.asUint8List();
     final image1 = decodeImage(imageBytes1);
-    bytes += ticket.image(image1!, align: PosAlign.left);
+    bytes += ticket.image(image1!);
 
-    // Print image
-    final ByteData data2 = await rootBundle.load('assets/images/Coljuegos.png');
-    final Uint8List imageBytes2 = data2.buffer.asUint8List();
-    final image2 = decodeImage(imageBytes2);
-    bytes += ticket.image(image2!, align: PosAlign.center);
-
-    // Print image
-    final ByteData data3 = await rootBundle.load('assets/images/JuegaBien.png');
-    final Uint8List imageBytes3 = data3.buffer.asUint8List();
-    final image3 = decodeImage(imageBytes3);
-    bytes += ticket.image(image3!, align: PosAlign.right);
-
-     */
-
-    bytes += ticket.feed(4);
-    ticket.cut();
+    //bytes += ticket.feed(1);
+    bytes += ticket.cut();
     return bytes;
   }
 

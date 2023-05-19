@@ -50,9 +50,6 @@ class _ImprimirTicket extends State<ImprimirTicket> {
   }
 
   void printWithDevice(BluetoothDevice device) async {
-    if (kDebugMode) {
-      print("Imprimiento........................");
-    }
     /*
     String ticketID = "10085797795151751";
     String ticketNumber = "238DBC30";
@@ -66,17 +63,6 @@ class _ImprimirTicket extends State<ImprimirTicket> {
     String legalText = "CONTRATO DE CONCESION - C1862";
     String nUC = "NxxxxxUxxxxxC";
     String folioNumber = "447";
-     */
-
-    await device.connect();
-    final printer = BluePrint();
-
-    /*
-    final gen = Generator(PaperSize.mm58, await CapabilityProfile.load());
-    printer.add(gen.qrcode('https://altospos.com'));
-    printer.add(gen.text('Hello'));
-    printer.add(gen.text('World', styles: const PosStyles(bold: true)));
-    printer.add(gen.feed(1));
      */
 
     // TODO Don't forget to choose printer's paper
@@ -104,10 +90,24 @@ class _ImprimirTicket extends State<ImprimirTicket> {
         createNewTicketResult.folioNumber!,
         createNewTicketResult.dateTimeExpiration!);
 
+    final printer = BluePrint();
     printer.add(tiket);
+    if (kDebugMode) {
+      print("Printer Creado ........................");
+    }
 
+    await device.connect();
+    if (kDebugMode) {
+      print("Conectado ........................");
+    }
     await printer.printData(device);
+    if (kDebugMode) {
+      print("Imprimiento ........................");
+    }
     device.disconnect();
+    if (kDebugMode) {
+      print("Desconectado ........................");
+    }
     //await device.disconnect();
   }
 

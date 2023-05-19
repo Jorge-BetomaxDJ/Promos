@@ -18,13 +18,13 @@ class PdfPreviewPageLiquidacionTendero extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('PDF LIQUIDACION TENDERO'),
+        title: const Text('PDF LIQUIDACION DIARIA'),
         backgroundColor: kColorHead,
       ),
       body: PdfPreview(
         build: (context) =>
             makePdfLiquidacionTendero(primeraTabla, listaTablas),
-        pdfFileName: "Liquidacion Tendero",
+        pdfFileName: "Liquidacion Diaria",
         //scrollViewDecoration: new BoxDecoration(color: Colors.greenAccent),
         //pdfPreviewPageDecoration: new BoxDecoration(color: Colors.green),
         //useActions: false,
