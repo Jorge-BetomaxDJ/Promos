@@ -35,16 +35,22 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
   void initState() {
     super.initState();
     _consultarConfiguracion();
-    findDevices();
+
     if (kDebugMode) {
       print("Numero de tikets: " +
           lastTop10TicketResult.diffgram!.newDataSet!.table!.length.toString());
     }
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
   void findDevices() {
     flutterBlue.startScan(timeout: const Duration(seconds: 4));
     flutterBlue.scanResults.listen((results) {
+      if (!mounted) return;
       setState(() {
         scanResult = results;
       });
@@ -92,8 +98,22 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
       ),
       body: ListView.separated(
         itemBuilder: (context, index) {
-          if (_nombreImpresora != null &&
-              _nombreImpresora == scanResult![index].device.name) {
+          if (kDebugMode) {
+            if (_nombreImpresora != null) {
+              print("Imresora Config: ${_nombreImpresora!}");
+              print("Imresora name: ${scanResult![index].device.name}");
+            }
+          }
+          if (_nombreImpresora != null && _nombreImpresora != "") {
+            if (_nombreImpresora == scanResult![index].device.name) {
+              return ListTile(
+                title: Text(scanResult![index].device.name),
+                subtitle: Text(scanResult![index].device.id.id),
+                tileColor: Colors.white,
+                onTap: () => printWithDevice(scanResult![index].device),
+              );
+            }
+          } else {
             return ListTile(
               title: Text(scanResult![index].device.name),
               subtitle: Text(scanResult![index].device.id.id),
@@ -195,5 +215,7 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
 
   Future<void> _consultarConfiguracion() async {
     _nombreImpresora = await Util.storage.read(key: "nombreImpresora");
+
+    findDevices();
   }
 }

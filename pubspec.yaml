@@ -61,7 +61,9 @@ dependencies:
   flutter_launcher_icons: ^0.11.0
   flutter_svg: ^0.23.0+1
 
-  flutter_blue: ^0.8.0
+  #flutter_blue: ^0.8.0
+  flutter_blue:
+    git: https://github.com/espresso3389/flutter_blue
   esc_pos_utils: ^1.1.0
 
   oktoast: ^3.0.0

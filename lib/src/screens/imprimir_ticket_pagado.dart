@@ -39,9 +39,15 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
     findDevices();
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
   void findDevices() {
     flutterBlue.startScan(timeout: const Duration(seconds: 4));
     flutterBlue.scanResults.listen((results) {
+      if (!mounted) return;
       setState(() {
         scanResult = results;
       });
@@ -96,8 +102,22 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
       ),
       body: ListView.separated(
         itemBuilder: (context, index) {
-          if (_nombreImpresora != null &&
-              _nombreImpresora == scanResult![index].device.name) {
+          if (kDebugMode) {
+            if (_nombreImpresora != null) {
+              print("Imresora Config: ${_nombreImpresora!}");
+              print("Imresora name: ${scanResult![index].device.name}");
+            }
+          }
+          if (_nombreImpresora != null && _nombreImpresora != "") {
+            if (_nombreImpresora == scanResult![index].device.name) {
+              return ListTile(
+                title: Text(scanResult![index].device.name),
+                subtitle: Text(scanResult![index].device.id.id),
+                tileColor: Colors.white,
+                onTap: () => printWithDevice(scanResult![index].device),
+              );
+            }
+          } else {
             return ListTile(
               title: Text(scanResult![index].device.name),
               subtitle: Text(scanResult![index].device.id.id),
@@ -199,7 +219,7 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
     bytes +=
         ticket.text("CODIGO: $ticketID", styles: const PosStyles(bold: true));
 
-    bytes += ticket.text("VALOR PAGADO: " + ticketAmount.toString(),
+    bytes += ticket.text("VALOR PAGADO: $ticketAmount",
         styles: const PosStyles(
             align: PosAlign.left,
             width: PosTextSize.size3,

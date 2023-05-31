@@ -39,9 +39,15 @@ class _ImprimirTicket extends State<ImprimirTicket> {
     findDevices();
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
   void findDevices() {
     flutterBlue.startScan(timeout: const Duration(seconds: 4));
     flutterBlue.scanResults.listen((results) {
+      if (!mounted) return;
       setState(() {
         scanResult = results;
       });
@@ -127,8 +133,16 @@ class _ImprimirTicket extends State<ImprimirTicket> {
               print("Imresora name: ${scanResult![index].device.name}");
             }
           }
-          if (_nombreImpresora != null &&
-              _nombreImpresora == scanResult![index].device.name) {
+          if (_nombreImpresora != null && _nombreImpresora != "") {
+            if (_nombreImpresora == scanResult![index].device.name) {
+              return ListTile(
+                title: Text(scanResult![index].device.name),
+                subtitle: Text(scanResult![index].device.id.id),
+                tileColor: Colors.white,
+                onTap: () => printWithDevice(scanResult![index].device),
+              );
+            }
+          } else {
             return ListTile(
               title: Text(scanResult![index].device.name),
               subtitle: Text(scanResult![index].device.id.id),
