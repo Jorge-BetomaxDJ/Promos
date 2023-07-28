@@ -1,4 +1,4 @@
-// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: non_constant_identifier_names, deprecated_member_use
 
 import 'dart:convert';
 
@@ -19,7 +19,9 @@ import '../components/responsesSOAP/ticket_result.dart';
 import 'footer.dart';
 
 class NuevoTicket extends StatefulWidget {
-  const NuevoTicket({super.key});
+  const NuevoTicket({
+    Key? key,
+  }) : super(key: key);
 
   @override
   // ignore: library_private_types_in_public_api
@@ -35,7 +37,6 @@ class _NuevoTicket extends State<NuevoTicket> {
   //String _errorMessage = "";
   String selectedValue = "2000";
   String? infoUser = "";
-
 
   void showToast() {
     setState(() {
@@ -166,12 +167,11 @@ class _NuevoTicket extends State<NuevoTicket> {
                             fontSize: 16.0.sp,
                             color: kColorWhite,
                           ))),
-                      DataCell(
-                          Text(createNewTicketResult.ticketId ?? "",
-                              style: TextStyle(
-                                fontSize: 12.0.sp,
-                                color: kColorWhite,
-                              ))),
+                      DataCell(Text(createNewTicketResult.ticketId ?? "",
+                          style: TextStyle(
+                            fontSize: 12.0.sp,
+                            color: kColorWhite,
+                          ))),
                     ]),
                     DataRow(cells: [
                       DataCell(Text("Numero: ",
@@ -179,37 +179,35 @@ class _NuevoTicket extends State<NuevoTicket> {
                             fontSize: 16.0.sp,
                             color: kColorWhite,
                           ))),
-                      DataCell(Text(
-                          createNewTicketResult.ticketNumber
-                              .toString(),
+                      DataCell(
+                          Text(createNewTicketResult.ticketNumber.toString(),
+                              style: TextStyle(
+                                fontSize: 16.0.sp,
+                                color: kColorWhite,
+                              ))),
+                    ]),
+                    DataRow(cells: [
+                      DataCell(Text("Fecha creacion: ",
                           style: TextStyle(
-                            fontSize: 16.0.sp,
+                            fontSize: 12.0.sp,
+                            color: kColorWhite,
+                          ))),
+                      DataCell(Text(
+                          createNewTicketResult.dateTimeCreate != null
+                              ? createNewTicketResult.dateTimeCreate!.toString()
+                              : "",
+                          style: TextStyle(
+                            fontSize: 12.0.sp,
                             color: kColorWhite,
                           ))),
                     ]),
-                    DataRow(
-                        cells: [
-                          DataCell(
-                              Text("Fecha creacion: ",
-                                  style: TextStyle(
-                                    fontSize: 12.0.sp,
-                                    color: kColorWhite,
-                                  ))),
-                          DataCell(Text(
-                              createNewTicketResult.dateTimeCreate != null ? createNewTicketResult.dateTimeCreate!.toString() : "",
-                              style: TextStyle(
-                                fontSize: 12.0.sp,
-                                color: kColorWhite,
-                              ))),
-                        ]),
                     DataRow(cells: [
                       DataCell(Text("Local: ",
                           style: TextStyle(
                             fontSize: 16.0.sp,
                             color: kColorWhite,
                           ))),
-                      DataCell(Text(
-                          createNewTicketResult.local?? "",
+                      DataCell(Text(createNewTicketResult.local ?? "",
                           style: TextStyle(
                             fontSize: 16.0.sp,
                             color: kColorWhite,
@@ -221,8 +219,7 @@ class _NuevoTicket extends State<NuevoTicket> {
                             fontSize: 12.0.sp,
                             color: kColorWhite,
                           ))),
-                      DataCell(Text(
-                          createNewTicketResult.folioSerie?? "",
+                      DataCell(Text(createNewTicketResult.folioSerie ?? "",
                           style: TextStyle(
                             fontSize: 16.0.sp,
                             color: kColorWhite,
@@ -234,8 +231,7 @@ class _NuevoTicket extends State<NuevoTicket> {
                             fontSize: 12.0.sp,
                             color: kColorWhite,
                           ))),
-                      DataCell(Text(
-                          createNewTicketResult.folioNumber?? "",
+                      DataCell(Text(createNewTicketResult.folioNumber ?? "",
                           style: TextStyle(
                             fontSize: 16.0.sp,
                             color: kColorWhite,
@@ -248,14 +244,15 @@ class _NuevoTicket extends State<NuevoTicket> {
                             color: kColorWhite,
                           ))),
                       DataCell(Text(
-                          createNewTicketResult.ticketAmount != null ? createNewTicketResult.ticketAmount.toString() : "",
+                          createNewTicketResult.ticketAmount != null
+                              ? createNewTicketResult.ticketAmount.toString()
+                              : "",
                           style: TextStyle(
                             fontSize: 16.0.sp,
                             color: kColorWhite,
                           ))),
                     ]),
-                  ]
-              ),
+                  ]),
             ],
           ),
         ),
@@ -302,7 +299,6 @@ class _NuevoTicket extends State<NuevoTicket> {
       //print(pass);
       //print(telefono);
     }
-
 
     TicketService ticketService = TicketService();
     Response? response = await ticketService.crearTicket(
@@ -361,7 +357,8 @@ class _NuevoTicket extends State<NuevoTicket> {
         builder: (context) {
           return AlertDialog(
             title: const Text('AVISO'),
-            content: Text("ESTA A PUNTO DE CREAR UN TIKET POR LA CANTIDAD DE: $selectedValue"),
+            content: Text(
+                "ESTA A PUNTO DE CREAR UN TIKET POR LA CANTIDAD DE: $selectedValue"),
             actions: <Widget>[
               TextButton(
                 child: const Text('CREAR TICKET'),

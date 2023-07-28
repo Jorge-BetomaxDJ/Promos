@@ -34,7 +34,9 @@ import 'screens/reportes.dart';
 import 'screens/turno_result.dart';
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  const MyApp({
+    Key? key,
+  }) : super(key: key);
   @override
   // ignore: library_private_types_in_public_api
   _MyAppState createState() => _MyAppState();

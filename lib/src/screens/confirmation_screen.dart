@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:sizer/sizer.dart';
 import 'package:promos/src/constants.dart';
-import 'package:promos/src/screens/models/container_main_model.dart';
 import 'package:promos/src/screens/models/button_green_icon_model.dart';
+import 'package:promos/src/screens/models/container_main_model.dart';
+import 'package:sizer/sizer.dart';
 
 class ConfirmationScreen extends StatelessWidget {
-  const ConfirmationScreen({super.key,
+  const ConfirmationScreen({
+    Key? key,
     required this.titleScreen,
     this.titleBodyScreen,
     required this.bodyTitleInformation,
@@ -16,7 +17,7 @@ class ConfirmationScreen extends StatelessWidget {
     required this.onPressedSecondButton,
     required this.textSecondButton,
     required this.iconSecondButton,
-  });
+  }) : super(key: key);
 
   final String titleScreen;
   final String? titleBodyScreen;

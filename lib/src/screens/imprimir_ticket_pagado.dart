@@ -1,11 +1,12 @@
 // ignore_for_file: no_logic_in_create_state, duplicate_ignore
 
-import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/services.dart';
 import 'package:flutter_blue/flutter_blue.dart';
+import 'package:flutter_esc_pos_utils/flutter_esc_pos_utils.dart';
+// ignore: depend_on_referenced_packages
 import 'package:image/image.dart';
 
 import '../components/blue_print.dart';
@@ -17,7 +18,10 @@ FlutterBlue flutterBlue = FlutterBlue.instance;
 
 class ImprimirTicketPagado extends StatefulWidget {
   final CreateNewTicketResult createNewTicketResult;
-  const ImprimirTicketPagado(this.createNewTicketResult, {super.key});
+  const ImprimirTicketPagado(
+    this.createNewTicketResult, {
+    Key? key,
+  }) : super(key: key);
 
   @override
   // ignore: library_private_types_in_public_api, no_logic_in_create_state

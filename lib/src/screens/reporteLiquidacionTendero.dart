@@ -19,7 +19,9 @@ import '../constants.dart';
 import 'footer.dart';
 
 class ReporteLiquidacionTendero extends StatefulWidget {
-  const ReporteLiquidacionTendero({super.key});
+  const ReporteLiquidacionTendero({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {

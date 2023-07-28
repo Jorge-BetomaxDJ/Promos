@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class MiNombrePantalla extends StatefulWidget {
-  const MiNombrePantalla({super.key});
+  const MiNombrePantalla({
+    Key? key,
+  }) : super(key: key);
 
   @override
   MiNombrePantallaState createState() => MiNombrePantallaState();
@@ -45,9 +47,9 @@ class MiNombrePantallaState extends State<MiNombrePantalla> {
   }
 
   Widget _getBody(BuildContext context) {
-    return SingleChildScrollView(
+    return const SingleChildScrollView(
       child: Column(
-        children: const <Widget>[],
+        children: <Widget>[],
       ),
     );
   }

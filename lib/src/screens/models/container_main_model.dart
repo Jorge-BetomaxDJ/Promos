@@ -14,10 +14,11 @@ import 'package:sizer/sizer.dart';
 * */
 
 class ContainerMainModel extends StatelessWidget {
-  const ContainerMainModel({super.key,
+  const ContainerMainModel({
+    Key? key,
     required this.titleScreen,
     required this.titleBodyScreen,
-  });
+  }) : super(key: key);
 
   final String titleScreen;
   final String titleBodyScreen;

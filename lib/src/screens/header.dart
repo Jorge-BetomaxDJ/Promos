@@ -9,7 +9,12 @@ class Header extends StatelessWidget {
   final String? _title;
   final String? _subtitle;
   final icon;
-  const Header(this._title, this._subtitle, this.icon, {super.key});
+  const Header(
+    this._title,
+    this._subtitle,
+    this.icon, {
+    Key? key,
+  }) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -18,11 +23,13 @@ class Header extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              )
-            ]),
+            const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  )
+                ]),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
               Container(
                 width: 20.0.w,
@@ -68,23 +75,22 @@ class Header extends StatelessWidget {
                   ],
                 ),
               ),
-                Container(
-                  width: 20.0.w,
-                  height: 5.0.h,
-                  padding: EdgeInsets.only(right: 6.0.w),
-                  child:
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      if (icon !=  null)
+              Container(
+                width: 20.0.w,
+                height: 5.0.h,
+                padding: EdgeInsets.only(right: 6.0.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    if (icon != null)
                       Icon(
                         icon,
                         color: kColorWhite,
                         size: 6.0.w,
                       ),
-                    ],
-                  ),
-                )
+                  ],
+                ),
+              )
             ])
           ],
         ));

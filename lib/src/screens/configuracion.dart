@@ -1,9 +1,8 @@
 // ignore_for_file: unused_field, library_private_types_in_public_api, prefer_typing_uninitialized_variables, use_build_context_synchronously
 
-
 import 'package:flutter/foundation.dart';
-import 'package:promos/src/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:promos/src/constants.dart';
 import 'package:sizer/sizer.dart';
 
 import '../components/responsesSOAP/get_session_info_result.dart';
@@ -12,7 +11,9 @@ import 'footer.dart';
 import 'models/appBarModel.dart';
 
 class Configuracion extends StatefulWidget {
-  const Configuracion({super.key});
+  const Configuracion({
+    Key? key,
+  }) : super(key: key);
 
   @override
   _Configuracion createState() => _Configuracion();
@@ -94,8 +95,8 @@ class _Configuracion extends State<Configuracion> {
                     color: kColorWhite,
                   ),
                 ),
-                contentPadding: EdgeInsets.only(
-                    top: 1.30.h, bottom: 1.30.h, left: 4.44.w),
+                contentPadding:
+                    EdgeInsets.only(top: 1.30.h, bottom: 1.30.h, left: 4.44.w),
                 fillColor: kColorWhite,
                 filled: true,
                 suffixIcon: Padding(
@@ -122,8 +123,7 @@ class _Configuracion extends State<Configuracion> {
             child: Text(
               'GUARDAR',
               style: TextStyle(fontSize: 16.0.sp),
-            )
-        ),
+            )),
       ],
     );
   }
@@ -135,11 +135,11 @@ class _Configuracion extends State<Configuracion> {
     if (kDebugMode) {
       print(_nombreImpresora);
     }
-
   }
 
   Future<void> _guardarConfiguracion(BuildContext context) async {
-    await Util.storage.write(key: "nombreImpresora", value: nombreImpresoraTEC.text);
+    await Util.storage
+        .write(key: "nombreImpresora", value: nombreImpresoraTEC.text);
     _showMyDialog(context);
   }
 
@@ -164,5 +164,4 @@ class _Configuracion extends State<Configuracion> {
       },
     );
   }
-
 }

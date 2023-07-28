@@ -6,7 +6,9 @@ import 'package:sizer/sizer.dart';
 import 'header.dart';
 
 class EditBeneficiarioCorrect extends StatelessWidget {
-  const EditBeneficiarioCorrect({super.key});
+  const EditBeneficiarioCorrect({
+    Key? key,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +25,8 @@ class EditBeneficiarioCorrect extends StatelessWidget {
               toolbarHeight: 15.0.h,
               backgroundColor: Colors.transparent,
               elevation: 0,
-              flexibleSpace:
-                  const Header("CONTACTOS", "Administra tus contactos", Icons.group)),
+              flexibleSpace: const Header(
+                  "CONTACTOS", "Administra tus contactos", Icons.group)),
           body: Center(
             child: FractionallySizedBox(
               widthFactor: 1.00, // between 0 and 1

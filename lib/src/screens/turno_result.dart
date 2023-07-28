@@ -1,8 +1,9 @@
 // ignore_for_file: non_constant_identifier_names, library_private_types_in_public_api, no_logic_in_create_state
 
-import 'package:promos/src/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:promos/src/constants.dart';
 import 'package:sizer/sizer.dart';
+
 import '../components/util.dart';
 import 'footer.dart';
 import 'models/appBarModel.dart';
@@ -10,11 +11,14 @@ import 'models/appBarModel.dart';
 class TurnoResult extends StatefulWidget {
   final bool resultado;
   final String accion;
-  const TurnoResult(this.resultado, this.accion, {super.key});
+  const TurnoResult(
+    this.resultado,
+    this.accion, {
+    Key? key,
+  }) : super(key: key);
 
   @override
-  _TurnoResultState createState() =>
-      _TurnoResultState(resultado, accion);
+  _TurnoResultState createState() => _TurnoResultState(resultado, accion);
 }
 
 class _TurnoResultState extends State<TurnoResult> {

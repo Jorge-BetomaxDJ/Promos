@@ -19,7 +19,9 @@ import 'footer.dart';
 import 'pdf/pdfpreviewProductDetailTicket.dart';
 
 class ReporteProductDetailTicket extends StatefulWidget {
-  const ReporteProductDetailTicket({super.key});
+  const ReporteProductDetailTicket({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {

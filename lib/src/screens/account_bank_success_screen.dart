@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-import 'confirmation_screen.dart';
-import 'package:promos/src/screens/footer.dart';
 import 'package:promos/src/constants.dart';
+import 'package:promos/src/screens/footer.dart';
 import 'package:promos/src/screens/models/appBarModel.dart';
 
+import 'confirmation_screen.dart';
+
 class AccountBankSuccessScreen extends StatelessWidget {
-  const AccountBankSuccessScreen({super.key});
+  const AccountBankSuccessScreen({
+    Key? key,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

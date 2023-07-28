@@ -12,16 +12,18 @@ import 'package:sizer/sizer.dart';
 import 'package:xml/xml.dart';
 import 'package:xml2json/xml2json.dart';
 
-import '../constants.dart';
-import 'footer.dart';
 import '../components/responsesSOAP/GetTicketInfoResult.dart';
 import '../components/responsesSOAP/ticket_result.dart';
 import '../components/services/get_ticket_info_service.dart';
 import '../components/services/pay_ticket_service.dart';
 import '../components/util.dart';
+import '../constants.dart';
+import 'footer.dart';
 
 class PagarTiket extends StatefulWidget {
-  const PagarTiket({super.key});
+  const PagarTiket({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {
@@ -164,6 +166,7 @@ class PagarTiketState extends State<PagarTiket> {
                           DataTable(
                               sortAscending: false,
                               headingRowHeight: 0,
+                              // ignore: deprecated_member_use
                               dataRowHeight: 30,
                               columns: const [
                                 DataColumn(label: Text("")),
@@ -210,16 +213,17 @@ class PagarTiketState extends State<PagarTiket> {
                                         color: kColorWhite,
                                       ))),
                                 ]),
-                                DataRow(
-                                    cells: [
-                                  DataCell(
-                                      Text("Fecha creacion: ",
+                                DataRow(cells: [
+                                  DataCell(Text("Fecha creacion: ",
                                       style: TextStyle(
                                         fontSize: 12.0.sp,
                                         color: kColorWhite,
                                       ))),
                                   DataCell(Text(
-                                      getTicketInfoResult.dateTimeCreate != null ? getTicketInfoResult.dateTimeCreate!.toString() : "",
+                                      getTicketInfoResult.dateTimeCreate != null
+                                          ? getTicketInfoResult.dateTimeCreate!
+                                              .toString()
+                                          : "",
                                       style: TextStyle(
                                         fontSize: 12.0.sp,
                                         color: kColorWhite,
@@ -231,8 +235,7 @@ class PagarTiketState extends State<PagarTiket> {
                                         fontSize: 16.0.sp,
                                         color: kColorWhite,
                                       ))),
-                                  DataCell(Text(
-                                      getTicketInfoResult.local?? "",
+                                  DataCell(Text(getTicketInfoResult.local ?? "",
                                       style: TextStyle(
                                         fontSize: 16.0.sp,
                                         color: kColorWhite,
@@ -244,12 +247,12 @@ class PagarTiketState extends State<PagarTiket> {
                                         fontSize: 16.0.sp,
                                         color: kColorWhite,
                                       ))),
-                                  DataCell(Text(
-                                      getTicketInfoResult.userName?? "",
-                                      style: TextStyle(
-                                        fontSize: 14.0.sp,
-                                        color: kColorWhite,
-                                      ))),
+                                  DataCell(
+                                      Text(getTicketInfoResult.userName ?? "",
+                                          style: TextStyle(
+                                            fontSize: 14.0.sp,
+                                            color: kColorWhite,
+                                          ))),
                                 ]),
                                 DataRow(cells: [
                                   DataCell(Text("Folio Serie: ",
@@ -257,12 +260,12 @@ class PagarTiketState extends State<PagarTiket> {
                                         fontSize: 12.0.sp,
                                         color: kColorWhite,
                                       ))),
-                                  DataCell(Text(
-                                      getTicketInfoResult.folioSerie?? "",
-                                      style: TextStyle(
-                                        fontSize: 16.0.sp,
-                                        color: kColorWhite,
-                                      ))),
+                                  DataCell(
+                                      Text(getTicketInfoResult.folioSerie ?? "",
+                                          style: TextStyle(
+                                            fontSize: 16.0.sp,
+                                            color: kColorWhite,
+                                          ))),
                                 ]),
                                 DataRow(cells: [
                                   DataCell(Text("Folio Numero: ",
@@ -271,7 +274,7 @@ class PagarTiketState extends State<PagarTiket> {
                                         color: kColorWhite,
                                       ))),
                                   DataCell(Text(
-                                      getTicketInfoResult.folioNumber?? "",
+                                      getTicketInfoResult.folioNumber ?? "",
                                       style: TextStyle(
                                         fontSize: 16.0.sp,
                                         color: kColorWhite,
@@ -284,14 +287,13 @@ class PagarTiketState extends State<PagarTiket> {
                                         color: kColorWhite,
                                       ))),
                                   DataCell(Text(
-                                      getTicketInfoResult.ticketAmount?? "",
+                                      getTicketInfoResult.ticketAmount ?? "",
                                       style: TextStyle(
                                         fontSize: 16.0.sp,
                                         color: kColorWhite,
                                       ))),
                                 ]),
-                              ]
-                          ),
+                              ]),
                           IconButton(
                             icon: const Icon(Icons.check_circle),
                             iconSize: 50,
@@ -357,11 +359,12 @@ class PagarTiketState extends State<PagarTiket> {
                               ),
                               onPressed: _successPagarTicket
                                   ? () {
-                                _goto_ImprimirTicket(context, createNewTicketResult);
-                              }
+                                      _goto_ImprimirTicket(
+                                          context, createNewTicketResult);
+                                    }
                                   : null,
-                              child:
-                              Text('IMPRIMIR COMPROBANTE', style: TextStyle(fontSize: 16.0.sp))),
+                              child: Text('IMPRIMIR COMPROBANTE',
+                                  style: TextStyle(fontSize: 16.0.sp))),
                         ],
                       ),
                     ),
@@ -560,7 +563,8 @@ class PagarTiketState extends State<PagarTiket> {
             title: const Text('Ingrese codigo de seguridad'),
             content: TextField(
               controller: _textFieldController,
-              decoration: const InputDecoration(hintText: "Codigo de seguridad"),
+              decoration:
+                  const InputDecoration(hintText: "Codigo de seguridad"),
             ),
             actions: <Widget>[
               TextButton(
@@ -590,5 +594,4 @@ class PagarTiketState extends State<PagarTiket> {
     Navigator.of(context)
         .pushNamed('/imprimirTicketPagado', arguments: createNewTicketResult);
   }
-
 }

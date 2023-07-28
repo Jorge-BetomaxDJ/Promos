@@ -5,7 +5,8 @@ import 'package:promos/src/constants.dart';
 import 'package:sizer/sizer.dart';
 
 class ConfirmDataModel extends StatelessWidget {
-  const ConfirmDataModel({super.key, required this.title, required this.value});
+  const ConfirmDataModel({Key? key, required this.title, required this.value})
+      : super(key: key);
   final String title;
   final String value;
 

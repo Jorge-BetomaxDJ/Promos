@@ -3,9 +3,9 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:promos/src/constants.dart';
-import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sizer/sizer.dart';
 import 'package:xml/xml.dart';
@@ -21,7 +21,9 @@ import 'footer.dart';
 import 'models/appBarModel.dart';
 
 class GetTurno extends StatefulWidget {
-  const GetTurno({super.key});
+  const GetTurno({
+    Key? key,
+  }) : super(key: key);
 
   @override
   _GetTurnoState createState() => _GetTurnoState();
@@ -135,17 +137,16 @@ class _GetTurnoState extends State<GetTurno> {
                     color: kColorWhite,
                   ),
                 ),
-                contentPadding: EdgeInsets.only(
-                    top: 1.30.h, bottom: 1.30.h, left: 4.44.w),
+                contentPadding:
+                    EdgeInsets.only(top: 1.30.h, bottom: 1.30.h, left: 4.44.w),
                 fillColor: kColorWhite,
                 filled: true,
                 suffixIcon: Padding(
                   padding: EdgeInsets.only(right: 3.3.w),
                   child: Icon(
                     Icons.abc,
-                    color: _isEmptySession
-                        ? kColorWrongField
-                        : kColorGreenButton,
+                    color:
+                        _isEmptySession ? kColorWrongField : kColorGreenButton,
                     size: 6.0.w,
                   ),
                 ),
@@ -171,10 +172,10 @@ class _GetTurnoState extends State<GetTurno> {
               children: [
                 Expanded(
                     child: Text(
-                      'Fecha   ',
-                      style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
-                      textAlign: TextAlign.right,
-                    )),
+                  'Fecha   ',
+                  style: TextStyle(fontSize: 18.sp, color: kColorTextLabel),
+                  textAlign: TextAlign.right,
+                )),
                 Padding(padding: EdgeInsets.only(right: 2.0.h)),
                 Expanded(
                     child: TextFormField(
@@ -375,7 +376,6 @@ class _GetTurnoState extends State<GetTurno> {
       print(userName);
     }
 
-
     GetCashierSessionInfoService cashierSessionInfoService =
         GetCashierSessionInfoService();
     Response? response = await cashierSessionInfoService.GetCashierSessionInfo(
@@ -414,10 +414,13 @@ class _GetTurnoState extends State<GetTurno> {
             _isSuccess = !_isSuccess;
             _isUpdate = true;
             fechaTEC.text = getSessionInfoResult.dateTimeOpen.toString();
-            cantTicketTEC.text = getSessionInfoResult.cantTicketCreated.toString();
-            montoTEC.text = getSessionInfoResult.cashTheoreticalAmount.toString();
+            cantTicketTEC.text =
+                getSessionInfoResult.cantTicketCreated.toString();
+            montoTEC.text =
+                getSessionInfoResult.cashTheoreticalAmount.toString();
             folioTEC.text = getSessionInfoResult.folioSerie.toString();
-            folioNumeroTEC.text = getSessionInfoResult.folioStartNumber.toString();
+            folioNumeroTEC.text =
+                getSessionInfoResult.folioStartNumber.toString();
           });
         } else {
           if (kDebugMode) {
@@ -446,7 +449,6 @@ class _GetTurnoState extends State<GetTurno> {
       print(pass);
       print(userName);
     }
-
 
     CloseCashierSessionService cashierSessionService =
         CloseCashierSessionService();
@@ -514,7 +516,7 @@ class _GetTurnoState extends State<GetTurno> {
     }
 
     UpdateCashierSessionService cashierSessionService =
-    UpdateCashierSessionService();
+        UpdateCashierSessionService();
     Response? response = await cashierSessionService.updateCashierSession(
         userName,
         pass!,
@@ -540,7 +542,7 @@ class _GetTurnoState extends State<GetTurno> {
 
         CloseSessionResult closeSessionResult = CloseSessionResult.fromJson(
             data["soap:Envelope"]["soap:Body"]["UpdateCashierSessionResponse"]
-            ["UpdateCashierSessionResult"]);
+                ["UpdateCashierSessionResult"]);
 
         /*
         mandar el _isSuccess y _isError a la pantalla de admin_turno para que muestre los mensajes

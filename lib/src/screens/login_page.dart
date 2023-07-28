@@ -18,7 +18,10 @@ import '../components/responsesSOAP/login_result.dart';
 
 class LoginPage extends StatefulWidget {
   final String _deviceToken;
-  const LoginPage(this._deviceToken, {super.key});
+  const LoginPage(
+    this._deviceToken, {
+    Key? key,
+  }) : super(key: key);
   @override
   _LoginPageState createState() => _LoginPageState(_deviceToken);
 }
@@ -291,7 +294,8 @@ class _LoginPageState extends State<LoginPage> {
                 margin: EdgeInsets.only(top: 3.50.h, right: 8.0.w, left: 8.0.w),
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(vertical: 1.55.h), backgroundColor: kColorGreenButton,
+                    padding: EdgeInsets.symmetric(vertical: 1.55.h),
+                    backgroundColor: kColorGreenButton,
                   ),
                   onPressed: onPressedLogin,
                   child: Row(
@@ -361,7 +365,8 @@ class _LoginPageState extends State<LoginPage> {
                       style: TextButton.styleFrom(padding: EdgeInsets.zero),
                       child: Text("¿Olvidó su contraseña?",
                           style: TextStyle(
-                              color: const Color(0xFFd76b6b), fontSize: 11.0.sp)),
+                              color: const Color(0xFFd76b6b),
+                              fontSize: 11.0.sp)),
                     ),
                   ],
                 ),
@@ -446,8 +451,6 @@ class _LoginPageState extends State<LoginPage> {
             print('');
           }
 
-
-
           // Transform to JSON using Badgerfish
           var json = xml2Json.toBadgerfish();
           if (kDebugMode) {
@@ -503,7 +506,8 @@ class _LoginPageState extends State<LoginPage> {
           //print(data);
 
           if (kDebugMode) {
-            print("LoginResponse data: -------------------------------------------");
+            print(
+                "LoginResponse data: -------------------------------------------");
             print(data["soap:Envelope"]["soap:Body"]["LoginResponse"]);
           }
           LoginResult loginResult = LoginResult.fromJson(data["soap:Envelope"]
@@ -523,10 +527,12 @@ class _LoginPageState extends State<LoginPage> {
 
           if (loginResult.success!) {
             await Util.storage.write(key: "token", value: _password);
-            await Util.storage.write(key: "sessionId", value: jsonEncode(loginResult.sessionId));
+            await Util.storage.write(
+                key: "sessionId", value: jsonEncode(loginResult.sessionId));
             //await Util.getDuracionSession("token");
             await Util.storage.write(key: "DURACION_SESSION", value: "10");
-            await Util.storage.write(key: "infoUser", value: jsonEncode(loginResult.valuesCatalog));
+            await Util.storage.write(
+                key: "infoUser", value: jsonEncode(loginResult.valuesCatalog));
             //await Util.getComisionBitmarcs(loginResponse.token);
             //await  Util.getComiaionBitmarcsEnvio(loginResponse.token);
 
@@ -649,7 +655,6 @@ class _LoginPageState extends State<LoginPage> {
   late String telefono;
 
   Future<void> mostrarDatos() async {
-
     SharedPreferences prefs = await SharedPreferences.getInstance();
     telefono = prefs.getString('telefono') ?? "";
     tel.text = telefono;

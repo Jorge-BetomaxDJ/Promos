@@ -7,7 +7,9 @@ import '../components/responsesSOAP/ticket_result.dart';
 import 'footer.dart';
 
 class Reportes extends StatefulWidget {
-  const Reportes({super.key});
+  const Reportes({
+    Key? key,
+  }) : super(key: key);
 
   @override
   // ignore: library_private_types_in_public_api

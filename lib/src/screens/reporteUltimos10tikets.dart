@@ -17,7 +17,9 @@ import '../constants.dart';
 import 'footer.dart';
 
 class ReporteUltimos10 extends StatefulWidget {
-  const ReporteUltimos10({super.key});
+  const ReporteUltimos10({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {

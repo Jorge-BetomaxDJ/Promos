@@ -1,8 +1,8 @@
 // ignore_for_file: library_private_types_in_public_api, non_constant_identifier_names
 
 import 'package:flutter/foundation.dart';
-import 'package:promos/src/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:promos/src/constants.dart';
 import 'package:sizer/sizer.dart';
 
 import '../components/util.dart';
@@ -10,7 +10,9 @@ import 'footer.dart';
 import 'models/appBarModel.dart';
 
 class AdminTurno extends StatefulWidget {
-  const AdminTurno({super.key});
+  const AdminTurno({
+    Key? key,
+  }) : super(key: key);
   @override
   _AdminTurnoState createState() => _AdminTurnoState();
 }
@@ -40,7 +42,6 @@ class _AdminTurnoState extends State<AdminTurno> {
       print(_sessionId);
       print(_sessionId == "0");
     }
-
 
     setState(() {
       _nuevo = _sessionId == "0";

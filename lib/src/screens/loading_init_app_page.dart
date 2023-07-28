@@ -5,7 +5,9 @@ import 'package:promos/src/constants.dart';
 import 'package:sizer/sizer.dart';
 
 class LoadingInitAppPage extends StatefulWidget {
-  const LoadingInitAppPage({super.key});
+  const LoadingInitAppPage({
+    Key? key,
+  }) : super(key: key);
 
   @override
   _LoadingInitAppPageState createState() => _LoadingInitAppPageState();

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
+
 import '../constants.dart';
 import 'footer.dart';
 import 'models/button_green_icon_model.dart';
 import 'models/container_main_model.dart';
 
 class RegisterSuccess extends StatelessWidget {
-  const RegisterSuccess({super.key});
+  const RegisterSuccess({
+    Key? key,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -6,13 +6,13 @@ import '../../constants.dart';
 
 class ButtonGreenIconHomeModel extends StatelessWidget {
   const ButtonGreenIconHomeModel({
-    super.key,
+    Key? key,
     required this.textButton,
     required this.iconButton,
     required this.onPressedButton,
     required this.color1,
     required this.color2,
-  });
+  }) : super(key: key);
 
   final String textButton;
   final String iconButton;

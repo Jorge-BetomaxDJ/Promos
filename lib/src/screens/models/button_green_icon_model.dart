@@ -14,11 +14,12 @@ import '../../constants.dart';
 * */
 
 class ButtonGreenIconModel extends StatelessWidget {
-  const ButtonGreenIconModel({super.key,
+  const ButtonGreenIconModel({
+    Key? key,
     required this.textButton,
     required this.iconButton,
     required this.onPressedButton,
-  });
+  }) : super(key: key);
 
   final String textButton;
   final IconData iconButton;
@@ -31,7 +32,8 @@ class ButtonGreenIconModel extends StatelessWidget {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.only(
-              top: 1.0.h, bottom: 1.0.h, left: 6.6.w, right: 6.6.w), backgroundColor: kColorGreenButton,
+              top: 1.0.h, bottom: 1.0.h, left: 6.6.w, right: 6.6.w),
+          backgroundColor: kColorGreenButton,
         ),
         onPressed: onPressedButton,
         child: Row(

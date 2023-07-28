@@ -9,7 +9,7 @@ import '../constants.dart';
 class Footer extends StatefulWidget {
   final bool hasSession;
 
-  const Footer(this.hasSession, {super.key});
+  const Footer(this.hasSession, {Key? key}) : super(key: key);
 
   @override
   _FooterState createState() => _FooterState();
@@ -102,8 +102,6 @@ class _FooterState extends State<Footer> {
               ),
             ),
           ),
-
-
           InkWell(
             onTap: () => _showMyDialog(context),
             child: SizedBox(
@@ -176,5 +174,4 @@ class _FooterState extends State<Footer> {
   Future<void> _goConfiguracion() async {
     Navigator.of(context).pushNamed("/configuracion");
   }
-
 }

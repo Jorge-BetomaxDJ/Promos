@@ -1,11 +1,12 @@
 // ignore_for_file: library_private_types_in_public_api
 
-import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/services.dart';
 import 'package:flutter_blue/flutter_blue.dart';
+import 'package:flutter_esc_pos_utils/flutter_esc_pos_utils.dart';
+// ignore: depend_on_referenced_packages
 import 'package:image/image.dart';
 import 'package:intl/intl.dart';
 
@@ -18,7 +19,10 @@ FlutterBlue flutterBlue = FlutterBlue.instance;
 
 class ImprimirTicket extends StatefulWidget {
   final CreateNewTicketResult createNewTicketResult;
-  const ImprimirTicket(this.createNewTicketResult, {super.key});
+  const ImprimirTicket(
+    this.createNewTicketResult, {
+    Key? key,
+  }) : super(key: key);
 
   @override
   // ignore: no_logic_in_create_state
@@ -434,7 +438,7 @@ class _ImprimirTicket extends State<ImprimirTicket> {
         ticket.text("CODIGO: $ticketID", styles: const PosStyles(bold: true));
 
     // Print QR Code using native function
-    bytes += ticket.qrcode(ticketNumber, size: QRSize.Size8);
+    bytes += ticket.qrcode(ticketNumber, size: QRSize.size8);
 
     bytes += ticket.text("VENCE: $dateTimeExpiration");
 

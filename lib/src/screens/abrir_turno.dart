@@ -3,10 +3,10 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:promos/src/components/responsesSOAP/open_session_result.dart';
 import 'package:promos/src/constants.dart';
-import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sizer/sizer.dart';
 import 'package:xml/xml.dart';
@@ -18,7 +18,9 @@ import 'footer.dart';
 import 'models/appBarModel.dart';
 
 class AbrirTurno extends StatefulWidget {
-  const AbrirTurno({super.key});
+  const AbrirTurno({
+    Key? key,
+  }) : super(key: key);
   @override
   _AbrirTurnoState createState() => _AbrirTurnoState();
 }
@@ -34,7 +36,6 @@ class _AbrirTurnoState extends State<AbrirTurno> {
   late String? _numeroComienzo = "";
   final montoTEC = TextEditingController();
   late String? _monto = "";
-
 
   @override
   void initState() {
@@ -236,7 +237,6 @@ class _AbrirTurnoState extends State<AbrirTurno> {
         print(pass);
         print(userName);
       }
-
 
       OpenCashierSessionService openCashierSessionService =
           OpenCashierSessionService();
