@@ -77,7 +77,6 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
     if (kDebugMode) {
       print("Printer Creado ........................");
     }
-
     await device.connect();
     if (kDebugMode) {
       print("Conectado ........................");
@@ -86,7 +85,7 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
     if (kDebugMode) {
       print("Imprimiento ........................");
     }
-    device.disconnect();
+    await device.disconnect();
     if (kDebugMode) {
       print("Desconectado ........................");
     }

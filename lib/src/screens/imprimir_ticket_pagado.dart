@@ -81,7 +81,6 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
     if (kDebugMode) {
       print("Printer Creado ........................");
     }
-
     await device.connect();
     if (kDebugMode) {
       print("Conectado ........................");
@@ -90,7 +89,7 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
     if (kDebugMode) {
       print("Imprimiento ........................");
     }
-    device.disconnect();
+    await device.disconnect();
     if (kDebugMode) {
       print("Desconectado ........................");
     }
@@ -192,6 +191,13 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
      */
 
     bytes += ticket.hr();
+    bytes += ticket.text('FECHA:    $dateTimeCreate');
+    bytes += ticket.text('CREDITOS: $ticketAmount');
+
+    bytes += ticket.text('NUM TIQUETE: $ticketNumber');
+    bytes += ticket.text('SERIE:       $folioSerie');
+
+    /*
     bytes += ticket.row([
       PosColumn(text: 'FECHA', width: 3),
       PosColumn(
@@ -200,7 +206,7 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
           styles: const PosStyles(align: PosAlign.left)),
       PosColumn(text: 'CREDITOS', width: 3),
       PosColumn(
-          text: ticketAmount.toString(),
+          text: itcketAmount.toString(),
           width: 3,
           styles: const PosStyles(align: PosAlign.left)),
     ]);
@@ -217,6 +223,8 @@ class _ImprimirTicketPagado extends State<ImprimirTicketPagado> {
           width: 3,
           styles: const PosStyles(align: PosAlign.left)),
     ]);
+
+     */
 
     bytes += ticket.hr();
 

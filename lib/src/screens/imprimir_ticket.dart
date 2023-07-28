@@ -105,7 +105,6 @@ class _ImprimirTicket extends State<ImprimirTicket> {
     if (kDebugMode) {
       print("Printer Creado ........................");
     }
-
     await device.connect();
     if (kDebugMode) {
       print("Conectado ........................");
@@ -114,11 +113,10 @@ class _ImprimirTicket extends State<ImprimirTicket> {
     if (kDebugMode) {
       print("Imprimiento ........................");
     }
-    device.disconnect();
+    await device.disconnect();
     if (kDebugMode) {
       print("Desconectado ........................");
     }
-    //await device.disconnect();
   }
 
   @override
@@ -418,6 +416,11 @@ class _ImprimirTicket extends State<ImprimirTicket> {
     bytes += ticket.text(legalText, styles: const PosStyles(bold: true));
 
     bytes += ticket.hr();
+
+    bytes += ticket.text('FECHA $dateTimeCreate CREDITOS $ticketAmount');
+    bytes += ticket.text('NUM TIQUETE $ticketNumber LOCAL $local');
+
+    /*
     bytes += ticket.row([
       PosColumn(text: 'FECHA', width: 3),
       PosColumn(text: dateTimeCreate, width: 3),
@@ -431,6 +434,8 @@ class _ImprimirTicket extends State<ImprimirTicket> {
       PosColumn(text: 'LOCAL', width: 3),
       PosColumn(text: local, width: 3),
     ]);
+
+     */
 
     bytes += ticket.hr();
 
