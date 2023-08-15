@@ -1,4 +1,4 @@
-// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: library_private_types_in_public_api, deprecated_member_use
 
 import 'dart:convert';
 import 'dart:ui';
@@ -514,18 +514,15 @@ class _ImprimirTicket extends State<ImprimirTicket> {
   Future<ByteData> toQrImageData(String text) async {
     try {
       final image = await QrPainter(
-              data: text,
-              version: QrVersions.auto,
-              gapless: false,
-              //eyeStyle: QrEyeStyle(color: Colors.white),
-              // ignore: deprecated_member_use
-              color: Colors.white,
-              // ignore: deprecated_member_use
-              emptyColor: Colors.black
-              //color: hexToColor('#000000'),
-              //emptyColor: hexToColor('#ffffff'),
-              )
-          .toImage(200);
+        data: text,
+        version: QrVersions.auto,
+        gapless: false,
+        //eyeStyle: QrEyeStyle(color: Colors.white),
+        color: Colors.black,
+        emptyColor: Colors.white,
+        //color: hexToColor('#000000'),
+        //emptyColor: hexToColor('#ffffff'),
+      ).toImage(200);
       final a = await image.toByteData(format: ImageByteFormat.png);
       //return a!.buffer.asUint8List();
       return a!;
