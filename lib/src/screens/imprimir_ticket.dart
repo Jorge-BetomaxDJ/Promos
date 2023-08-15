@@ -1,21 +1,18 @@
 // ignore_for_file: library_private_types_in_public_api
 
+import 'dart:convert';
+import 'dart:ui';
+
+import 'package:bluetooth_print/bluetooth_print.dart';
+import 'package:bluetooth_print/bluetooth_print_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/services.dart';
-import 'package:flutter_blue/flutter_blue.dart';
-import 'package:flutter_esc_pos_utils/flutter_esc_pos_utils.dart';
-// ignore: depend_on_referenced_packages
-import 'package:image/image.dart';
-import 'package:intl/intl.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
-import '../components/blue_print.dart';
 import '../components/responsesSOAP/ticket_result.dart';
 import '../components/util.dart';
 import '../constants.dart';
-
-FlutterBlue flutterBlue = FlutterBlue.instance;
 
 class ImprimirTicket extends StatefulWidget {
   final CreateNewTicketResult createNewTicketResult;
@@ -31,8 +28,13 @@ class ImprimirTicket extends StatefulWidget {
 
 class _ImprimirTicket extends State<ImprimirTicket> {
   CreateNewTicketResult createNewTicketResult;
-  List<ScanResult>? scanResult;
   String? _nombreImpresora = "";
+
+  BluetoothPrint bluetoothPrint = BluetoothPrint.instance;
+
+  bool _connected = false;
+  BluetoothDevice? _device;
+  String tips = 'Ningún dispositivo se conecta';
 
   _ImprimirTicket(this.createNewTicketResult);
 
@@ -40,25 +42,17 @@ class _ImprimirTicket extends State<ImprimirTicket> {
   void initState() {
     super.initState();
     _consultarConfiguracion();
-    findDevices();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => initBluetooth());
   }
 
   @override
-  void dispose() {
+  Future<void> dispose() async {
     super.dispose();
+    await bluetoothPrint.disconnect();
   }
 
-  void findDevices() {
-    flutterBlue.startScan(timeout: const Duration(seconds: 4));
-    flutterBlue.scanResults.listen((results) {
-      if (!mounted) return;
-      setState(() {
-        scanResult = results;
-      });
-    });
-    flutterBlue.stopScan();
-  }
-
+  /*
   void printWithDevice(BluetoothDevice device) async {
     /*
     String ticketID = "10085797795151751";
@@ -119,6 +113,46 @@ class _ImprimirTicket extends State<ImprimirTicket> {
     }
   }
 
+   */
+
+  // Platform messages are asynchronous, so we initialize in an async method.
+  Future<void> initBluetooth() async {
+    bluetoothPrint.startScan(timeout: const Duration(seconds: 4));
+
+    bool isConnected = await bluetoothPrint.isConnected ?? false;
+
+    bluetoothPrint.state.listen((state) {
+      if (kDebugMode) {
+        print('******************* cur device status: $state');
+      }
+
+      switch (state) {
+        case BluetoothPrint.CONNECTED:
+          setState(() {
+            _connected = true;
+            tips = 'Conectado';
+          });
+          break;
+        case BluetoothPrint.DISCONNECTED:
+          setState(() {
+            _connected = false;
+            tips = 'Desconectado';
+          });
+          break;
+        default:
+          break;
+      }
+    });
+
+    if (!mounted) return;
+
+    if (isConnected) {
+      setState(() {
+        _connected = true;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -127,260 +161,178 @@ class _ImprimirTicket extends State<ImprimirTicket> {
         title: const Text('SELECCIONA IMPRESORA'),
         backgroundColor: kColorHead,
       ),
-      body: ListView.separated(
-        itemBuilder: (context, index) {
-          if (kDebugMode) {
-            if (_nombreImpresora != null) {
-              print("Imresora Config: ${_nombreImpresora!}");
-              print("Imresora name: ${scanResult![index].device.name}");
-            }
-          }
-          if (_nombreImpresora != null && _nombreImpresora != "") {
-            if (_nombreImpresora == scanResult![index].device.name) {
-              return ListTile(
-                title: Text(scanResult![index].device.name),
-                subtitle: Text(scanResult![index].device.id.id),
-                tileColor: Colors.white,
-                onTap: () => printWithDevice(scanResult![index].device),
-              );
-            }
-          } else {
-            return ListTile(
-              title: Text(scanResult![index].device.name),
-              subtitle: Text(scanResult![index].device.id.id),
-              tileColor: Colors.white,
-              onTap: () => printWithDevice(scanResult![index].device),
-            );
-          }
-          return null;
-        },
-        separatorBuilder: (context, index) => const Divider(),
-        itemCount: scanResult?.length ?? 0,
+      body: RefreshIndicator(
+        onRefresh: () =>
+            bluetoothPrint.startScan(timeout: const Duration(seconds: 4)),
+        child: SingleChildScrollView(
+          child: Column(
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Text(tips,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 20)),
+                  ),
+                ],
+              ),
+              const Divider(),
+              StreamBuilder<List<BluetoothDevice>>(
+                stream: bluetoothPrint.scanResults,
+                initialData: const [],
+                builder: (c, snapshot) => Column(
+                  children: snapshot.data!
+                      .map((d) => ListTile(
+                            tileColor: Colors.white,
+                            title: Text(d.name ?? ''),
+                            subtitle: Text(d.address ?? ''),
+                            onTap: () async {
+                              setState(() {
+                                _device = d;
+                              });
+                            },
+                            trailing:
+                                _device != null && _device!.address == d.address
+                                    ? const Icon(
+                                        Icons.check,
+                                        color: Colors.green,
+                                      )
+                                    : null,
+                          ))
+                      .toList(),
+                ),
+              ),
+              const Divider(),
+              Container(
+                padding: const EdgeInsets.fromLTRB(20, 5, 20, 10),
+                child: Column(
+                  children: <Widget>[
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                              shape: const StadiumBorder(),
+                              side: const BorderSide(
+                                  width: 2, color: Colors.green),
+                              backgroundColor: kColorGreenButton,
+                              fixedSize: const Size.fromHeight(50)),
+                          onPressed: _connected
+                              ? null
+                              : () async {
+                                  if (_device != null &&
+                                      _device!.address != null) {
+                                    setState(() {
+                                      tips = 'Conectando...';
+                                    });
+                                    await bluetoothPrint.connect(_device!);
+                                  } else {
+                                    setState(() {
+                                      tips =
+                                          'Por favor seleccione el dispositivo';
+                                    });
+                                    if (kDebugMode) {
+                                      print(
+                                          'Por favor seleccione el dispositivo');
+                                    }
+                                  }
+                                },
+                          child: const Text('Conectar',
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 25)),
+                        ),
+                        const SizedBox(width: 10.0),
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                              shape: const StadiumBorder(),
+                              side: const BorderSide(
+                                  width: 2, color: Colors.green),
+                              backgroundColor: kColorBTNRojoB,
+                              fixedSize: const Size.fromHeight(50)),
+                          onPressed: _connected
+                              ? () async {
+                                  setState(() {
+                                    tips = 'Desconectando...';
+                                  });
+                                  await bluetoothPrint.disconnect();
+                                }
+                              : null,
+                          child: const Text('Desconectar',
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 25)),
+                        ),
+                      ],
+                    ),
+                    const Divider(),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                          shape: const StadiumBorder(),
+                          backgroundColor: kColorBTNAzulB,
+                          foregroundColor: kColorBTNAzulL,
+                          fixedSize: const Size.fromHeight(70),
+                          disabledBackgroundColor: Colors.grey,
+                          disabledForegroundColor: Colors.blueGrey),
+                      onPressed: _connected
+                          ? () async {
+                              Map<String, dynamic> config = {};
+
+                              List<LineText> list = await ticketEnGrande(
+                                  createNewTicketResult.titulo!,
+                                  createNewTicketResult.headerText!,
+                                  createNewTicketResult.legalText!,
+                                  createNewTicketResult.dateTimeCreate!,
+                                  createNewTicketResult.ticketAmount!,
+                                  createNewTicketResult.local!,
+                                  createNewTicketResult.footerText!,
+                                  createNewTicketResult.ticketId!,
+                                  createNewTicketResult.ticketNumber!,
+                                  createNewTicketResult.folioNumber!,
+                                  createNewTicketResult.dateTimeExpiration!);
+
+                              await bluetoothPrint.printLabel(config, list);
+                            }
+                          : null,
+                      child: const Text('Imprimir Ticket',
+                          style: TextStyle(fontSize: 25)),
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
       ),
-      floatingActionButton: TextButton(
-        onPressed: () {
-          findDevices();
+      floatingActionButton: StreamBuilder<bool>(
+        stream: bluetoothPrint.isScanning,
+        initialData: false,
+        builder: (c, snapshot) {
+          if (snapshot.data == true) {
+            return FloatingActionButton(
+              onPressed: () => bluetoothPrint.stopScan(),
+              backgroundColor: Colors.red,
+              child: const Icon(Icons.stop),
+            );
+          } else {
+            return FloatingActionButton(
+                child: const Icon(Icons.search),
+                onPressed: () => bluetoothPrint.startScan(
+                    timeout: const Duration(seconds: 4)));
+          }
         },
-        child: const Text('Buscar dispositivos'),
       ),
     );
   }
 
-  Future<List<int>> testTicket1() async {
-    //final List<int> bytes = [];
-    // Using default profile
-    final profile = await CapabilityProfile.load();
-    final generator = Generator(PaperSize.mm58, profile);
-    List<int> bytes = [];
-
-    bytes += generator.text(
-        'Regular: aA bB cC dD eE fF gG hH iI jJ kK lL mM nN oO pP qQ rR sS tT uU vV wW xX yY zZ');
-    //bytes += generator.text('Special 1: àÀ èÈ éÉ ûÛ üÜ çÇ ôÔ', styles: PosStyles(codeTable: PosCodeTable.westEur));
-    //bytes += generator.text('Special 2: blåbærgrød', styles: PosStyles(codeTable: PosCodeTable.westEur));
-
-    bytes += generator.text('Bold text', styles: const PosStyles(bold: true));
-    bytes +=
-        generator.text('Reverse text', styles: const PosStyles(reverse: true));
-    bytes += generator.text('Underlined text',
-        styles: const PosStyles(underline: true), linesAfter: 1);
-    bytes += generator.text('Align left',
-        styles: const PosStyles(align: PosAlign.left));
-    bytes += generator.text('Align center',
-        styles: const PosStyles(align: PosAlign.center));
-    bytes += generator.text('Align right',
-        styles: const PosStyles(align: PosAlign.right), linesAfter: 1);
-
-    bytes += generator.text('Text size 200%',
-        styles: const PosStyles(
-          height: PosTextSize.size2,
-          width: PosTextSize.size2,
-        ));
-
-    bytes += generator.feed(2);
-    bytes += generator.cut();
-    return bytes;
+  Future<void> _consultarConfiguracion() async {
+    _nombreImpresora = await Util.storage.read(key: "nombreImpresora");
+    if (kDebugMode) {
+      print(_nombreImpresora);
+    }
   }
 
-  Future<List<int>> demoReceipt(
-      PaperSize paper, CapabilityProfile profile) async {
-    final Generator ticket = Generator(paper, profile);
-    List<int> bytes = [];
-/*
-    // Print image
-    final ByteData data = await rootBundle.load('assets/logo_en_grande.png');
-    final Uint8List imageBytes = data.buffer.asUint8List();
-    final image = decodeImage(imageBytes);
-    bytes += ticket.image(image!);
-
- */
-
-    bytes += ticket.text('EN GRANDE',
-        styles: const PosStyles(
-          align: PosAlign.center,
-          height: PosTextSize.size2,
-          width: PosTextSize.size2,
-        ),
-        linesAfter: 1);
-
-    bytes += ticket.text('889  Watson Lane',
-        styles: const PosStyles(align: PosAlign.center));
-    bytes += ticket.text('New Braunfels, TX',
-        styles: const PosStyles(align: PosAlign.center));
-    bytes += ticket.text('Tel: 830-221-1234',
-        styles: const PosStyles(align: PosAlign.center));
-    bytes += ticket.text('Web: www.example.com',
-        styles: const PosStyles(align: PosAlign.center), linesAfter: 1);
-
-    bytes += ticket.hr();
-    bytes += ticket.row([
-      PosColumn(text: 'Qty', width: 1),
-      PosColumn(text: 'Item', width: 7),
-      PosColumn(
-          text: 'Price',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-      PosColumn(
-          text: 'Total',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-    ]);
-
-    bytes += ticket.row([
-      PosColumn(text: '2', width: 1),
-      PosColumn(text: 'ONION RINGS', width: 7),
-      PosColumn(
-          text: '0.99',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-      PosColumn(
-          text: '1.98',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-    ]);
-    bytes += ticket.row([
-      PosColumn(text: '1', width: 1),
-      PosColumn(text: 'PIZZA', width: 7),
-      PosColumn(
-          text: '3.45',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-      PosColumn(
-          text: '3.45',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-    ]);
-    bytes += ticket.row([
-      PosColumn(text: '1', width: 1),
-      PosColumn(text: 'SPRING ROLLS', width: 7),
-      PosColumn(
-          text: '2.99',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-      PosColumn(
-          text: '2.99',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-    ]);
-    bytes += ticket.row([
-      PosColumn(text: '3', width: 1),
-      PosColumn(text: 'CRUNCHY STICKS', width: 7),
-      PosColumn(
-          text: '0.85',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-      PosColumn(
-          text: '2.55',
-          width: 2,
-          styles: const PosStyles(align: PosAlign.right)),
-    ]);
-    bytes += ticket.hr();
-
-    bytes += ticket.row([
-      PosColumn(
-          text: 'TOTAL',
-          width: 6,
-          styles: const PosStyles(
-            height: PosTextSize.size2,
-            width: PosTextSize.size2,
-          )),
-      PosColumn(
-          text: '\$10.97',
-          width: 6,
-          styles: const PosStyles(
-            align: PosAlign.right,
-            height: PosTextSize.size2,
-            width: PosTextSize.size2,
-          )),
-    ]);
-
-    bytes += ticket.hr(ch: '=', linesAfter: 1);
-
-    bytes += ticket.row([
-      PosColumn(
-          text: 'Cash',
-          width: 7,
-          styles:
-              const PosStyles(align: PosAlign.right, width: PosTextSize.size2)),
-      PosColumn(
-          text: '\$15.00',
-          width: 5,
-          styles:
-              const PosStyles(align: PosAlign.right, width: PosTextSize.size2)),
-    ]);
-    bytes += ticket.row([
-      PosColumn(
-          text: 'Change',
-          width: 7,
-          styles:
-              const PosStyles(align: PosAlign.right, width: PosTextSize.size2)),
-      PosColumn(
-          text: '\$4.03',
-          width: 5,
-          styles:
-              const PosStyles(align: PosAlign.right, width: PosTextSize.size2)),
-    ]);
-
-    // Print QR Code from image
-    // try {
-    //   const String qrData = 'example.com';
-    //   const double qrSize = 200;
-    //   final uiImg = await QrPainter(
-    //     data: qrData,
-    //     version: QrVersions.auto,
-    //     gapless: false,
-    //   ).toImageData(qrSize);
-    //   final dir = await getTemporaryDirectory();
-    //   final pathName = '${dir.path}/qr_tmp.png';
-    //   final qrFile = File(pathName);
-    //   final imgFile = await qrFile.writeAsBytes(uiImg.buffer.asUint8List());
-    //   final img = decodeImage(imgFile.readAsBytesSync());
-
-    //   bytes += ticket.image(img);
-    // } catch (e) {
-    //   print(e);
-    // }
-
-    // Print QR Code using native function
-    bytes += ticket.qrcode('https://www.google.com.mx');
-
-    bytes += ticket.feed(2);
-    bytes += ticket.text('Thank you!',
-        styles: const PosStyles(align: PosAlign.center, bold: true));
-
-    final now = DateTime.now();
-    final formatter = DateFormat('MM/dd/yyyy H:m');
-    final String timestamp = formatter.format(now);
-    bytes += ticket.text(timestamp,
-        styles: const PosStyles(align: PosAlign.center), linesAfter: 2);
-
-    ticket.feed(6);
-    ticket.cut();
-    return bytes;
-  }
-
-  Future<List<int>> ticketEnGrande(
-    PaperSize paper,
-    CapabilityProfile profile,
+  Future<List<LineText>> ticketEnGrande(
     String titulo,
     String headerText,
     String legalText,
@@ -393,180 +345,192 @@ class _ImprimirTicket extends State<ImprimirTicket> {
     String folioumber,
     String dateTimeExpiration,
   ) async {
-    final Generator ticket = Generator(paper, profile);
-    List<int> bytes = [];
+    //List<int> bytes = [];
+    List<LineText> list = [];
 
-    // Print image
-    final ByteData data =
-        await rootBundle.load('assets/images/enGrandeApuestas.png');
-    final Uint8List imageBytes = data.buffer.asUint8List();
-    final image = decodeImage(imageBytes);
-    bytes += ticket.image(image!, align: PosAlign.right);
+    ByteData data = await rootBundle.load("assets/images/enGrandeApuestas.png");
+    List<int> imageBytes =
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    String base64Image = base64Encode(imageBytes);
+    list.add(LineText(
+        type: LineText.TYPE_IMAGE,
+        width: 400,
+        align: LineText.ALIGN_RIGHT,
+        content: base64Image,
+        linefeed: 1));
 
-    bytes += ticket.text(
-      folioumber,
-      styles: const PosStyles(
-        bold: true,
-      ),
-    );
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: '**********************************************',
+        weight: 1, //grosor de letra (negrita)
+        align: LineText.ALIGN_CENTER,
+        linefeed: 1));
 
-    //Header
-    bytes += ticket.text(titulo, styles: const PosStyles(bold: true));
-    bytes += ticket.text(headerText, styles: const PosStyles(bold: true));
-    bytes += ticket.text(legalText, styles: const PosStyles(bold: true));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: folioumber,
+        weight: 1,
+        align: LineText.ALIGN_CENTER,
+        fontZoom: 2,
+        linefeed: 1));
 
-    bytes += ticket.hr();
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: titulo,
+        weight: 1,
+        align: LineText.ALIGN_CENTER,
+        fontZoom: 2,
+        linefeed: 1));
+    list.add(LineText(linefeed: 1));
 
-    bytes += ticket.text('FECHA $dateTimeCreate CREDITOS $ticketAmount');
-    bytes += ticket.text('NUM TIQUETE $ticketNumber LOCAL $local');
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: headerText,
+        align: LineText.ALIGN_LEFT,
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: legalText,
+        align: LineText.ALIGN_LEFT,
+        linefeed: 1));
+    list.add(LineText(linefeed: 1));
 
-    /*
-    bytes += ticket.row([
-      PosColumn(text: 'FECHA', width: 3),
-      PosColumn(text: dateTimeCreate, width: 3),
-      PosColumn(text: 'CREDITOS', width: 3),
-      PosColumn(text: ticketAmount.toString(), width: 3),
-    ]);
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: 'FECHA:     $dateTimeCreate',
+        align: LineText.ALIGN_LEFT,
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: 'CREDITOS:    $ticketAmount',
+        align: LineText.ALIGN_LEFT,
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: 'NUM TIQUETE: $ticketNumber ',
+        align: LineText.ALIGN_LEFT,
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: 'LOCAL:       $local',
+        align: LineText.ALIGN_LEFT,
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: "CODIGO: $ticketID",
+        align: LineText.ALIGN_CENTER,
+        linefeed: 1));
 
-    bytes += ticket.row([
-      PosColumn(text: 'NUM TIQUETE', width: 3),
-      PosColumn(text: ticketNumber, width: 3),
-      PosColumn(text: 'LOCAL', width: 3),
-      PosColumn(text: local, width: 3),
-    ]);
+    // Print QR Code from image
+    // try {
 
-     */
+    ByteData qr = await toQrImageData(ticketNumber);
+    List<int> imageBytesQR =
+        qr.buffer.asUint8List(qr.offsetInBytes, qr.lengthInBytes);
+    String base64ImageQR = base64Encode(imageBytesQR);
+    list.add(LineText(
+        type: LineText.TYPE_IMAGE,
+        width: 370,
+        align: LineText.ALIGN_CENTER,
+        content: base64ImageQR,
+        linefeed: 1));
 
-    bytes += ticket.hr();
+    //list.add(LineText(
+    //type: LineText.TYPE_QRCODE,
+    //content: ticketNumber,
+    //size: 30,
+    //align: LineText.ALIGN_CENTER,
+    //linefeed: 1));
 
-    bytes +=
-        ticket.text("CODIGO: $ticketID", styles: const PosStyles(bold: true));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: '**********************************************',
+        weight: 1,
+        align: LineText.ALIGN_CENTER,
+        linefeed: 1));
+    list.add(LineText(linefeed: 1));
 
-    // Print QR Code using native function
-    bytes += ticket.qrcode(ticketNumber, size: QRSize.size8);
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content:
+            '* El mal funcionamiento de las maquinas anula las jugadas y pagos.',
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content:
+            '* Este tiquete es un medio de almacenamiento de la informacion transaccional y sirve para registrar depositos y retiros, equivalente en pesos a los creditos de juego.',
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content:
+            '* El derecho a cobrar el valor de los creditos relacionados en  este tiquete estaran habilitados hasta la fecha indicada de vencimiento.',
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content:
+            '* El pago del tiquete solo se efectuara en el establecimiento donde se emitio. El pago de premios promocionales/acumulados se realizara directamente por la empresa $titulo, si usted es ganador  abstengase de cobrar su premio en el establecimiento.',
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content:
+            '* Este tiquete debera tener la informacion legible, y al momento  de presentarse debe estar en las mejores condiciones.',
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: '* Para mas informacion visite www.engrande.com',
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: '* "Juega bien. Ser responsable es parte del juego"',
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content:
+            '* "Jugar sin control causa adiccion. El juego es entretenimiento, juega con moderacion".',
+        linefeed: 1));
+    list.add(LineText(
+        type: LineText.TYPE_TEXT,
+        content: '* Prohibida la venta a menores de edad.',
+        linefeed: 1));
 
-    bytes += ticket.text("VENCE: $dateTimeExpiration");
+    ByteData data2 = await rootBundle.load("assets/images/footer.png");
+    List<int> imageBytes2 =
+        data2.buffer.asUint8List(data2.offsetInBytes, data2.lengthInBytes);
+    String base64Image2 = base64Encode(imageBytes2);
+    list.add(LineText(
+        type: LineText.TYPE_IMAGE,
+        width: 370,
+        height: 300,
+        align: LineText.ALIGN_CENTER,
+        content: base64Image2,
+        linefeed: 1));
 
-    bytes += ticket.text(
-        "* El mal funcionamiento de las maquinas anula las jugadas y pagos.");
-    bytes += ticket.text(
-        "* Este tiquete es un medio de almacenamiento de la informacion ");
-    bytes += ticket
-        .text("  transaccional y sirve para registrar depositos y retiros, ");
-    bytes += ticket.text("  equivalente en pesos a los creditos de juego.");
-    bytes += ticket.text(
-        "* El derecho a cobrar el valor de los créditos relacionados en ");
-    bytes += ticket.text("  este tiquete estaran habilitados hasta");
-    bytes += ticket.text("  la fecha indicada de vencimiento.");
-    bytes += ticket
-        .text("* El pago del tiquete solo se efectuara en el establecimiento ");
-    bytes += ticket
-        .text("  donde se emitio. El pago de premios promocionales/acumulados");
-    bytes += ticket.text("  se realizara directamente por la empresa ");
-    bytes += ticket.text("  $titulo, si usted es ganador");
-    bytes +=
-        ticket.text("  abstengase de cobrar su premio en el establecimiento.");
-    bytes += ticket.text(
-        "* Este tiquete debera tener la informacion legible, y al momento ");
-    bytes +=
-        ticket.text("  de presentarse debe estar en las mejores condiciones.");
+    list.add(LineText(linefeed: 1));
+    list.add(LineText(linefeed: 1));
 
-    bytes += ticket.text("* Para mas informacion visite www.engrande.com");
-    bytes += ticket.text('* "Juega bien. Ser responsable es parte del juego"');
-    bytes += ticket.text(
-        '* "Jugar sin control causa adiccion. El juego es entretenimiento,');
-    bytes += ticket.text('  juega con moderacion".');
-    bytes += ticket.text("* Prohibida la venta a menores de edad.");
-
-    // Print image
-    final ByteData data1 = await rootBundle.load('assets/images/footer.png');
-    final Uint8List imageBytes1 = data1.buffer.asUint8List();
-    final image1 = decodeImage(imageBytes1);
-    bytes += ticket.image(image1!);
-
-    //bytes += ticket.feed(1);
-    bytes += ticket.cut();
-    return bytes;
+    return list;
   }
 
-  Future<List<int>> testTicket(
-      PaperSize paper, CapabilityProfile profile) async {
-    final Generator generator = Generator(paper, profile);
-    List<int> bytes = [];
-
-    bytes += generator.text(
-        'Regular: aA bB cC dD eE fF gG hH iI jJ kK lL mM nN oO pP qQ rR sS tT uU vV wW xX yY zZ');
-    // bytes += generator.text('Special 1: àÀ èÈ éÉ ûÛ üÜ çÇ ôÔ',
-    //     styles: PosStyles(codeTable: PosCodeTable.westEur));
-    // bytes += generator.text('Special 2: blåbærgrød',
-    //     styles: PosStyles(codeTable: PosCodeTable.westEur));
-
-    bytes += generator.text('Bold text', styles: const PosStyles(bold: true));
-    bytes +=
-        generator.text('Reverse text', styles: const PosStyles(reverse: true));
-    bytes += generator.text('Underlined text',
-        styles: const PosStyles(underline: true), linesAfter: 1);
-    bytes += generator.text('Align left',
-        styles: const PosStyles(align: PosAlign.left));
-    bytes += generator.text('Align center',
-        styles: const PosStyles(align: PosAlign.center));
-    bytes += generator.text('Align right',
-        styles: const PosStyles(align: PosAlign.right), linesAfter: 1);
-
-    bytes += generator.row([
-      PosColumn(
-        text: 'col3',
-        width: 3,
-        styles: const PosStyles(align: PosAlign.center, underline: true),
-      ),
-      PosColumn(
-        text: 'col6',
-        width: 6,
-        styles: const PosStyles(align: PosAlign.center, underline: true),
-      ),
-      PosColumn(
-        text: 'col3',
-        width: 3,
-        styles: const PosStyles(align: PosAlign.center, underline: true),
-      ),
-    ]);
-
-    bytes += generator.text('Text size 200%',
-        styles: const PosStyles(
-          height: PosTextSize.size2,
-          width: PosTextSize.size2,
-        ));
-
-    // Print image
-    final ByteData data = await rootBundle.load('assets/logo.png');
-    final Uint8List buf = data.buffer.asUint8List();
-    final image = decodeImage(buf)!;
-    bytes += generator.image(image);
-    // Print image using alternative commands
-    // bytes += generator.imageRaster(image);
-    // bytes += generator.imageRaster(image, imageFn: PosImageFn.graphics);
-
-    // Print barcode
-    final List<int> barData = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 4];
-    bytes += generator.barcode(Barcode.upcA(barData));
-
-    // Print mixed (chinese + latin) text. Only for printers supporting Kanji mode
-    // bytes += generator.text(
-    //   'hello ! 中文字 # world @ éphémère &',
-    //   styles: PosStyles(codeTable: PosCodeTable.westEur),
-    //   containsChinese: true,
-    // );
-
-    bytes += generator.feed(2);
-
-    bytes += generator.cut();
-    return bytes;
-  }
-
-  Future<void> _consultarConfiguracion() async {
-    _nombreImpresora = await Util.storage.read(key: "nombreImpresora");
-    if (kDebugMode) {
-      print(_nombreImpresora);
+  Future<ByteData> toQrImageData(String text) async {
+    try {
+      final image = await QrPainter(
+              data: text,
+              version: QrVersions.auto,
+              gapless: false,
+              //eyeStyle: QrEyeStyle(color: Colors.white),
+              // ignore: deprecated_member_use
+              color: Colors.white,
+              // ignore: deprecated_member_use
+              emptyColor: Colors.black
+              //color: hexToColor('#000000'),
+              //emptyColor: hexToColor('#ffffff'),
+              )
+          .toImage(200);
+      final a = await image.toByteData(format: ImageByteFormat.png);
+      //return a!.buffer.asUint8List();
+      return a!;
+    } catch (e) {
+      rethrow;
     }
   }
 }

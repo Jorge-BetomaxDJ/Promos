@@ -1,20 +1,16 @@
 // ignore_for_file: prefer_interpolation_to_compose_strings
 
+import 'dart:convert';
+
+import 'package:bluetooth_print/bluetooth_print.dart';
+import 'package:bluetooth_print/bluetooth_print_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/services.dart';
-import 'package:flutter_blue/flutter_blue.dart';
-import 'package:flutter_esc_pos_utils/flutter_esc_pos_utils.dart';
-// ignore: depend_on_referenced_packages
-import 'package:image/image.dart';
 
-import '../components/blue_print.dart';
 import '../components/responsesSOAP/GetLastTop10TicketCreatesResult.dart';
 import '../components/util.dart';
 import '../constants.dart';
-
-FlutterBlue flutterBlue = FlutterBlue.instance;
 
 class ImprimirUltimos10 extends StatefulWidget {
   final GetLastTop10TicketCreatesResult lastTop10TicketResult;
@@ -30,8 +26,13 @@ class ImprimirUltimos10 extends StatefulWidget {
 
 class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
   GetLastTop10TicketCreatesResult lastTop10TicketResult;
-  List<ScanResult>? scanResult;
   String? _nombreImpresora = "";
+
+  BluetoothPrint bluetoothPrint = BluetoothPrint.instance;
+
+  bool _connected = false;
+  BluetoothDevice? _device;
+  String tips = 'Ningún dispositivo se conecta';
 
   _ImprimirUltimos10(this.lastTop10TicketResult);
 
@@ -39,6 +40,8 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
   void initState() {
     super.initState();
     _consultarConfiguracion();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => initBluetooth());
 
     if (kDebugMode) {
       print("Numero de tikets: " +
@@ -49,45 +52,44 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
   @override
   void dispose() {
     super.dispose();
+    bluetoothPrint.disconnect();
   }
 
-  void findDevices() {
-    flutterBlue.startScan(timeout: const Duration(seconds: 4));
-    flutterBlue.scanResults.listen((results) {
-      if (!mounted) return;
-      setState(() {
-        scanResult = results;
-      });
+  // Platform messages are asynchronous, so we initialize in an async method.
+  Future<void> initBluetooth() async {
+    bluetoothPrint.startScan(timeout: const Duration(seconds: 4));
+
+    bool isConnected = await bluetoothPrint.isConnected ?? false;
+
+    bluetoothPrint.state.listen((state) {
+      if (kDebugMode) {
+        print('******************* cur device status: $state');
+      }
+
+      switch (state) {
+        case BluetoothPrint.CONNECTED:
+          setState(() {
+            _connected = true;
+            tips = 'Conectado';
+          });
+          break;
+        case BluetoothPrint.DISCONNECTED:
+          setState(() {
+            _connected = false;
+            tips = 'Desconectado';
+          });
+          break;
+        default:
+          break;
+      }
     });
-    flutterBlue.stopScan();
-  }
 
-  void printWithDevice(BluetoothDevice device) async {
-    const PaperSize paper = PaperSize.mm58;
-    final profile = await CapabilityProfile.load();
+    if (!mounted) return;
 
-    final tiket = await ticketEnGrande(
-      paper,
-      profile,
-      lastTop10TicketResult,
-    );
-
-    final printer = BluePrint();
-    printer.add(tiket);
-    if (kDebugMode) {
-      print("Printer Creado ........................");
-    }
-    await device.connect();
-    if (kDebugMode) {
-      print("Conectado ........................");
-    }
-    await printer.printData(device);
-    if (kDebugMode) {
-      print("Imprimiento ........................");
-    }
-    await device.disconnect();
-    if (kDebugMode) {
-      print("Desconectado ........................");
+    if (isConnected) {
+      setState(() {
+        _connected = true;
+      });
     }
   }
 
@@ -99,126 +101,233 @@ class _ImprimirUltimos10 extends State<ImprimirUltimos10> {
         title: const Text('SELECCIONA IMPRESORA'),
         backgroundColor: kColorHead,
       ),
-      body: ListView.separated(
-        itemBuilder: (context, index) {
-          if (kDebugMode) {
-            if (_nombreImpresora != null) {
-              print("Imresora Config: ${_nombreImpresora!}");
-              print("Imresora name: ${scanResult![index].device.name}");
-            }
-          }
-          if (_nombreImpresora != null && _nombreImpresora != "") {
-            if (_nombreImpresora == scanResult![index].device.name) {
-              return ListTile(
-                title: Text(scanResult![index].device.name),
-                subtitle: Text(scanResult![index].device.id.id),
-                tileColor: Colors.white,
-                onTap: () => printWithDevice(scanResult![index].device),
-              );
-            }
-          } else {
-            return ListTile(
-              title: Text(scanResult![index].device.name),
-              subtitle: Text(scanResult![index].device.id.id),
-              tileColor: Colors.white,
-              onTap: () => printWithDevice(scanResult![index].device),
-            );
-          }
-          return null;
-        },
-        separatorBuilder: (context, index) => const Divider(),
-        itemCount: scanResult?.length ?? 0,
+      body: RefreshIndicator(
+        onRefresh: () =>
+            bluetoothPrint.startScan(timeout: const Duration(seconds: 4)),
+        child: SingleChildScrollView(
+          child: Column(
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Text(tips,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 20)),
+                  ),
+                ],
+              ),
+              const Divider(),
+              StreamBuilder<List<BluetoothDevice>>(
+                stream: bluetoothPrint.scanResults,
+                initialData: const [],
+                builder: (c, snapshot) => Column(
+                  children: snapshot.data!
+                      .map((d) => ListTile(
+                            tileColor: Colors.white,
+                            title: Text(d.name ?? ''),
+                            subtitle: Text(d.address ?? ''),
+                            onTap: () async {
+                              setState(() {
+                                _device = d;
+                              });
+                            },
+                            trailing:
+                                _device != null && _device!.address == d.address
+                                    ? const Icon(
+                                        Icons.check,
+                                        color: Colors.green,
+                                      )
+                                    : null,
+                          ))
+                      .toList(),
+                ),
+              ),
+              const Divider(),
+              Container(
+                padding: const EdgeInsets.fromLTRB(20, 5, 20, 10),
+                child: Column(
+                  children: <Widget>[
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                              shape: const StadiumBorder(),
+                              side: const BorderSide(
+                                  width: 2, color: Colors.green),
+                              backgroundColor: kColorGreenButton,
+                              fixedSize: const Size.fromHeight(50)),
+                          onPressed: _connected
+                              ? null
+                              : () async {
+                                  if (_device != null &&
+                                      _device!.address != null) {
+                                    setState(() {
+                                      tips = 'Conectando...';
+                                    });
+                                    await bluetoothPrint.connect(_device!);
+                                  } else {
+                                    setState(() {
+                                      tips =
+                                          'Por favor seleccione el dispositivo';
+                                    });
+                                    if (kDebugMode) {
+                                      print(
+                                          'Por favor seleccione el dispositivo');
+                                    }
+                                  }
+                                },
+                          child: const Text('Conectar',
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 25)),
+                        ),
+                        const SizedBox(width: 10.0),
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                              shape: const StadiumBorder(),
+                              side: const BorderSide(
+                                  width: 2, color: Colors.green),
+                              backgroundColor: kColorBTNRojoB,
+                              fixedSize: const Size.fromHeight(50)),
+                          onPressed: _connected
+                              ? () async {
+                                  setState(() {
+                                    tips = 'Desconectando...';
+                                  });
+                                  await bluetoothPrint.disconnect();
+                                }
+                              : null,
+                          child: const Text('Desconectar',
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 25)),
+                        ),
+                      ],
+                    ),
+                    const Divider(),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                          shape: const StadiumBorder(),
+                          backgroundColor: kColorBTNAzulB,
+                          foregroundColor: kColorBTNAzulL,
+                          fixedSize: const Size.fromHeight(70),
+                          disabledBackgroundColor: Colors.grey,
+                          disabledForegroundColor: Colors.blueGrey),
+                      onPressed: _connected
+                          ? () async {
+                              Map<String, dynamic> config = {};
+
+                              List<LineText> list =
+                                  await ticketEnGrande(lastTop10TicketResult);
+
+                              await bluetoothPrint.printLabel(config, list);
+                            }
+                          : null,
+                      child: const Text('Imprimir Ticket',
+                          style: TextStyle(fontSize: 25)),
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
       ),
-      floatingActionButton: TextButton(
-        onPressed: () {
-          findDevices();
+      floatingActionButton: StreamBuilder<bool>(
+        stream: bluetoothPrint.isScanning,
+        initialData: false,
+        builder: (c, snapshot) {
+          if (snapshot.data == true) {
+            return FloatingActionButton(
+              onPressed: () => bluetoothPrint.stopScan(),
+              backgroundColor: Colors.red,
+              child: const Icon(Icons.stop),
+            );
+          } else {
+            return FloatingActionButton(
+                child: const Icon(Icons.search),
+                onPressed: () => bluetoothPrint.startScan(
+                    timeout: const Duration(seconds: 4)));
+          }
         },
-        child: const Text('Buscar dispositivos'),
       ),
     );
   }
 
-  Future<List<int>> ticketEnGrande(
-    PaperSize paper,
-    CapabilityProfile profile,
+  Future<void> _consultarConfiguracion() async {
+    _nombreImpresora = await Util.storage.read(key: "nombreImpresora");
+    if (kDebugMode) {
+      print(_nombreImpresora);
+    }
+  }
+
+  Future<List<LineText>> ticketEnGrande(
     GetLastTop10TicketCreatesResult lastTop10TicketResult,
   ) async {
-    final Generator ticket = Generator(paper, profile);
-    List<int> bytes = [];
+    List<LineText> list = [];
 
     // Print image
-    final ByteData data =
-        await rootBundle.load('assets/images/enGrandeApuestas.png');
-    final Uint8List imageBytes = data.buffer.asUint8List();
-    final image = decodeImage(imageBytes);
-    bytes += ticket.image(image!, align: PosAlign.right);
+    ByteData data = await rootBundle.load("assets/images/enGrandeApuestas.png");
+    List<int> imageBytes =
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    String base64Image = base64Encode(imageBytes);
+    list.add(LineText(
+        type: LineText.TYPE_IMAGE,
+        width: 400,
+        align: LineText.ALIGN_RIGHT,
+        content: base64Image,
+        linefeed: 1));
 
     for (var element in lastTop10TicketResult.diffgram!.newDataSet!.table!) {
-      bytes += ticket.text("TICKET NUMBER: " + element.ticketNumber,
-          //linesAfter: 1,
-          styles: const PosStyles(
-            align: PosAlign.left,
-            width: PosTextSize.size3,
-          ));
-      bytes += ticket.text("DATE CREATE: ${element.datetimeCreate}",
-          //linesAfter: 1,
-          styles: const PosStyles(
-            align: PosAlign.left,
-            width: PosTextSize.size3,
-          ));
-      bytes += ticket.text("NAME STATUS: ${element.currentStatusName}",
-          //linesAfter: 1,
-          styles: const PosStyles(
-            align: PosAlign.left,
-            width: PosTextSize.size3,
-          ));
-      bytes += ticket.text("AMOUNT: ${element.amount}",
-          //linesAfter: 1,
-          styles: const PosStyles(
-            align: PosAlign.left,
-            width: PosTextSize.size3,
-          ));
-      bytes += ticket.text("AMOUNT CURRENT: ${element.amountCurrentBalance}",
-          //linesAfter: 1,
-          styles: const PosStyles(
-            align: PosAlign.left,
-            width: PosTextSize.size3,
-          ));
-      bytes += ticket.text("AMOUNT CASHIER: ${element.amountCashierPaid}",
-          //linesAfter: 1,
-          styles: const PosStyles(
-            align: PosAlign.left,
-            width: PosTextSize.size3,
-          ));
-      bytes += ticket.text("AREA: ${element.area}",
-          //linesAfter: 1,
-          styles: const PosStyles(
-            align: PosAlign.left,
-            width: PosTextSize.size3,
-          ));
-      bytes += ticket.text(
-          "============================================================",
-          //linesAfter: 1,
-          styles: const PosStyles(
-            align: PosAlign.left,
-            width: PosTextSize.size3,
-          ));
+      list.add(LineText(
+          type: LineText.TYPE_TEXT,
+          content: 'TICKET NUMBER: ' + element.ticketNumber,
+          linefeed: 1));
+      list.add(LineText(
+          type: LineText.TYPE_TEXT,
+          content: 'DATE CREATE: ${element.datetimeCreate}',
+          linefeed: 1));
+      list.add(LineText(
+          type: LineText.TYPE_TEXT,
+          content: 'NAME STATUS: ${element.currentStatusName}',
+          linefeed: 1));
+      list.add(LineText(
+          type: LineText.TYPE_TEXT,
+          content: 'AMOUNT: ${element.amount}    AREA: ${element.area}',
+          linefeed: 1));
+      list.add(LineText(
+          type: LineText.TYPE_TEXT,
+          content: 'AMOUNT CURRENT: ${element.amountCurrentBalance}',
+          linefeed: 1));
+      list.add(LineText(
+          type: LineText.TYPE_TEXT,
+          content: 'AMOUNT CASHIER: ${element.amountCashierPaid}',
+          linefeed: 1));
+      list.add(LineText(
+          type: LineText.TYPE_TEXT,
+          content: '==============================',
+          weight: 1,
+          align: LineText.ALIGN_CENTER,
+          linefeed: 1));
     }
 
     // Print image
-    final ByteData data1 = await rootBundle.load('assets/images/footer.png');
-    final Uint8List imageBytes1 = data1.buffer.asUint8List();
-    final image1 = decodeImage(imageBytes1);
-    bytes += ticket.image(image1!);
+    ByteData data2 = await rootBundle.load("assets/images/footer.png");
+    List<int> imageBytes2 =
+        data2.buffer.asUint8List(data2.offsetInBytes, data2.lengthInBytes);
+    String base64Image2 = base64Encode(imageBytes2);
+    list.add(LineText(
+        type: LineText.TYPE_IMAGE,
+        width: 370,
+        height: 300,
+        align: LineText.ALIGN_CENTER,
+        content: base64Image2,
+        linefeed: 1));
 
-    //bytes += ticket.feed(1);
-    bytes += ticket.cut();
-    return bytes;
-  }
+    list.add(LineText(linefeed: 1));
+    list.add(LineText(linefeed: 1));
 
-  Future<void> _consultarConfiguracion() async {
-    _nombreImpresora = await Util.storage.read(key: "nombreImpresora");
-
-    findDevices();
+    return list;
   }
 }

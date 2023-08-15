@@ -68,6 +68,7 @@ dependencies:
   flutter_html: ^3.0.0-beta.2
   flutter_esc_pos_utils: ^1.0.0
   printing: ^5.9.3
+  bluetooth_print: ^4.3.0
 
 dev_dependencies:
   flutter_lints: ^2.0.1
