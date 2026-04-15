@@ -45,6 +45,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>bluetooth-central</string>
+        <string>bluetooth-peripheral</string>
 		<string>external-accessory</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
@@ -67,9 +68,9 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-    <string>Esta aplicación necesita acceso a bluetooth.</string>
+    <string>¿Permitir que la aplicación use bluetooth?</string>
     <key>NSBluetoothPeripheralUsageDescription</key>
-    <string>Esta aplicación necesita acceso a bluetooth.</string>
+    <string>Permitir que la aplicación use bluetooth?</string>
     <key>NSCameraUsageDescription</key>
     <string>Se requiere permiso de la cámara para escanear códigos QR.</string>
 </dict>
